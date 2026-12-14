@@ -10,7 +10,7 @@
       "primary": true,
       "action": "checkout",
       "product": "pro",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Get Pro yearly",
@@ -18,7 +18,7 @@
       "primary": false,
       "action": "checkout",
       "product": "pro_yearly",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Get Studio",
@@ -26,7 +26,7 @@
       "primary": false,
       "action": "checkout",
       "product": "studio",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Get Studio yearly",
@@ -34,7 +34,7 @@
       "primary": false,
       "action": "checkout",
       "product": "studio_yearly",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Buy 50 HD Faces",
@@ -42,7 +42,7 @@
       "primary": false,
       "action": "checkout",
       "product": "pack_50",
-      "provider": "stripe"
+      "provider": "waffo"
     }
   ],
   "sections": [
@@ -100,7 +100,8 @@
               "Cloud HD exports",
               "—",
               "100 a month",
-              "500 a month"
+              "500 a month",
+              "50 total"
             ],
             "status": "working"
           },
@@ -108,6 +109,7 @@
             "cells": [
               "Resolution",
               "256×256",
+              "1024×1024",
               "1024×1024",
               "1024×1024"
             ],
@@ -118,6 +120,7 @@
               "Where the face is made",
               "Your device",
               "Cloud",
+              "Cloud",
               "Cloud"
             ],
             "status": "working"
@@ -125,6 +128,7 @@
           {
             "cells": [
               "Watermark",
+              "None",
               "None",
               "None",
               "None"
@@ -136,6 +140,7 @@
               "Commercial use",
               "Personal projects",
               "Included",
+              "Included",
               "Included"
             ],
             "status": "working"
@@ -145,7 +150,8 @@
               "Exports expire",
               "Never (device file)",
               "With the month's reset",
-              "With the month's reset"
+              "With the month's reset",
+              "Never"
             ],
             "status": "working"
           }
@@ -183,7 +189,7 @@
     },
     {
       "question": "Is my payment information safe?",
-      "answer": "Payments are processed by Stripe. Your card details go to Stripe, not to this site, and this site stores no card numbers."
+      "answer": "Payments are processed by Waffo. Your card details go to Waffo, not to this site, and this site stores no card numbers."
     },
     {
       "question": "Can I use the generated faces commercially?",
@@ -275,7 +281,7 @@
             "name": "Is my payment information safe?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Payments are processed by Stripe. Your card details go to Stripe, not to this site, and this site stores no card numbers."
+              "text": "Payments are processed by Waffo. Your card details go to Waffo, not to this site, and this site stores no card numbers."
             }
           },
           {

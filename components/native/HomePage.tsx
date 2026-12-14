@@ -1,0 +1,176 @@
+// The home page, ported from the approved first-screen comp
+// (.shipsite/plan/approved-drafts/home.html): one headline line, the face
+// generator, its intro line, then the approved sections in content order
+// (the owner reorders them from the Studio — they render in array order, never
+// by id), the FAQ, and the closing back to the tool.
+import { Cards, Closing, Faq, Points, Section } from "../Layout";
+import type { Point } from "../Layout";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import FaceTool from "./FaceTool";
+import { sanitizePageContent } from "@/lib/content";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { UiStrings } from "@/lib/ui-strings";
+import { renderInline } from "@/lib/rich-text";
+import type { NativeRouteProps } from "./registry";
+
+/** Sections the design sets on the tone step (a band), in the arc's rhythm. */
+const BANDED_SECTIONS = new Set(["how-it-works", "uses", "comparison", "hd-plans"]);
+
+/** Sections whose item lists read as plain titled points, not cards — keeps
+ * the page out of the card-grid template while `uses` and `tool-explainer`
+ * keep one card moment. */
+const PLAINLIST_SECTIONS = new Set(["samples", "privacy", "licensing", "hd-plans"]);
+
+type StepLike = { title?: string; text?: string; body?: string };
+type ItemLike = { title?: string; body?: string };
+type RowLike = { cells?: string[]; recordKey?: string; status?: string; sourceUrl?: string };
+type TableLike = { caption?: string; columns?: string[]; rows?: RowLike[]; lastCheckedAt?: string };
+
+function statusWord(status: string, t: UiStrings): string {
+  if (status === "working") return t.statusWorking;
+  if (status === "expired") return t.statusExpired;
+  return t.statusUnconfirmed;
+}
+
+/** The comparison table: rows cite their source, the last column states the row's status once, and the check date sits beside the table. */
+function HomeTable({ table, t }: { table: TableLike; t: UiStrings }) {
+  const columns = table.columns ?? [];
+  const rows = table.rows ?? [];
+  const statusColumn = columns.length - 1;
+  return (
+    <>
+      <div className="ss-scroll">
+        <table className="ss-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {columns.map((column) => (
+              <th key={column} scope="col">{column}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, rowIndex) => {
+            const cells = row.cells ?? [];
+            return (
+              <tr key={row.recordKey ?? rowIndex}>
+                {cells.map((cell, columnIndex) => {
+                  if (columnIndex === 0 && row.sourceUrl) {
+                    return (
+                      <th key={columnIndex} scope="row">
+                        <a href={row.sourceUrl} target="_blank" rel="noopener noreferrer">{renderInline(cell, `r${rowIndex}c0`)}</a>
+                      </th>
+                    );
+                  }
+                  if (columnIndex === statusColumn && row.status) {
+                    return (
+                      <td key={columnIndex}>
+                        <span className="ss-status" data-status={row.status}>{statusWord(row.status, t)}</span>
+                      </td>
+                    );
+                  }
+                  return <td key={columnIndex}>{renderInline(cell, `r${rowIndex}c${columnIndex}`)}</td>;
+                })}
+              </tr>
+            );
+          })}
+        </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <p className="ss-table-note">
+          {t.tableCheckedOn}{" "}
+          <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+        </p>
+      ) : null}
+    </>
+  );
+}
+
+export default function HomePage({ route, content, config }: NativeRouteProps) {
+  const page = sanitizePageContent(content);
+  const t = uiStringsFor(config.language);
+  const hdHref = page.ctas.find((cta) => cta.href.includes("pricing"))?.href ?? "/pricing/";
+  const generateCta = page.ctas.find((cta) => cta.primary) ?? page.ctas[0];
+
+  return (
+    <>
+      <SiteHeader currentPath={route.path} />
+      <main id="ss-main">
+        <section className="ss-hero" id="face-tool">
+          <div className="ss-hero-head"><h1>{page.h1}</h1></div>
+          <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} /></div>
+          <div className="ss-hero-intro"><p>{page.heroText}</p></div>
+        </section>
+        {page.sections.map((section) => {
+          if (section.id === "closing") {
+            return (
+              <Closing
+                key={section.id}
+                id={section.id}
+                title={section.title}
+                line={section.body}
+                action={
+                  <a className="ss-primary" href="#face-tool">
+                    {generateCta?.label ?? t.toolGenerate}
+                  </a>
+                }
+              />
+            );
+          }
+          const steps = (section.steps ?? []) as StepLike[];
+          const items = (section.items ?? []) as ItemLike[];
+          const table = section.table as unknown as TableLike | undefined;
+          return (
+            <Section
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              lead={section.body}
+              band={BANDED_SECTIONS.has(section.id)}
+            >
+              {section.steps ? (
+                <Points
+                  ordered
+                  items={steps.map((step, index): Point => ({
+                    key: String(index),
+                    title: step.title,
+                    text: step.text ?? step.body,
+                  }))}
+                />
+              ) : null}
+              {section.items ? (
+                PLAINLIST_SECTIONS.has(section.id) ? (
+                  <ul className="ss-plainlist">
+                    {items.map((item, index) => (
+                      <li key={item.title ?? index}>
+                        <span className="ss-point-title">{item.title}</span>
+                        <span className="ss-plainlist-text">{renderInline(item.body ?? "", `item-${section.id}-${index}`)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <Cards>
+                    {items.map((item, index) => (
+                      <article className="ss-card" key={item.title ?? index}>
+                        <h3 className="ss-card-title">{item.title}</h3>
+                        <p className="ss-card-body">{renderInline(item.body ?? "", `item-${section.id}-${index}`)}</p>
+                      </article>
+                    ))}
+                  </Cards>
+                )
+              ) : null}
+              {table ? <HomeTable table={table} t={t} /> : null}
+            </Section>
+          );
+        })}
+        {page.faq?.length ? (
+          <Section id="faq" title={t.faqTitle}>
+            <Faq items={page.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+          </Section>
+        ) : null}
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

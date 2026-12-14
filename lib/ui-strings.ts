@@ -12,13 +12,121 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // ---- Chrome ----
+  skipToContent: "Skip to content",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  navHome: "Home",
+  navPricing: "Pricing",
+  navContact: "Contact",
+  footerEmailLabel: "Email",
+  footerContactNote: "The contact form reaches us directly; this address reaches the same inbox.",
+  footerToolHeading: "Tool",
+  footerCompanyHeading: "Company",
+  footerLegalHeading: "Legal",
+  footerSmallprintNote: "Every face is synthetic — it is not a photograph of a real person.",
+
+  // ---- Home page furniture ----
+  faqTitle: "Frequently asked questions",
+  tableCheckedOn: "Checked",
+  statusWorking: "Working",
+  statusUnconfirmed: "Unconfirmed",
+  statusExpired: "Expired",
+
+  // ---- Tool fields ----
+  toolGenderLabel: "Gender",
+  toolGenderFemale: "Female",
+  toolGenderMale: "Male",
+  toolAgeLabel: "Age",
+  toolAgeYoung: "Young",
+  toolAgeMiddle: "Middle-aged",
+  toolAgeOld: "Old",
+  toolEmotionLabel: "Emotion",
+  toolEmotionNeutral: "Neutral",
+  toolEmotionHappy: "Happy",
+  toolEmotionSad: "Sad",
+  toolEmotionSurprised: "Surprised",
+  toolEmotionAngry: "Angry",
+  toolSeedLabel: "Seed",
+  toolSeedHint: "The same seed and settings make the same face again.",
+
+  // ---- Tool actions ----
+  toolGenerate: "Generate Face",
+  toolGenerateAgain: "Generate again",
+  toolRandomSeed: "Random seed",
+
+  // ---- Result states ----
+  toolResultNote: "Your face appears here — pick your settings and press Generate Face.",
+  toolResultCardEmptyAria: "An empty portrait card — your generated face will appear here",
+  toolResultCardAria: "A generated synthetic face, 256 by 256 pixels",
+  toolResultCardSampleAria: "A sample synthetic face, 256 by 256 pixels",
+  toolSampleTag: "Sample",
+  toolSamplePlate: "Sample · Seed {seed} · 256x256 PNG",
+  toolPlate: "Seed {seed} · 256x256 PNG · yours to download",
+  toolDownload: "Download PNG",
+  toolDownloadAria: "Download the generated face as a watermark-free 256x256 PNG",
+  toolSavedNote: "Saved — check your downloads folder.",
+  toolHdLineText: "Need 1024×1024 for print or ads?",
+  toolHdLink: "See the HD export plans",
+  toolDataSummary: "Result data",
+
+  // ---- Working state ----
+  toolWorkingLabel: "Drawing your face…",
+  toolProgressLabel: "Generating face",
+  toolStagePrepare: "Reading your parameters",
+  toolStageNoise: "Seeding the noise field",
+  toolStageShape: "Shaping the face",
+  toolStageSkin: "Rendering skin and hair",
+  toolStageFinish: "Finishing touches",
+  toolUseQuestion: "What will you use this face for?",
+  toolUseAvatar: "Avatar",
+  toolUsePractice: "Practice",
+  toolUseCover: "Cover art",
+  toolUseSide: "Side character",
+  pricingBillingLabel: "Billing period",
+  pricingBillingMonthly: "Monthly",
+  pricingBillingYearly: "Yearly",
+  pricingPopularTag: "Most popular",
+  pricingSubColumnTitle: "Cloud HD plans",
+  pricingFeatureCol: "Feature",
+  pricingPausedNote: "Plans are not open for purchase yet — the free in-browser tool needs no plan.",
+  pricingClosingTitle: "Start free",
+  pricingClosingLine: "The in-browser generator needs no plan and no account — a synthetic face in seconds, from your own device.",
+  pricingClosingAction: "Open the face generator",
+  toolUsePlaceholder: "Placeholder",
+  toolUseCurious: "Just curious",
+  toolUseSkippable: "Optional — skip it",
+
+  // ---- Errors ----
+  toolSeedInvalid: "Enter a seed between 1 and 999999, or press Random seed.",
+  toolRenderError: "Your browser couldn't draw this face. Try a current browser, or come back on desktop.",
+  toolTryAgain: "Try again",
+  // ---- Pricing (free-first launch: plans are information, nothing sells yet) ----
+  planPeriodMonthly: "Monthly",
+  planPeriodYearly: "Yearly",
+  planNotOnSale: "Not on sale yet — the free tool needs no plan.",
+  plansFreeAction: "Open the free generator",
+
+  // ---- Contact form ----
+  contactNameLabel: "Name (optional)",
+  contactEmailLabel: "Email",
+  contactEmailHint: "We reply to this address — it goes on no list.",
+  contactTopicLabel: "What is it about? (optional)",
+  contactTopicPlaceholder: "Pick one, or leave it open",
+  contactMessageLabel: "Message",
+  contactSubmit: "Send the message",
+  contactSending: "Sending…",
+  contactSent: "Sent — the owner reads every message and replies to {email}.",
+  contactError: "The message did not go through. Try again in a minute.",
+  contactRateLimited: "A message was just sent from here — try again in a minute.",
+
+  // ---- Legal pages' shared closing ----
+  legalClosingTitle: "Back to the generator",
+  legalClosingLine: "The free face generator runs entirely on your device — no account, no watermark.",
+  legalClosingAction: "Generate a face free",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

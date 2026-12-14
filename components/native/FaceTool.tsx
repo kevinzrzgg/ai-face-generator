@@ -1,0 +1,312 @@
+"use client";
+
+// The free lane's tool: parameter-driven face generation that runs entirely in
+// the visitor's browser (lib/face-engine.ts — deterministic, no upload, no
+// network). The DOM contract lives here: data-capability/data-operation on the
+// root, data-state for the events kit, data-tool-output on the result part.
+import { useCallback, useEffect, useRef, useState } from "react";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import {
+  fileNameFor,
+  parseSeed,
+  randomSeed,
+  renderFace,
+  type Age,
+  type Emotion,
+  type FaceResult,
+  type Gender,
+} from "@/lib/face-engine";
+
+type ToolState = "idle" | "working" | "success" | "error";
+
+type Option = { value: string; label: string };
+
+const GENDERS: Option[] = [
+  { value: "female", label: "Female" },
+  { value: "male", label: "Male" },
+];
+const AGES: Option[] = [
+  { value: "young", label: "Young" },
+  { value: "middle", label: "Middle-aged" },
+  { value: "old", label: "Old" },
+];
+const EMOTIONS: Option[] = [
+  { value: "neutral", label: "Neutral" },
+  { value: "happy", label: "Happy" },
+  { value: "sad", label: "Sad" },
+  { value: "surprised", label: "Surprised" },
+  { value: "angry", label: "Angry" },
+];
+const USE_CHIPS: { value: string; labelKey: keyof UiStrings }[] = [
+  { value: "avatar", labelKey: "toolUseAvatar" },
+  { value: "practice", labelKey: "toolUsePractice" },
+  { value: "cover-art", labelKey: "toolUseCover" },
+  { value: "side-character", labelKey: "toolUseSide" },
+  { value: "placeholder", labelKey: "toolUsePlaceholder" },
+  { value: "curious", labelKey: "toolUseCurious" },
+];
+
+/** The staged working moment (T3): what is happening, a bar that fills, ~2s total. */
+const WORK_MS = 1900;
+const STAGE_AT = [0, 380, 760, 1140, 1520];
+const STAGE_PROGRESS = [8, 27, 49, 72, 96];
+
+function SelectField({ id, label, value, options, onChange }: {
+  id: string;
+  label: string;
+  value: string;
+  options: Option[];
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className="ss-field">
+      <label className="ss-field-label" htmlFor={id}>{label}</label>
+      <select
+        id={id}
+        className="ss-field-control"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>{option.label}</option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+export default function FaceTool({ strings: t, hdHref }: { strings: UiStrings; hdHref: string }) {
+  const [gender, setGender] = useState<Gender>("female");
+  const [age, setAge] = useState<Age>("young");
+  const [emotion, setEmotion] = useState<Emotion>("neutral");
+  const [seedText, setSeedText] = useState("");
+  const [seedError, setSeedError] = useState<string | null>(null);
+  const [state, setState] = useState<ToolState>("idle");
+  const [stage, setStage] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [result, setResult] = useState<FaceResult | null>(null);
+  const [sample, setSample] = useState<FaceResult | null>(null);
+  const [renderError, setRenderError] = useState<string | null>(null);
+  const [useTag, setUseTag] = useState<string | null>(null);
+  const timers = useRef<number[]>([]);
+
+  const clearTimers = useCallback(() => {
+    timers.current.forEach((id) => window.clearTimeout(id));
+    timers.current = [];
+  }, []);
+
+  // The PRD's empty state: a real, pre-generated sample face, labelled honestly,
+  // so a stranger sees what they will get before pressing anything. Parameters
+  // stay where the visitor set them (P1) — the sample never hijacks them.
+  useEffect(() => {
+    try {
+      setSample(renderFace({ gender: "female", age: "young", emotion: "neutral", seed: 42 }));
+    } catch {
+      // No canvas: the placeholder card stays and Generate reports the error honestly.
+    }
+    return clearTimers;
+  }, [clearTimers]);
+
+  const run = useCallback((seed: number) => {
+    clearTimers();
+    setSeedError(null);
+    setRenderError(null);
+    setStage(0);
+    setProgress(STAGE_PROGRESS[0]);
+    setState("working");
+    STAGE_AT.forEach((at, index) => {
+      if (index === 0) return;
+      timers.current.push(window.setTimeout(() => {
+        setStage(index);
+        setProgress(STAGE_PROGRESS[index]);
+      }, at));
+    });
+    timers.current.push(window.setTimeout(() => {
+      try {
+        const face = renderFace({ gender, age, emotion, seed });
+        setResult(face);
+        setProgress(100);
+        setState("success");
+      } catch {
+        setRenderError(t.toolRenderError);
+        setState("error");
+      }
+    }, WORK_MS));
+  }, [clearTimers, gender, age, emotion, t.toolRenderError]);
+
+  const onGenerate = useCallback(() => {
+    const text = seedText.trim();
+    if (text === "") {
+      // Empty seed field: each press draws from a fresh random seed.
+      run(randomSeed());
+      return;
+    }
+    const parsed = parseSeed(text);
+    if (parsed === null) {
+      setSeedError(t.toolSeedInvalid);
+      return;
+    }
+    run(parsed);
+  }, [run, seedText, t.toolSeedInvalid]);
+
+  // P1: random is off by default; this press keeps the visitor's gender, age
+  // and emotion and re-slaps a new plate number on the field, then draws.
+  const onRandom = useCallback(() => {
+    const seed = randomSeed();
+    setSeedText(String(seed));
+    run(seed);
+  }, [run]);
+
+  const shown = result ?? sample;
+  const isSample = !result && shown !== null;
+  const stageLabels = [t.toolStagePrepare, t.toolStageNoise, t.toolStageShape, t.toolStageSkin, t.toolStageFinish];
+  const optionLabel = (options: Option[], value: string) => options.find((o) => o.value === value)?.label ?? value;
+  const cardAria = shown
+    ? isSample
+      ? `${t.toolResultCardSampleAria}. ${optionLabel(GENDERS, shown.params.gender)}, ${optionLabel(AGES, shown.params.age)}, ${optionLabel(EMOTIONS, shown.params.emotion)}. ${t.toolSeedLabel} ${shown.seed}.`
+      : `${t.toolResultCardAria}. ${optionLabel(GENDERS, shown.params.gender)}, ${optionLabel(AGES, shown.params.age)}, ${optionLabel(EMOTIONS, shown.params.emotion)}. ${t.toolSeedLabel} ${shown.seed}.`
+    : t.toolResultCardEmptyAria;
+  const resultJson = result
+    ? JSON.stringify({ image: fileNameFor(result.seed), seed: result.seed, width: result.width, height: result.height })
+    : undefined;
+
+  return (
+    <section
+      className="ss-tool"
+      data-capability="face-generator"
+      data-operation="face-generator"
+      data-state={state}
+      data-use={useTag ?? undefined}
+      aria-busy={state === "working" ? true : undefined}
+    >
+      <div className="ss-tool-body">
+        <div className="ss-tool-part">
+          <div className="ss-fields">
+            <SelectField id="face-gender" label={t.toolGenderLabel} value={gender} options={GENDERS} onChange={(v) => setGender(v as Gender)} />
+            <SelectField id="face-age" label={t.toolAgeLabel} value={age} options={AGES} onChange={(v) => setAge(v as Age)} />
+            <SelectField id="face-emotion" label={t.toolEmotionLabel} value={emotion} options={EMOTIONS} onChange={(v) => setEmotion(v as Emotion)} />
+          </div>
+          <div className="ss-actions">
+            <div className="ss-seed-field">
+              <label className="ss-field-label" htmlFor="face-seed">{t.toolSeedLabel}</label>
+              <input
+                id="face-seed"
+                className="ss-field-control ss-seed-input"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={999999}
+                step={1}
+                value={seedText}
+                onChange={(event) => {
+                  setSeedText(event.target.value);
+                  if (seedError) setSeedError(null);
+                }}
+                aria-invalid={seedError ? true : undefined}
+                aria-describedby={seedError ? "face-seed-error" : "face-seed-hint"}
+              />
+            </div>
+            <button type="button" className="ss-primary" onClick={onGenerate} disabled={state === "working"}>
+              {state === "success" ? t.toolGenerateAgain : t.toolGenerate}
+            </button>
+            <button type="button" className="ss-secondary" onClick={onRandom} disabled={state === "working"}>
+              {t.toolRandomSeed}
+            </button>
+          </div>
+          <p id="face-seed-hint" className="ss-hint">{t.toolSeedHint}</p>
+          {seedError ? (
+            <p id="face-seed-error" className="ss-error" role="alert">{seedError}</p>
+          ) : null}
+        </div>
+      </div>
+      <div
+        className="ss-tool-part ss-result"
+        aria-live="polite"
+        data-tool-output={resultJson}
+      >
+        {state === "working" ? (
+          <div className="ss-progress" role="status">
+            <p className="ss-progress-label">{stageLabels[Math.min(stage, stageLabels.length - 1)]}</p>
+            <div
+              className="ss-progress-track"
+              role="progressbar"
+              aria-label={t.toolProgressLabel}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress}
+            >
+              <div className="ss-progress-bar" style={{ width: `${progress}%` }} />
+            </div>
+            <div className="ss-use-row">
+              <p className="ss-use-question">{t.toolUseQuestion}</p>
+              <div className="ss-use-chips" role="group" aria-label={t.toolUseQuestion}>
+                {USE_CHIPS.map((chip) => (
+                  <button
+                    key={chip.value}
+                    type="button"
+                    className="ss-use-chip"
+                    aria-pressed={useTag === chip.value}
+                    onClick={() => setUseTag(useTag === chip.value ? null : chip.value)}
+                  >
+                    {t[chip.labelKey]}
+                  </button>
+                ))}
+              </div>
+              <span className="ss-use-skip">{t.toolUseSkippable}</span>
+            </div>
+          </div>
+        ) : null}
+        {state === "error" ? (
+          <div className="ss-result-error" role="alert">
+            <p>{renderError ?? t.toolRenderError}</p>
+            <button type="button" className="ss-secondary" onClick={onGenerate}>{t.toolTryAgain}</button>
+          </div>
+        ) : null}
+        {state !== "working" && state !== "error" ? (
+          <>
+            {state === "idle" && !sample ? (
+              <p className="ss-result-note">{t.toolResultNote}</p>
+            ) : null}
+            <div
+              className="ss-result-card plate-card"
+              role="img"
+              aria-label={cardAria}
+              data-empty={shown ? undefined : ""}
+            >
+              {shown ? (
+                <img className="ss-result-face" src={shown.dataUrl} width={256} height={256} alt="" />
+              ) : null}
+            </div>
+            {shown ? (
+              <p className="ss-result-plate plate-caption">
+                <span className="dot" aria-hidden="true" />
+                {isSample
+                  ? formatMessage(t.toolSamplePlate, { seed: shown.seed })
+                  : formatMessage(t.toolPlate, { seed: shown.seed })}
+              </p>
+            ) : null}
+            {result ? (
+              <div className="ss-result-links">
+                <a className="ss-secondary" href={result.dataUrl} download={fileNameFor(result.seed)} aria-label={t.toolDownloadAria}>
+                  {t.toolDownload}
+                </a>
+              </div>
+            ) : null}
+            {result ? (
+              <p className="ss-hd-line">
+                {t.toolHdLineText}{" "}
+                <a href={hdHref}>{t.toolHdLink}</a>
+              </p>
+            ) : null}
+            {result ? (
+              <details className="ss-result-data">
+                <summary>{t.toolDataSummary}</summary>
+                <pre>{JSON.stringify({ image: fileNameFor(result.seed), seed: result.seed, width: result.width, height: result.height }, null, 2)}</pre>
+              </details>
+            ) : null}
+          </>
+        ) : null}
+      </div>
+    </section>
+  );
+}
