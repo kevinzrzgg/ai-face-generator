@@ -63,6 +63,7 @@ function SelectField({ id, label, value, options, onChange }: {
       <label className="ss-field-label" htmlFor={id}>{label}</label>
       <select
         id={id}
+        data-tool-input={id.replace("face-", "")}
         className="ss-field-control"
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -174,7 +175,7 @@ export default function FaceTool({ strings: t, hdHref }: { strings: UiStrings; h
     <section
       className="ss-tool"
       data-capability="face-generator"
-      data-operation="face-generator"
+      data-operation="tool-spec"
       data-state={state}
       data-use={useTag ?? undefined}
       aria-busy={state === "working" ? true : undefined}
@@ -191,6 +192,7 @@ export default function FaceTool({ strings: t, hdHref }: { strings: UiStrings; h
               <label className="ss-field-label" htmlFor="face-seed">{t.toolSeedLabel}</label>
               <input
                 id="face-seed"
+                data-tool-input="seed"
                 className="ss-field-control ss-seed-input"
                 type="number"
                 inputMode="numeric"
@@ -206,7 +208,7 @@ export default function FaceTool({ strings: t, hdHref }: { strings: UiStrings; h
                 aria-describedby={seedError ? "face-seed-error" : "face-seed-hint"}
               />
             </div>
-            <button type="button" className="ss-primary" onClick={onGenerate} disabled={state === "working"}>
+            <button type="button" className="ss-primary" data-tool-primary data-jtbd-action onClick={onGenerate} disabled={state === "working"}>
               {state === "success" ? t.toolGenerateAgain : t.toolGenerate}
             </button>
             <button type="button" className="ss-secondary" onClick={onRandom} disabled={state === "working"}>
@@ -297,6 +299,9 @@ export default function FaceTool({ strings: t, hdHref }: { strings: UiStrings; h
                 {t.toolHdLineText}{" "}
                 <a href={hdHref}>{t.toolHdLink}</a>
               </p>
+            ) : null}
+            {result ? (
+              <p className="ss-result-data-line" data-tool-output>{resultJson}</p>
             ) : null}
             {result ? (
               <details className="ss-result-data">
