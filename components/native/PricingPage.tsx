@@ -65,7 +65,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
 
   return (
     <>
-      <SiteHeader currentPath={route.path} />
+      <SiteHeader config={config} />
       <main id="ss-main">
         <section className="ss-page-head">
           <div className="ss-container ss-pricing-head-row">
@@ -176,7 +176,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           }
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

@@ -3,48 +3,7 @@
   "description": "Plans for the cloud side of AI Face Generator: high-resolution face exports with a commercial use license. The free browser tool stays free.",
   "h1": "AI Face Generator pricing",
   "heroText": "",
-  "ctas": [
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "waffo"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly",
-      "provider": "waffo"
-    },
-    {
-      "label": "Get Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "waffo"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio_yearly",
-      "provider": "waffo"
-    },
-    {
-      "label": "Buy 50 HD Faces",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack_50",
-      "provider": "waffo"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "opening",

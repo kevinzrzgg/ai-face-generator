@@ -9,7 +9,7 @@ export default function RefundPage({ route, content, config }: NativeRouteProps)
   const page = sanitizePageContent(content);
   return (
     <>
-      <SiteHeader currentPath={route.path} />
+      <SiteHeader config={config} />
       <main id="ss-main">
         <LegalBody
           h1={page.h1 ?? "Refund Policy"}
@@ -18,7 +18,7 @@ export default function RefundPage({ route, content, config }: NativeRouteProps)
           language={config.language ?? "en"}
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

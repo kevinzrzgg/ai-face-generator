@@ -95,7 +95,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader currentPath={route.path} />
+      <SiteHeader config={config} />
       <main id="ss-main">
         <section className="ss-hero" id="face-tool">
           <div className="ss-hero-head"><h1>{page.h1}</h1></div>
@@ -170,7 +170,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </Section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

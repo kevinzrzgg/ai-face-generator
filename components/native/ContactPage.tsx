@@ -17,7 +17,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
   const kindItems = kinds?.items ?? [];
   return (
     <>
-      <SiteHeader currentPath={route.path} />
+      <SiteHeader config={config} />
       <main id="ss-main">
         <article>
         <section className="ss-page-head">
@@ -54,7 +54,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         ) : null}
         </article>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }
