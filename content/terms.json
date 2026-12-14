@@ -1,0 +1,48 @@
+{
+  "title": "Terms — AI Face Generator",
+  "description": "Terms of use for AI Face Generator: what the faces may be used for, the commercial use license, and what is not permitted.",
+  "h1": "Terms of use",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service is",
+      "body": "AI Face Generator makes synthetic faces: images of people who do not exist. The free tool renders on your device; paid plans render higher-resolution images in the cloud. Every face is generated from parameters or a seed and resembles no specific real person."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "This is a fake face generator, not an identity tool. You may not use its output to misrepresent a real person, to impersonate anyone, or in anything unlawful. You may not resell the output as a dataset or train other systems on it without a separate arrangement."
+    },
+    {
+      "id": "commercial-license",
+      "title": "Commercial use license",
+      "body": "Faces you download are yours to use, including in commercial projects — ads, games, publications, design mockups. A commercial use license for cloud exports is part of every paid plan; the free tool's output is for personal and testing use. No attribution is required, and no rights in a real person are transferred because none exists."
+    },
+    {
+      "id": "ownership",
+      "title": "Your images",
+      "body": "The images you generate are yours. The site keeps no claim over them and does not republish them."
+    },
+    {
+      "id": "warranty",
+      "title": "No warranty",
+      "body": "The service is provided as is, without a warranty of any particular result. Faces are generated automatically and can look imperfect; that is a property of the tool, not a defect to be claimed."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "Terms are dated and may change; the version on this page applies. Last updated 14 December 2026. Questions go through the [contact page](/contact/), plan questions to the [pricing page](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Generator"
+    }
+  }
+}

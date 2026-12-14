@@ -1,0 +1,51 @@
+{
+  "title": "Contact — AI Face Generator",
+  "description": "Write to the person who runs AI Face Generator: a wrong result, a missing feature, a billing question or a privacy request. The form on this page reaches the owner.",
+  "h1": "Contact",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "write",
+      "title": "What to write about",
+      "body": "AI Face Generator is an independent site run by its owner, and messages from this page reach that person directly. Most messages fall into one of the kinds below; whatever it is, include the details listed so it can be acted on without a second round of questions."
+    },
+    {
+      "id": "kinds",
+      "title": "Message kinds",
+      "body": "",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say what you entered — gender, age, emotion or seed — and what you expected instead. A screenshot of the face helps, but the inputs alone are usually enough."
+        },
+        {
+          "title": "A missing feature or idea",
+          "body": "Describe what you were trying to do and where the tool stopped you. Feature requests are read and weighed against the one-job rule: this site does one thing well."
+        },
+        {
+          "title": "A billing question",
+          "body": "Include the email address you paid with and roughly when the charge happened. Plan questions are answered on the [pricing page](/pricing/) first, so check the cards before writing."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and what it is connected to. What the site stores is listed on the [privacy page](/privacy/) — read it first and you may not need to write."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "The owner cannot produce a specific face of a specific real person — the tool makes synthetic faces, not likenesses. Requests to recreate a real individual are declined, as are requests that break the [terms of use](/terms/). The site also does not offer design services or custom image work."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Generator"
+    }
+  }
+}
