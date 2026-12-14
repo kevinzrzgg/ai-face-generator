@@ -174,6 +174,16 @@ export type SiteConfig = {
    * in-browser computation, and QA replays the acceptance samples against
    * the rendered tool. Absent on capability-era configs. */
   toolSpecs?: ToolSpec[];
+  /** Analytics tags the owner's connected accounts use (owner-accounts.md
+   * "Analytics"): data, never hard-coded in a component and never read from
+   * process.env. The site's AnalyticsTags loader reads exactly this. */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    plausible?: string | { src?: string; domain?: string };
+    cloudflare?: string | { token?: string };
+  };
   /** Pricing release authority, separate from required product capabilities. */
   publicSalesAllowed?: boolean;
   runtimeRequirements?: {

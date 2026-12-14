@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { AnalyticsTags } from "@/components/site/AnalyticsTags";
 
 // The site's shared chrome: reads lib/site-config.json (nav, footer groups,
 // brand) and composes the layout kit's Header and Footer with the design's own
@@ -40,6 +41,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 
   return (
     <>
+      <AnalyticsTags />
       <a className="ss-skip" href="#ss-main">
         {strings.skipToContent}
       </a>

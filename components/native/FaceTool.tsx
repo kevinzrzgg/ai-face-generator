@@ -224,7 +224,6 @@ export default function FaceTool({ strings: t, hdHref }: { strings: UiStrings; h
       <div
         className="ss-tool-part ss-result"
         aria-live="polite"
-        data-tool-output={resultJson}
       >
         {state === "working" ? (
           <div className="ss-progress" role="status">

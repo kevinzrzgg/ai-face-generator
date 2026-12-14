@@ -1,9 +1,12 @@
 // The contact inbox and the measurement store. The contact form posts
 // {name?, email, message} to POST /api/_site/contact and the row lands in
 // shipsite_contact_messages (D1), rate-limited per visitor. The events kit
-// posts {name, path, props, sid} to POST /api/_site/events; only aggregates
-// are stored — per day+name+path counters, no sid, attempt_id or checkout
-// reference ever retained.
+// posts {name, path, props, sid} to POST /api/_site/events; each event is
+// one row in shipsite_events in the measurement contract's shape
+// (id "evt_" + 16 hex, name, path, props JSON text, occurred_at ISO, sid —
+// sid only as the page sent it, empty in aggregate mode). The four payment
+// events are the Worker's own pay code alone ("evs_" ids): the route refuses
+// them and stores nothing.
 import { jsonResponse, sha256Hex } from "./respond.mjs";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -48,24 +51,52 @@ export async function contact(request, env) {
 // Keys that would carry an identifier out of aggregate mode.
 const PROP_DENYLIST = new Set(["sid", "attempt_id", "session_id", "checkout_id", "checkout_reference", "email", "ip", "user_id"]);
 
+// The measurement contract: a browser event name and the Worker-only payment
+// events, which the route refuses (only the pay code writes those, with
+// "evs_" ids; run_qa_checks posts checkout_completed here and expects 400).
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const RATE_LIMIT_EVENTS = 120;
+const eventHits = new Map(); // isolate-local: visitor -> [ms timestamps]
+
+function eventRateLimited(visitor) {
+  const now = Date.now();
+  const hits = (eventHits.get(visitor) ?? []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+  if (hits.length >= RATE_LIMIT_EVENTS) {
+    eventHits.set(visitor, hits);
+    return true;
+  }
+  hits.push(now);
+  eventHits.set(visitor, hits);
+  if (eventHits.size > 1000) eventHits.clear(); // keep the isolate map small
+  return false;
+}
+
 export async function events(request, env) {
   if (request.method !== "POST") return jsonResponse({ error: "method_not_allowed" }, 405);
+  if (!env.DB) return jsonResponse({ error: "storage_unavailable" }, 503);
   let body;
   try { body = await request.json(); } catch { body = null; }
-  const name = String(body?.name ?? "").slice(0, 64);
+  const name = String(body?.name ?? "");
+  if (!EVENT_NAME.test(name)) return jsonResponse({ error: "invalid_name" }, 400);
+  if (WORKER_ONLY_EVENTS.has(name)) return jsonResponse({ error: "worker_only_event" }, 400);
+  // Rate-limit per visitor: QA's visit header when present, else the IP hash.
+  const visit = request.headers.get("x-shipsite-qa-visit") || (await sha256Hex(`${request.headers.get("CF-Connecting-IP") ?? ""}|events`)).slice(0, 32);
+  if (eventRateLimited(visit)) return jsonResponse({ error: "rate_limited" }, 429);
   const path = String(body?.path ?? "/").slice(0, 256);
-  if (!name) return new Response(null, { status: 204 });
+  const sentSid = String(body?.sid ?? "").trim();
+  const sid = /^[A-Za-z0-9_-]{1,64}$/.test(sentSid) ? sentSid : ""; // only as the page sent it
   const props = body && typeof body.props === "object" && body.props !== null ? body.props : {};
   const clean = {};
   for (const [key, value] of Object.entries(props)) {
     if (PROP_DENYLIST.has(key.toLowerCase()) || /attempt|checkout/i.test(key)) continue;
     clean[key] = typeof value === "string" ? value.slice(0, 120) : value;
   }
-  const day = new Date().toISOString().slice(0, 10);
+  const id = `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
   try {
     await env.DB.prepare(
-      "INSERT INTO shipsite_events (day, name, path, props, count) VALUES (?, ?, ?, ?, 1) ON CONFLICT (day, name, path) DO UPDATE SET count = count + 1, props = excluded.props",
-    ).bind(day, name, path, JSON.stringify(clean).slice(0, 2000)).run();
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+    ).bind(id, name, path, JSON.stringify(clean).slice(0, 2000), new Date().toISOString(), sid).run();
   } catch { /* measurement never breaks the visitor's page */ }
   return new Response(null, { status: 204 });
 }
