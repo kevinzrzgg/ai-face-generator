@@ -25,15 +25,15 @@
         },
         {
           "title": "Pro yearly",
-          "body": "The same 100 cloud HD exports a month at 1024×1024, no watermark, commercial use included — about 18% less than paying monthly."
+          "body": "The Pro plan billed once a year — about 18% less than paying monthly."
         },
         {
           "title": "Studio",
-          "body": "500 cloud HD exports a month at 1024×1024, no watermark, commercial use included. For teams that publish more."
+          "body": "500 cloud HD exports a month — five times the Pro volume — for teams that publish more."
         },
         {
           "title": "Studio yearly",
-          "body": "The same 500 cloud HD exports a month at 1024×1024, no watermark, commercial use included — about 17% less than paying monthly."
+          "body": "The Studio plan billed once a year — about 17% less than paying monthly."
         },
         {
           "title": "50 HD Faces Pack",
@@ -114,8 +114,7 @@
             ],
             "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-14"
+        ]
       }
     },
     {
@@ -132,7 +131,7 @@
   "faq": [
     {
       "question": "How does the first-month intro price work?",
-      "answer": "The intro price applies to your first month of a monthly plan, for new customers, one per customer. After the first month the plan renews at its regular monthly price, shown on each plan card. Cancel before the renewal date and you pay nothing more."
+      "answer": "Once the intro month is over, a monthly plan renews at its regular monthly price, shown on each plan card. Cancel before the renewal date and you pay nothing more."
     },
     {
       "question": "Can I cancel my subscription?",
@@ -208,7 +207,7 @@
             "name": "How does the first-month intro price work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The intro price applies to your first month of a monthly plan, for new customers, one per customer. After the first month the plan renews at its regular monthly price, shown on each plan card. Cancel before the renewal date and you pay nothing more."
+              "text": "Once the intro month is over, a monthly plan renews at its regular monthly price, shown on each plan card. Cancel before the renewal date and you pay nothing more."
             }
           },
           {

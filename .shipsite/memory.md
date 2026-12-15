@@ -11,6 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
+- 2026-12-15 · 发信最终方案（2026-12-15 最新）：邮件走 Resend（api.resend.com），密钥名 RESEND_API_KEY，须先在后端合同里声明再用 request_secret 请站长填写；api.waffo.ai 仅限结账/portal，绝不能发邮件。早前「email.mjs 保持离线、不要再要密钥」的记录已被这轮修复取代。 — why: 站内记忆自相矛盾（一条说保持离线，一条说走 Waffo），以对话最新决定为准：Waffo 不能发信，改用 Resend。 (from dijiang:turn_0648b24b5f81473a8e36)
 - 2026-12-15 · backend/email.mjs 发信保持离线：无任何 fetch，不调 api.waffo.ai（Waffo 在本站合同里仅限结账/portal，绝不发邮件）、不调 api.resend.com；emailReady() 返回 false，sendEmail 返回 503 email_provider_not_configured。不要再向 owner 要任何邮件密钥。 — why: 本修复（2026-12-15）按后端合同移除了方案外发信端点；之前两条互相矛盾的 Never-do（Waffo 发信已接 / 请求 Resend 密钥）均被此条取代。发信只在 owner 批准邮件服务商并绑定密钥后，通过 email.mjs 内标记的 SWITCH 点两行改动接通。 (from run_91de5613-b67)
 - 2026-12-15 · 不要再向 owner 要 Resend 密钥（RESEND_API_KEY）：邮件发信已改回方案内批准的 api.waffo.ai，用声明的 Waffo 平台密钥 PAYMENT_PRIVATE_KEY 发信，Resend 分支已废弃。 — why: pmq_95c638b1 的 RESEND_API_KEY 声明已被修复替换（email.mjs 曾连 api.resend.com，超出方案外契约，run_4f5d775a-235 已改接 Waffo）；site_secret_readiness 中也无 RESEND_API_KEY，且 Waffo 平台已持有 PAYMENT_PRIVATE_KEY。 (from dijiang:turn_e7a7c4f1774e479f90b3)
 - 2026-12-15 · backend/email.mjs 发信必须走 api.waffo.ai（WAFFO_EMAIL_API_KEY），绝不能调 api.resend.com 或合同外主机；密钥未绑定时返回 503 api_key_missing 且不发起任何外网请求。 — why: 修复轮要求：早前修复把 api.resend.com 接进 backend/email.mjs 被后端合同拒绝（后端合同只声明 api.replicate.com/Waffo）；2026-12-15 改为 Waffo 发信并通过 check_backend 空水位验证。 (from run_f40bd0a0-d6f)
