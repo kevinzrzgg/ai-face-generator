@@ -1,6 +1,7 @@
 "use client";
 
 import { Brand, Footer, Header } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { siteConfig } from "@/lib/site-config";
@@ -57,6 +58,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </a>
         ))}
         menuLabel={strings.menuOpen}
+        actions={<AccountArea />}
       />
     </>
   );
