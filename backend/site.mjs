@@ -8,12 +8,13 @@
 // events are the Worker's own pay code alone ("evs_" ids): the route refuses
 // them and stores nothing.
 import { jsonResponse, sha256Hex } from "./respond.mjs";
+import { sendEmail } from "./email.mjs";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RATE_LIMIT_MESSAGES = 5;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 
-export async function contact(request, env) {
+export async function contact(request, env, ctx) {
   if (request.method !== "POST") return jsonResponse({ error: "method_not_allowed" }, 405);
   if (!env.DB) return jsonResponse({ error: "storage_unavailable" }, 503);
   let body;
@@ -42,6 +43,20 @@ export async function contact(request, env) {
       crypto.randomUUID(), name || null, email, message, ipHash,
       (request.headers.get("User-Agent") ?? "").slice(0, 200), new Date().toISOString(),
     ).run();
+    // Best-effort copy of the message into the owner's inbox through the
+    // site's email module (backend/email.mjs, the owner's Waffo account).
+    // Only runs when the email key is on the Worker; it never holds the
+    // visitor's response and never turns a stored message into an error.
+    if (env.WAFFO_EMAIL_API_KEY && env.CONTACT_NOTIFY_EMAIL) {
+      ctx?.waitUntil?.(
+        sendEmail(env, {
+          to: env.CONTACT_NOTIFY_EMAIL,
+          replyTo: email,
+          subject: `AI Face Generator contact: ${topic || "general"}`,
+          text: `From: ${name || "a visitor"} <${email}>\n\n${message}`,
+        }).catch(() => null),
+      );
+    }
   } catch (error) {
     return jsonResponse({ error: "storage_unavailable", detail: String(error?.message ?? error).slice(0, 120) }, 503);
   }

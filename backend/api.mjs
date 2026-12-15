@@ -118,7 +118,7 @@ export async function handleApiRequest(request, env, ctx) {
     case "POST /api/generate/hd":
       return generateHd(request, env, ctx);
     case "POST /api/_site/contact":
-      return contact(request, env);
+      return contact(request, env, ctx);
     case "POST /api/_site/events":
       return events(request, env);
     case "GET /api/_site/stats":
