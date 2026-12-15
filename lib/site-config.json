@@ -207,12 +207,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/ai-avatar-generator/",
+      "contentKey": "ai-avatar-generator",
+      "role": "tool_variant",
+      "title": "AI Avatar Generator — Free, Online, No Watermark",
+      "description": "Create free AI portrait avatars in your browser with gender, age and emotion controls. No sign-up, no watermark — your images never leave your device.",
+      "index": true,
+      "navLabel": "AI Avatar Generator",
+      "lastModified": "2026-12-15",
+      "canonical": "/ai-avatar-generator/"
     }
   ],
   "nav": [
     {
       "label": "Home",
       "href": "/"
+    },
+    {
+      "label": "AI Avatar Generator",
+      "href": "/ai-avatar-generator/"
     },
     {
       "label": "Pricing",
@@ -1233,6 +1248,10 @@
         {
           "label": "AI Face Generator",
           "href": "/"
+        },
+        {
+          "label": "AI Avatar Generator",
+          "href": "/ai-avatar-generator/"
         },
         {
           "label": "Pricing",

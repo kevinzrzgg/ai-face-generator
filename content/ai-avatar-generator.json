@@ -1,0 +1,76 @@
+{
+  "title": "AI Avatar Generator — Free, Online, No Watermark",
+  "description": "Create free AI portrait avatars in your browser with gender, age and emotion controls. No sign-up, no watermark — your images never leave your device.",
+  "h1": "AI Avatar Generator",
+  "heroText": "Portrait avatars made in your browser — free, no sign-up, no watermark.",
+  "ctas": [
+    {
+      "label": "See HD plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "The avatar generator",
+      "body": "This is the same on-device generator that powers our [AI face generator](/), preset here for portrait avatars: a single face, head and shoulders, on a plain background. The gender, age and emotion controls are already set to defaults that work with no adjusting — a young-adult, friendly expression — so you can press generate and get a usable avatar on your first try. Move any slider and the next result follows it. Everything runs on your own device, and the sample below shows exactly the kind of output this preset produces: a fully synthetic portrait you could drop straight into a profile circle."
+    },
+    {
+      "id": "the-offer",
+      "title": "Free, private, yours",
+      "body": "The generator is free and needs no account — open the page and start. Your images are never uploaded: the whole model runs inside your browser, so nothing leaves your device, which you can confirm in your browser's network panel. Downloads carry no watermark."
+    },
+    {
+      "id": "download",
+      "title": "Downloading your avatar",
+      "body": "When you like a result, download it directly as a PNG file. The free download is low-resolution — 256×256 — which is plenty for profile circles, comment avatars and small team badges. If you need the same avatar large enough for print or a hero image, the paid plans on the [pricing page](/pricing/) add high-resolution exports with a commercial use license."
+    },
+    {
+      "id": "use-cases",
+      "title": "Where an AI avatar fits",
+      "body": "A generated portrait solves the same problem in many places. Social profiles: when you'd rather not put your own photo on a public account, an avatar gives you a consistent, presentable face instead of an empty silhouette. Forums and communities: many boards expect an avatar, and a synthetic one sidesteps using a celebrity image or a scraped photo that belongs to someone else. Gaming: use a generated portrait as a character sheet avatar, a forum tag for your guild, or a placeholder until you commission real art. Team and project pages: for internal wikis, beta signups, test accounts and design mockups, avatars fill profile slots without sourcing or licensing real photography. And because every face here is fully synthetic — generated from parameters, not sampled from any photograph — no avatar is a picture of a real, living person. You can tell a client or a platform that the image is machine-made with nothing to attribute or clear."
+    },
+    {
+      "id": "tips",
+      "title": "Choosing parameters that suit a profile photo",
+      "body": "The gender, age and emotion controls do the heavy lifting. A few habits make the result read better as an avatar:",
+      "items": [
+        {
+          "title": "Match gender and age to the account",
+          "body": "For a persona you'll keep, pick gender and age settings you can regenerate consistently — note them down, since the same parameters bring you back to a similar look."
+        },
+        {
+          "title": "Choose a calm, positive emotion",
+          "body": "Slightly friendly or neutral expressions survive small crops best. Extreme emotions look dramatic at full size and unclear at 40 pixels."
+        },
+        {
+          "title": "Keep the background simple",
+          "body": "The portrait preset already uses a plain background — keep it that way. Busy backgrounds turn to noise once the image is cropped into a circle."
+        },
+        {
+          "title": "Generate several, then crop-test",
+          "body": "Download two or three candidates and view each at avatar size before committing. The one with the clearest silhouette around the head usually wins."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "Make your avatar now",
+      "body": "Scroll back to the generator, set the gender, age and emotion you want, and generate your first avatar — it takes one click and the image never leaves your device. If you'd rather have a full-face image than a portrait crop, the [main generator](/) handles that; for high-resolution commercial downloads, see [pricing](/pricing/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free?",
+      "answer": "Yes. Generating and downloading avatars costs nothing, there is no account to create, and there is no cap on how many times you generate. Only the high-resolution commercial exports on the pricing page are paid."
+    },
+    {
+      "question": "Is the face a real person?",
+      "answer": "No. Every avatar is generated from parameters inside the model — there is no source photograph behind it, so it is not any real, living person."
+    },
+    {
+      "question": "What resolution can I download?",
+      "answer": "The free download is a 256×256 PNG without a watermark — sized for profile pictures and small badges. Higher-resolution exports for print and commercial work come with the paid plans."
+    }
+  ]
+}

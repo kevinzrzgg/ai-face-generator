@@ -76,10 +76,20 @@ function SelectField({ id, label, value, options, onChange }: {
   );
 }
 
-export default function FaceTool({ strings: t, hdHref }: { strings: UiStrings; hdHref: string }) {
+export default function FaceTool({
+  strings: t,
+  hdHref,
+  variant,
+}: {
+  strings: UiStrings;
+  hdHref: string;
+  /** A preset of the same engine: "avatar" starts at a young-adult, friendly portrait. */
+  variant?: "avatar";
+}) {
+  const presetEmotion: Emotion = variant === "avatar" ? "happy" : "neutral";
   const [gender, setGender] = useState<Gender>("female");
   const [age, setAge] = useState<Age>("young");
-  const [emotion, setEmotion] = useState<Emotion>("neutral");
+  const [emotion, setEmotion] = useState<Emotion>(presetEmotion);
   const [seedText, setSeedText] = useState("");
   const [seedError, setSeedError] = useState<string | null>(null);
   const [state, setState] = useState<ToolState>("idle");
@@ -101,12 +111,12 @@ export default function FaceTool({ strings: t, hdHref }: { strings: UiStrings; h
   // stay where the visitor set them (P1) — the sample never hijacks them.
   useEffect(() => {
     try {
-      setSample(renderFace({ gender: "female", age: "young", emotion: "neutral", seed: 42 }));
+      setSample(renderFace({ gender: "female", age: "young", emotion: presetEmotion, seed: 42 }));
     } catch {
       // No canvas: the placeholder card stays and Generate reports the error honestly.
     }
     return clearTimers;
-  }, [clearTimers]);
+  }, [clearTimers, presetEmotion]);
 
   const run = useCallback((seed: number) => {
     clearTimers();
