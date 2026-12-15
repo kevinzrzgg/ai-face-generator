@@ -7,6 +7,7 @@ import { Cards, Closing, Faq, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import FaceTool from "./FaceTool";
+import WeeklyResults from "./WeeklyResults";
 import { sanitizePageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -103,7 +104,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <main id="ss-main">
         <section className="ss-hero" id="face-tool">
           <div className="ss-hero-head"><h1>{page.h1}</h1></div>
-          <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} /></div>
+          <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} /><WeeklyResults /></div>
           <div className="ss-hero-intro"><p>{page.heroText}</p></div>
         </section>
         {sections.map((section) => {

@@ -7,7 +7,7 @@ import { jsonResponse, forBrowserElse } from "./respond.mjs";
 import { currentUser, clearSessionCookieHeader } from "./auth.mjs";
 import { planResponse, statusResponse, checkout, payReturn, webhook, portal } from "./pay.mjs";
 import { generateHd } from "./hd.mjs";
-import { contact, events } from "./site.mjs";
+import { contact, events, stats } from "./site.mjs";
 
 const OAUTH_STATE_COOKIE = "sh_oauth_state";
 
@@ -121,6 +121,8 @@ export async function handleApiRequest(request, env, ctx) {
       return contact(request, env);
     case "POST /api/_site/events":
       return events(request, env);
+    case "GET /api/_site/stats":
+      return stats(request, env);
     default:
       return forBrowserElse(request, new URL("/", url).href, { error: "not_found" }, 404);
   }

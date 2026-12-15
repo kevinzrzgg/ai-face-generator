@@ -100,3 +100,21 @@ export async function events(request, env) {
   } catch { /* measurement never breaks the visitor's page */ }
   return new Response(null, { status: 204 });
 }
+
+// GET /api/_site/stats: one public aggregate for the page — how many face
+// generations finished in the last 7 days (task_complete events). Only a
+// count leaves here; never a row, a sid or a path.
+export async function stats(request, env) {
+  if (request.method !== "GET") return jsonResponse({ error: "method_not_allowed" }, 405);
+  const empty = { results7d: 0 };
+  if (!env.DB) return jsonResponse(empty);
+  try {
+    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at > ?",
+    ).bind(since).first();
+    return jsonResponse({ results7d: Number(row?.n ?? 0) });
+  } catch {
+    return jsonResponse(empty);
+  }
+}
