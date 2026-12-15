@@ -468,9 +468,33 @@ main .ss-faq { border-block-start: 0; }
 .ss-plan-set { display: flex; flex-direction: column; gap: 14px; }
 .ss-plan-set .ss-plan { padding: 24px; }
 .ss-plan-note { font-size: 13.5px; color: var(--text-faint); margin: 2px 0 0; grid-column: 1 / -1; }
-.ss-billing-toggle { margin: 0; }
-main:has(#billing-month:checked) .ss-plan-set[data-billing-set="year"],
-main:has(#billing-year:checked) .ss-plan-set[data-billing-set="month"] { display: none; }
+/* Per-card billing switch (owner request: each paid plan's header carries
+   its own Monthly/Annual switch, like the reference design): the card holds
+   both billing states in the HTML and CSS shows the checked one. */
+.ss-plan-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.ss-plan-head .ss-plan-name { margin: 0; }
+.ss-card-billing { margin: 0; }
+.ss-card-billing label { padding: 6px 14px; font-size: 13.5px; }
+.ss-plan-billing-set { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.ss-plan-billing:has(.ss-card-billing input[value="month"]:checked) .ss-plan-billing-set[data-billing="year"],
+.ss-plan-billing:has(.ss-card-billing input[value="year"]:checked) .ss-plan-billing-set[data-billing="month"] { display: none; }
+
+/* Sales are paused: the paid plans' call to action stays in the pending
+   state (no working checkout button); the checkout route answers the paused
+   state honestly. */
+.ss-plan-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-quiet);
+  background: var(--surface);
+}
 .ss-col-featured { background: rgba(255, 106, 94, 0.08); }
 @media (max-width: 860px) {
   .ss-pricing { grid-template-columns: 1fr; }

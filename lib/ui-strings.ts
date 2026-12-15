@@ -108,6 +108,7 @@ const primary = {
   planPeriodMonthly: "Monthly",
   planPeriodYearly: "Yearly",
   planNotOnSale: "Not on sale yet — the free tool needs no plan.",
+  planComingSoon: "Coming soon",
   plansFreeAction: "Open the free generator",
 
   // ---- Contact form ----
