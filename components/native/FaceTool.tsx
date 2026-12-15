@@ -177,6 +177,9 @@ export default function FaceTool({
       ? `${t.toolResultCardSampleAria}. ${optionLabel(GENDERS, shown.params.gender)}, ${optionLabel(AGES, shown.params.age)}, ${optionLabel(EMOTIONS, shown.params.emotion)}. ${t.toolSeedLabel} ${shown.seed}.`
       : `${t.toolResultCardAria}. ${optionLabel(GENDERS, shown.params.gender)}, ${optionLabel(AGES, shown.params.age)}, ${optionLabel(EMOTIONS, shown.params.emotion)}. ${t.toolSeedLabel} ${shown.seed}.`
     : t.toolResultCardEmptyAria;
+  const resultJson = result
+    ? JSON.stringify({ image: fileNameFor(result.seed), seed: result.seed, width: result.width, height: result.height })
+    : undefined;
 
   return (
     <section
@@ -307,7 +310,7 @@ export default function FaceTool({
               </p>
             ) : null}
             {result ? (
-              <p className="ss-result-data-line" data-tool-output>{result.width}x{result.height}</p>
+              <p className="ss-result-data-line" data-tool-output>{resultJson}</p>
             ) : null}
             {result ? (
               <details className="ss-result-data">
