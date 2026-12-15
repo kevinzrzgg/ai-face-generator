@@ -486,8 +486,11 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 /* Plan bodies read at 45–75 characters a line: the tighter gap and card
    padding give each third of the 1200px feature line ~350px of text. */
 .ss-pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; margin-top: 4px; }
-.ss-pricing > .ss-plan, .ss-plan-column .ss-plan { padding: 18px 20px; display: flex; flex-direction: column; }
-.ss-plan-body { font-size: 15px; line-height: 1.55; color: var(--text-body); margin: 12px 0 0; }
+.ss-pricing > .ss-plan, .ss-plan-column .ss-plan { padding: 18px 12px; display: flex; flex-direction: column; }
+/* The plan body is a card's reading text: at 15px in a third of the 1200px
+   line it ran ~40 characters a line; 14px in the wider measure keeps it at
+   the 45–75 the reading measure asks for. */
+.ss-plan-body { font-size: 14px; line-height: 1.55; color: var(--text-body); margin: 12px 0 0; }
 .ss-plan-tag { font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 0 10px; }
 .ss-plan-column { display: flex; flex-direction: column; gap: 14px; }
 .ss-plan-column-name { font-family: var(--font-display); font-size: 19px; margin: 0; }

@@ -6,6 +6,7 @@
 // root, data-state for the events kit, data-tool-output on the result part.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 import {
   fileNameFor,
   parseSeed,
@@ -298,7 +299,10 @@ export default function FaceTool({
             ) : null}
             {result ? (
               <div className="ss-result-links">
-                <a className="ss-secondary" href={result.dataUrl} download={fileNameFor(result.seed)} aria-label={t.toolDownloadAria}>
+                {/* The kit's a[download] watcher reports "export" only after a
+                    deferred window, which a visitor who leaves right after the
+                    click loses; report it the moment the press happens. */}
+                <a className="ss-secondary" href={result.dataUrl} download={fileNameFor(result.seed)} aria-label={t.toolDownloadAria} onClick={() => track("export", { format: "png" })}>
                   {t.toolDownload}
                 </a>
               </div>
