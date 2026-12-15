@@ -74,7 +74,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://ai-face-generator.kevinzrzgg.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://aifacegenerator.org"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
 SHIPSITE_PUBLIC_SALES_ALLOWED = "0"

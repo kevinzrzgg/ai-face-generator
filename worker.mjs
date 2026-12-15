@@ -165,12 +165,23 @@ export function publicHostRedirect(request, env) {
   try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
   if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
       !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  // The hosts a visitor may arrive on instead of the domain: the www twin
+  // when the site serves the apex, and, in production only, the Worker's own
+  // workers.dev address — the domain (NEXT_PUBLIC_SITE_URL) is where
+  // canonical, sitemap, robots.txt and og:url point, so a workers.dev page
+  // hands the visitor and the same path and query to that address. Both
+  // redirects are GET/HEAD only and skip the sensitive-path and token-query
+  // routes below, so a webhook or OAuth callback sent to the wrong host is
+  // answered there, not replayed onto the domain. 301 for the workers.dev
+  // move (the transport rule names it), 308 for the www twin as before.
   const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
-  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+  const onWorkersDev = url.hostname.endsWith(".workers.dev");
+  if ((url.hostname !== twin && !onWorkersDev) ||
+      !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
       /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
       /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
   url.hostname = site.hostname;
-  return url.href;
+  return { href: url.href, status: onWorkersDev ? 301 : 308 };
 }
 
 // Keep only public content-addressed styles at the edge. Never substitute a
@@ -218,7 +229,7 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...previewTag } });
     const canonical = publicHostRedirect(request, env);
-    if (canonical) return Response.redirect(canonical, 308);
+    if (canonical) return Response.redirect(canonical.href, canonical.status);
     // The site's own API (backend/*.mjs): JSON routes and the few browser
     // redirects, answered ahead of the static asset layer.
     if (new URL(request.url).pathname.startsWith("/api/")) {

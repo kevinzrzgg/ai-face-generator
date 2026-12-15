@@ -14,7 +14,7 @@ import { AnalyticsTags } from "@/components/site/AnalyticsTags";
 // component so aria-current follows the real pathname, not a prop each page
 // must pass. The brand mark is the comp's: a coral face oval on the dark ground.
 
-const EMAIL = "hello@ai-face-generator.com";
+const EMAIL = "hello@aifacegenerator.org";
 
 function BrandMark({ config }: { config: SiteConfig }) {
   return (

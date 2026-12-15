@@ -1290,7 +1290,7 @@
       ]
     }
   ],
-  "footerNote": "Every face on this site is synthetic and clearly labelled as such; AI Face Generator is an independent tool with no affiliation to Fotor, FaceAI or Generated Photos. Free generation runs in your browser; questions go to hello@ai-face-generator.com or the contact form — replies usually within two business days.",
+  "footerNote": "Every face on this site is synthetic and clearly labelled as such; AI Face Generator is an independent tool with no affiliation to Fotor, FaceAI or Generated Photos. Free generation runs in your browser; questions go to hello@aifacegenerator.org or the contact form — replies usually within two business days.",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1299,6 +1299,12 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-G77KRWM367"
-  }
+    "ga4": "G-G77KRWM367",
+    "clarity": "ztad2f71ih",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aifacegenerator.org"
+    }
+  },
+  "googleSiteVerification": "gCZoNMdyz_qBT11sl64ptq5RiVT2wReKGsJ1CcSbej8"
 }
