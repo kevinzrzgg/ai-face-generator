@@ -8,7 +8,7 @@
 // events are the Worker's own pay code alone ("evs_" ids): the route refuses
 // them and stores nothing.
 import { jsonResponse, sha256Hex } from "./respond.mjs";
-import { sendEmail } from "./email.mjs";
+import { sendEmail, emailReady } from "./email.mjs";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RATE_LIMIT_MESSAGES = 5;
@@ -44,10 +44,10 @@ export async function contact(request, env, ctx) {
       (request.headers.get("User-Agent") ?? "").slice(0, 200), new Date().toISOString(),
     ).run();
     // Best-effort copy of the message into the owner's inbox through the
-    // site's email module (backend/email.mjs, the owner's Waffo account).
-    // Only runs when the email key is on the Worker; it never holds the
+    // site's email module (backend/email.mjs). Only runs when a mail
+    // provider is approved and bound (emailReady()); it never holds the
     // visitor's response and never turns a stored message into an error.
-    if (env.PAYMENT_PRIVATE_KEY && env.CONTACT_NOTIFY_EMAIL) {
+    if (emailReady(env) && env.CONTACT_NOTIFY_EMAIL) {
       ctx?.waitUntil?.(
         sendEmail(env, {
           to: env.CONTACT_NOTIFY_EMAIL,
