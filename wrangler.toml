@@ -28,10 +28,10 @@ SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
 SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 # Secrets read when present: REPLICATE_API_TOKEN + REPLICATE_HD_MODEL (the HD
 # line), GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in), PAYMENT_* (Waffo:
-# checkout, portal and — via PAYMENT_PRIVATE_KEY — outgoing email through
-# api.waffo.ai, backend/email.mjs; the email key is the owner's Waffo
-# platform key, not a separate secret; without a key email answers 503
-# api_key_missing and nothing external is contacted).
+# checkout and portal only — the backend contract does not approve Waffo as a
+# mail sender, so outgoing email stays pending until the owner approves a mail
+# provider and its key is bound; until then backend/email.mjs answers 503
+# email_provider_not_configured and contacts no external service).
 # The EXPORTS R2 binding waits until the account's R2 is enabled (API 10042,
 # 2026-12-14); POST /api/generate/hd answers 503 exports_storage_missing then.
 

@@ -1,39 +1,57 @@
-// Outgoing email for the site (verification mail, contact notifications,
-// receipts). The plan's approved provider is the owner's own Waffo account
-// (api.waffo.ai) — the same account the payments run on, so the email key is
-// the Waffo platform's PAYMENT_PRIVATE_KEY, which the owner's verified Waffo
-// payment platform provides to every engineer run. Never Resend and never any
-// other host: the earlier repair wired api.resend.com here, which the plan's
-// backend contract does not declare, and the send was refused (memory
-// 2026-12-15). The backend contract declares PAYMENT_PRIVATE_KEY; it never
-// declared a separate email key, so the email reads that platform key.
+// Outgoing email for the site (contact notifications, future verification
+// mail, receipts) is PENDING: no mail provider is approved for this backend
+// yet. The plan's contract allows checkout on the owner's Waffo payment
+// platform (api.waffo.ai) — it never approved Waffo as a mail sender (and an
+// earlier repair's api.resend.com was never declared either), so both of
+// those endpoints are gone from here and the mail path stays parked until
+// the owner approves a mail provider and its key is bound on the Worker.
 //
-// Not bound yet (no PAYMENT_PRIVATE_KEY on the Worker): emailReady() is false
-// and sendEmail() answers the contract's 503 api_key_missing without opening
-// any connection — callers degrade honestly, and this same code turns itself
-// on the moment the owner's Waffo key is piped onto the preview and
-// production Workers with `wrangler secret put PAYMENT_PRIVATE_KEY`.
+// Until then nothing here claims a delivery: emailReady() is false and
+// sendEmail() degrades honestly with the contract's 503
+// { error: "email_provider_not_configured" } without opening any connection.
+// Callers treat that as "kept, not sent" and never turn it into an error for
+// the visitor.
+//
+// Switch-on (when the owner approves a provider and its key is piped onto
+// the preview and production Workers with `wrangler secret put` under the
+// provider's declared name): set MAIL_PROVIDER below to the provider's id,
+// point the provider call at its own endpoint with its own key, and flip the
+// two switches marked SWITCH. The validation, payload shape and return
+// contract below already match what the callers expect, so nothing else
+// changes.
 
-const EMAIL_ENDPOINT = "https://api.waffo.ai/v1/email/send";
+// SWITCH 1: the approved provider's id ("resend", "postmark", ...). null
+// means nothing is approved — the mail path stays parked and offline.
+const MAIL_PROVIDER = null;
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** True only when the owner's Waffo payment key is on the Worker. Never probes the network. */
+/**
+ * True only when an approved mail provider's key is actually bound on the
+ * Worker. With MAIL_PROVIDER unset no key can turn this true, so it is false
+ * on every environment today. Never probes the network.
+ */
 export function emailReady(env) {
-  return Boolean(env.PAYMENT_PRIVATE_KEY);
+  // SWITCH 2: once MAIL_PROVIDER above names the approved provider and its
+  // key is bound on the Worker under the name the backend contract declares,
+  // this becomes Boolean(MAIL_PROVIDER && env.MAIL_API_KEY) and email goes
+  // live with the next deploy that carries the bound key.
+  return Boolean(MAIL_PROVIDER);
 }
 
 /**
- * Send one message through the owner's Waffo account. With no key bound this
- * never reaches any external service: it answers the contract's
- * 503 { error: "api_key_missing" } shape as a plain result.
+ * Send one message through the approved mail provider. With no provider
+ * approved this never reaches any external service — no fetch is made at
+ * all — and answers 503 { error: "email_provider_not_configured" } as a
+ * plain result, so nothing here claims a message was delivered.
  */
 export async function sendEmail(env, { to, subject, text, html, replyTo } = {}) {
   if (!emailReady(env)) {
     return {
       ok: false,
       status: 503,
-      error: "api_key_missing",
-      detail: "No email key is bound yet; PAYMENT_PRIVATE_KEY (the owner's Waffo platform key) is missing on the Worker.",
+      error: "email_provider_not_configured",
+      detail: "No mail provider is approved and bound yet; outgoing email is pending and nothing was sent.",
     };
   }
   const address = String(to ?? "").trim();
@@ -47,18 +65,10 @@ export async function sendEmail(env, { to, subject, text, html, replyTo } = {}) 
   if (from) payload.from = from;
   if (typeof html === "string" && html.trim()) payload.html = html.slice(0, 20000);
   if (replyTo && EMAIL.test(String(replyTo).trim())) payload.reply_to = String(replyTo).trim();
-  let response;
-  try {
-    response = await fetch(EMAIL_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.PAYMENT_PRIVATE_KEY}` },
-      body: JSON.stringify(payload),
-    });
-  } catch (error) {
-    return { ok: false, status: 502, error: "email_unreachable", detail: String(error?.message ?? error).slice(0, 120) };
-  }
-  if (!response.ok) {
-    return { ok: false, status: 502, error: "email_send_failed", detail: `provider status ${response.status}` };
-  }
-  return { ok: true, status: response.status };
+  // The provider call goes here when MAIL_PROVIDER is set: POST `payload` to
+  // that provider's own endpoint with its own bound key, then return
+  // { ok: true, status: response.status } on success and the existing 502
+  // shapes below on failure. Until then the gate above already answered, so
+  // this line is unreachable while mail is parked.
+  return { ok: false, status: 503, error: "email_provider_not_configured", detail: "No mail provider is approved and bound yet." };
 }
