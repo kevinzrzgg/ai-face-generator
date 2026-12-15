@@ -62,7 +62,7 @@
     {
       "id": "privacy",
       "title": "Your device does the work",
-      "body": "The free face runs entirely on your own device, and the file it makes never leaves your browser — nothing is uploaded. The optional HD download in the paid plans runs on a stronger cloud model instead, and that one does send your input to our server. The [privacy policy](/privacy/) lists every category of data the site handles and how long each one is kept."
+      "body": "The free face runs entirely on your own device, and the file it makes never leaves your browser — nothing is uploaded. The optional HD download in the paid plans runs on a stronger cloud model instead, and that one does send your input to our server. The [privacy policy](/privacy/) lists every category of data the site handles and how long each one is kept. Every face is drawn from parameters by code, not taken from photos of anyone — the people in the images do not exist, so using them carries no model-release or likeness (portrait-rights) concerns; see the [terms of use](/terms/) for the full acceptable-use rules."
     },
     {
       "id": "comparison",
