@@ -31,21 +31,26 @@ const TIER_FIGURES: Record<
   pack_50: { amount: "$9", period: "once" },
 };
 
+// The site launches free first: sign-in and payments are not connected yet,
+// so paid tiers show no checkout control and no link into /api/pay — the paid
+// call to action is a non-link "coming soon" state, and a later change turns
+// sales on.
+
 type PlanItem = { title?: string; body?: string };
 
 /** /pricing/ — three plan columns on one desktop screen: Free, the cloud HD
- * subscription (its monthly and yearly sizes switched by the billing toggle
- * beside the headline, both sets in the HTML), and the one-time HD pack.
- * Sales are paused (publicSalesAllowed), so the tiers are info cards with an
- * honest note — no checkout control — and the page's one action leads back
- * to the free tool. */
+ * subscription (each paid card carries its own Monthly/Annual switch in the
+ * card header, both billing states in the HTML), and the one-time HD pack.
+ * Sales are paused (publicSalesAllowed=false), so each paid tier's call to
+ * action is a non-link "coming soon" state — no checkout target, no /api/pay
+ * link; the page's one working action leads back to the free tool. */
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const page = sanitizePageContent(content);
   const t = uiStringsFor(config.language ?? "en");
   const items: PlanItem[] = [];
   for (const section of page.sections) if (section.id === "plans") items.push(...(section.items ?? []));
   const byTitle = new Map(items.map((item) => [item.title ?? "", item]));
-  const card = (title: string) => {
+  const card = (title: string, paid = false) => {
     const item = byTitle.get(title);
     if (!item) return null;
     const id = TIER_IDS[title] ?? "";
@@ -59,6 +64,50 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <span className="ss-plan-period">{fig?.period}</span>
         </p>
         <p className="ss-plan-body">{renderInline(item.body ?? "", `plan-${id}`)}</p>
+        {paid ? <span className="ss-plan-cta ss-plan-cta-pending">{t.planComingSoon}</span> : null}
+      </article>
+    );
+  };
+
+  // Pro and Studio: one card per plan (owner request — the Monthly/Annual
+  // switch sits in the card's own header, like the reference design) that
+  // holds both billing states in the HTML and switches that card's price
+  // figure, period line and plan body between the monthly and yearly tier.
+  const paidCard = (title: string) => {
+    const item = byTitle.get(title);
+    if (!item) return null;
+    const id = TIER_IDS[title] ?? "";
+    const fig = TIER_FIGURES[id];
+    const yearlyFig = TIER_FIGURES[`${id}_yearly`];
+    const yearly = byTitle.get(`${title} yearly`);
+    const state = (billing: "month" | "year", tierItem: PlanItem | undefined, tierId: string, stateFig: typeof fig) => (
+      <div className="ss-plan-billing-set" data-billing={billing} data-product={tierId}>
+        <p className="ss-plan-price">
+          {billing === "month" && stateFig?.strikethrough ? <s>{stateFig.strikethrough}</s> : null}
+          <span className="ss-plan-amount">{stateFig?.amount}</span>
+          <span className="ss-plan-period">{stateFig?.period}</span>
+        </p>
+        <p className="ss-plan-body">{renderInline(tierItem?.body ?? "", `plan-${tierId}`)}</p>
+        <span className="ss-plan-cta ss-plan-cta-pending">{t.planComingSoon}</span>
+      </div>
+    );
+    return (
+      <article className="ss-plan ss-plan-billing" key={title} data-product={id} data-featured={fig?.featured || undefined}>
+        <header className="ss-plan-head">
+          <h3 className="ss-plan-name">{item.title}{fig?.featured ? <span className="ss-plan-tag">{t.pricingPopularTag}</span> : null}</h3>
+          <fieldset className="ss-plan-periods ss-card-billing" aria-label={`${item.title} — ${t.pricingBillingLabel}`}>
+            <label>
+              <input type="radio" name={`billing-${id}`} value="month" defaultChecked />
+              <span>{t.pricingBillingMonthly}</span>
+            </label>
+            <label>
+              <input type="radio" name={`billing-${id}`} value="year" />
+              <span>{t.pricingBillingYearly}</span>
+            </label>
+          </fieldset>
+        </header>
+        {state("month", item, id, fig)}
+        {state("year", yearly, `${id}_yearly`, yearlyFig)}
       </article>
     );
   };
@@ -68,18 +117,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       <SiteHeader config={config} />
       <main id="ss-main">
         <section className="ss-page-head">
-          <div className="ss-container ss-pricing-head-row">
+          <div className="ss-container">
             <h1 className="ss-page-title">{page.h1 ?? "Pricing"}</h1>
-            <fieldset className="ss-plan-periods ss-billing-toggle" aria-label={t.pricingBillingLabel}>
-              <label>
-                <input type="radio" name="billing-period" id="billing-month" value="month" defaultChecked />
-                <span>{t.pricingBillingMonthly}</span>
-              </label>
-              <label>
-                <input type="radio" name="billing-period" id="billing-year" value="year" />
-                <span>{t.pricingBillingYearly}</span>
-              </label>
-            </fieldset>
           </div>
         </section>
         {page.sections.map((section) => {
@@ -90,16 +129,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   {card("Free")}
                   <div className="ss-plan-column">
                     <h3 className="ss-plan-column-name">{t.pricingSubColumnTitle}</h3>
-                    <div className="ss-plan-set" data-billing-set="month">
-                      {card("Pro")}
-                      {card("Studio")}
-                    </div>
-                    <div className="ss-plan-set" data-billing-set="year">
-                      {card("Pro yearly")}
-                      {card("Studio yearly")}
-                    </div>
+                    {paidCard("Pro")}
+                    {paidCard("Studio")}
                   </div>
-                  {card("50 HD Faces Pack")}
+                  {card("50 HD Faces Pack", true)}
                   <p className="ss-plan-note">{t.pricingPausedNote}</p>
                 </div>
               </Section>
@@ -148,6 +181,22 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           if (section.id === "faq" && (page.faq ?? []).length > 0) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+                <figure
+                  className="ss-figure"
+                  role="img"
+                  aria-label="How billing runs: the first month is charged at the intro price, the plan renews at its regular monthly price, you can cancel at any time, and the plan stays active to the end of the period you paid for before cloud exports stop."
+                >
+                  <div className="ss-figure-flow">
+                    <span className="ss-figure-step">First month — intro price</span>
+                    <span className="ss-figure-arrow" aria-hidden="true">→</span>
+                    <span className="ss-figure-step">Renews at the regular monthly price</span>
+                    <span className="ss-figure-arrow" aria-hidden="true">→</span>
+                    <span className="ss-figure-step">Cancel any time</span>
+                    <span className="ss-figure-arrow" aria-hidden="true">→</span>
+                    <span className="ss-figure-step">Active to the period&apos;s end, then cloud exports stop</span>
+                  </div>
+                  <figcaption>The pack is a one-time purchase — no renewal, and its 50 exports never expire.</figcaption>
+                </figure>
                 <div className="ss-faq">
                   {(page.faq ?? []).map((item) => (
                     <details className="ss-faq-item" key={item.question}>
