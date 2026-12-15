@@ -61,19 +61,19 @@
       "items": [
         {
           "title": "A full range of ages",
-          "body": "Children, adults in their working years and grey-haired elders all come out of the same generator, shaped by the age you set."
+          "body": "Children, working adults and grey-haired elders, shaped by the age you set."
         },
         {
           "title": "Any gender, any expression",
-          "body": "The emotion parameter moves the face between neutral, smiling and serious, so the same seed family can give you a calm portrait or a friendly one."
+          "body": "One emotion parameter moves the same seed family between neutral, smiling and serious."
         },
         {
           "title": "The random face generator view",
-          "body": "Leave everything on chance and you get the classic random face generator experience: a stranger who never existed, one press at a time."
+          "body": "Everything to chance: a stranger who never existed, one press at a time."
         },
         {
           "title": "Portrait framing",
-          "body": "Each result is a square 256x256 portrait, sized like a profile picture, ready for avatars, mockups and placeholder slots."
+          "body": "A square 256x256 portrait, sized like a profile picture — ready for avatars, mockups and placeholder slots."
         }
       ]
     },
@@ -193,7 +193,21 @@
     {
       "id": "ai-generated-faces",
       "title": "About ai generated faces",
-      "body": "Ai generated faces are portraits of people who never existed: the model invents bone structure, skin and expression from patterns it learned, not from any single photograph. That is why the same request never returns the same person twice, and why a generated face carries no memory of a real individual. It also means the result is a portrait with no past — no family, no passport, no photo history to check. What you get is a plausible-looking person, and that is exactly the point when you need someone generic for a mockup, an avatar or a storyboard frame."
+      "body": "Ai generated faces are portraits of people who never existed: the model invents bone structure, skin and expression from patterns it learned, not from any single photograph.",
+      "items": [
+        {
+          "title": "Never the same person twice",
+          "body": "The same request never returns the same person twice, and a generated face carries no memory of a real individual."
+        },
+        {
+          "title": "A portrait with no past",
+          "body": "The result has no family, no passport, no photo history to check."
+        },
+        {
+          "title": "Generic on purpose",
+          "body": "A plausible-looking person is exactly the point when you need someone generic for a mockup, an avatar or a storyboard frame."
+        }
+      ]
     },
     {
       "id": "licensing",

@@ -3,6 +3,8 @@
 // generator, its intro line, then the approved sections in content order
 // (the owner reorders them from the Studio — they render in array order, never
 // by id), the FAQ, and the closing back to the tool.
+import { Fragment } from "react";
+import type { ReactNode } from "react";
 import { Cards, Closing, Faq, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -32,6 +34,93 @@ function statusWord(status: string, t: UiStrings): string {
   if (status === "expired") return t.statusExpired;
   return t.statusUnconfirmed;
 }
+
+/** Code-drawn figures: a landing point for the eye on every screen, drawn in
+ * code from each section's own facts (no external asset, no stock photo). */
+function FigureChips({ chips, label, caption }: { chips: readonly string[]; label: string; caption?: string }) {
+  return (
+    <figure className="ss-figure" role="img" aria-label={label}>
+      <div className="ss-figure-grid">
+        {chips.map((chip) => (
+          <span className="ss-figure-chip" key={chip}>{chip}</span>
+        ))}
+      </div>
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+function FigureFlow({ steps, label, caption }: { steps: readonly string[]; label: string; caption?: string }) {
+  return (
+    <figure className="ss-figure" role="img" aria-label={label}>
+      <div className="ss-figure-flow">
+        {steps.map((step, index) => (
+          <Fragment key={step}>
+            {index > 0 ? <span className="ss-figure-arrow" aria-hidden="true">→</span> : null}
+            <span className="ss-figure-step">{step}</span>
+          </Fragment>
+        ))}
+      </div>
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+/** One figure per section id, rendered under that section's own copy. */
+const FIGURES: Record<string, ReactNode> = {
+  "tool-explainer": (
+    <FigureFlow
+      steps={["Set gender, age and emotion", "Drawn on your device", "256×256 PNG downloads"]}
+      label="The pipeline end to end: you set gender, age and emotion; the face is drawn on your own device; the download is a 256 by 256 PNG."
+      caption="The free pipeline, end to end."
+    />
+  ),
+  samples: (
+    <FigureChips
+      chips={["Children", "Working-age adults", "Grey-haired elders", "Neutral", "Smiling", "Serious"]}
+      label="The ranges the age and emotion parameters cover: children, working-age adults and grey-haired elders; neutral, smiling and serious expressions."
+      caption="What the age and emotion parameters cover."
+    />
+  ),
+  privacy: (
+    <FigureChips
+      chips={["Free tool — drawn and kept on your device", "HD plans — rendered by the stronger cloud model"]}
+      label="Where the face is made: the free tool runs on your device and the file never leaves it; the paid HD plans render on the cloud model."
+    />
+  ),
+  "gan-face-generator": (
+    <FigureFlow
+      steps={["Random noise", "One network invents a face", "The other judges it real or fake", "Rounds of training"]}
+      label="A GAN in moves: one network invents faces, the other judges whether they look real, and the inventions improve round after round."
+      caption="The noise-to-portrait pipeline behind every face."
+    />
+  ),
+  licensing: (
+    <FigureChips
+      chips={["Synthetic by construction", "No watermark on the download", "Commercial licence on the paid HD plans"]}
+      label="Licensing at a glance: every face is synthetic, downloads carry no watermark, and the paid HD plans add a commercial licence."
+    />
+  ),
+  "hd-plans": (
+    <figure
+      className="ss-figure"
+      role="img"
+      aria-label="Size comparison: the free download is 256 by 256 pixels; the paid cloud HD export is 1024 by 1024, four times the side."
+    >
+      <div className="ss-figure-sizes">
+        <span className="ss-figure-size">
+          <span className="ss-size-box" style={{ width: 52, height: 52 }} aria-hidden="true" />
+          Free — 256×256
+        </span>
+        <span className="ss-figure-size">
+          <span className="ss-size-box" style={{ width: 208, height: 208 }} aria-hidden="true" />
+          HD plans — 1024×1024
+        </span>
+      </div>
+      <figcaption>The paid cloud export is four times the side of the free download.</figcaption>
+    </figure>
+  ),
+};
 
 /** The comparison table: rows cite their source, the last column states the row's status once, and the check date sits beside the table. */
 function HomeTable({ table, t }: { table: TableLike; t: UiStrings }) {
@@ -151,6 +240,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 )
               ) : null}
               {table ? <HomeTable table={table} t={t} /> : null}
+              {FIGURES[section.id] ?? null}
             </Section>
           );
         })}

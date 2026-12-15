@@ -336,6 +336,32 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 }
 .ss-use-skip { font-size: 12.5px; color: var(--text-faint); margin: 0; }
 
+/* ---- code-drawn figures (landing points between text runs) ------------- */
+.ss-figure { margin: 20px 0 0; max-inline-size: var(--ss-lead); }
+.ss-figure-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.ss-figure-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14.5px;
+  color: var(--text-body);
+  background: var(--surface-alt);
+}
+.ss-figure-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.ss-figure-step {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  padding: 10px 16px;
+  font-size: 14.5px;
+  color: var(--text-body);
+  background: var(--surface-alt);
+}
+.ss-figure-arrow { color: var(--accent); font-size: 18px; flex: none; }
+.ss-figure figcaption { color: var(--text-faint); font-size: 13.5px; margin-top: 12px; }
+
+/* One reading measure: body copy edges align with the headings above them. */
+.ss-flow > p, .ss-flow > ul, .ss-flow > ol { max-inline-size: var(--ss-lead); }
+
 /* ---- sections --------------------------------------------------------- */
 .ss-band { background: var(--surface); }
 .ss-head h2 { margin: 0; }
@@ -355,7 +381,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 .ss-cards p { color: var(--text-body); margin: 0; font-size: 15px; line-height: 1.6; }
 
 /* FAQ */
-main .ss-faq { border-block-start: 0; }
+main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 .ss-faq { display: flex; flex-direction: column; gap: 10px; }
 .ss-faq-item {
   background: var(--surface);

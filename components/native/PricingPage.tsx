@@ -31,15 +31,10 @@ const TIER_FIGURES: Record<
   pack_50: { amount: "$9", period: "once" },
 };
 
-// Checkout tier ids, kebab-case exactly as the pricing contract names them
-// (.shipsite/plan/pricing.md tiers[]); the card's yearly state charges the
-// plan's annual tier. Sales are paused (publicSalesAllowed=false), so the
-// anchor keeps its checkout target and product but renders the pending
-// "coming soon" state, and the checkout route answers the paused state.
-const TIER_CHECKOUT: Record<string, { month: string; year: string }> = {
-  pro: { month: "pro", year: "pro-annual" },
-  studio: { month: "studio", year: "studio-annual" },
-};
+// The site launches free first: sign-in and payments are not connected yet,
+// so paid tiers show no checkout control and no link into /api/pay — the paid
+// call to action is a non-link "coming soon" state, and a later change turns
+// sales on.
 
 type PlanItem = { title?: string; body?: string };
 
@@ -47,16 +42,15 @@ type PlanItem = { title?: string; body?: string };
  * subscription (each paid card carries its own Monthly/Annual switch in the
  * card header, both billing states in the HTML), and the one-time HD pack.
  * Sales are paused (publicSalesAllowed=false), so each paid tier's call to
- * action keeps its checkout target and product but renders the pending
- * "coming soon" state; the page's one working action leads back to the free
- * tool. */
+ * action is a non-link "coming soon" state — no checkout target, no /api/pay
+ * link; the page's one working action leads back to the free tool. */
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const page = sanitizePageContent(content);
   const t = uiStringsFor(config.language ?? "en");
   const items: PlanItem[] = [];
   for (const section of page.sections) if (section.id === "plans") items.push(...(section.items ?? []));
   const byTitle = new Map(items.map((item) => [item.title ?? "", item]));
-  const card = (title: string, checkoutId?: string) => {
+  const card = (title: string, paid = false) => {
     const item = byTitle.get(title);
     if (!item) return null;
     const id = TIER_IDS[title] ?? "";
@@ -70,16 +64,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <span className="ss-plan-period">{fig?.period}</span>
         </p>
         <p className="ss-plan-body">{renderInline(item.body ?? "", `plan-${id}`)}</p>
-        {checkoutId ? (
-          <a
-            className="ss-plan-cta ss-plan-cta-pending"
-            href={`/api/pay/checkout?plan=${checkoutId}`}
-            data-shipsite-checkout
-            data-product={checkoutId}
-          >
-            {t.planComingSoon}
-          </a>
-        ) : null}
+        {paid ? <span className="ss-plan-cta ss-plan-cta-pending">{t.planComingSoon}</span> : null}
       </article>
     );
   };
@@ -92,8 +77,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     const item = byTitle.get(title);
     if (!item) return null;
     const id = TIER_IDS[title] ?? "";
-    const checkout = TIER_CHECKOUT[id];
-    if (!checkout) return card(title);
     const fig = TIER_FIGURES[id];
     const yearlyFig = TIER_FIGURES[`${id}_yearly`];
     const yearly = byTitle.get(`${title} yearly`);
@@ -105,14 +88,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <span className="ss-plan-period">{stateFig?.period}</span>
         </p>
         <p className="ss-plan-body">{renderInline(tierItem?.body ?? "", `plan-${tierId}`)}</p>
-        <a
-          className="ss-plan-cta ss-plan-cta-pending"
-          href={`/api/pay/checkout?plan=${tierId}`}
-          data-shipsite-checkout
-          data-product={tierId}
-        >
-          {t.planComingSoon}
-        </a>
+        <span className="ss-plan-cta ss-plan-cta-pending">{t.planComingSoon}</span>
       </div>
     );
     return (
@@ -130,8 +106,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             </label>
           </fieldset>
         </header>
-        {state("month", item, checkout.month, fig)}
-        {state("year", yearly, checkout.year, yearlyFig)}
+        {state("month", item, id, fig)}
+        {state("year", yearly, `${id}_yearly`, yearlyFig)}
       </article>
     );
   };
@@ -156,7 +132,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     {paidCard("Pro")}
                     {paidCard("Studio")}
                   </div>
-                  {card("50 HD Faces Pack", "pack-50")}
+                  {card("50 HD Faces Pack", true)}
                   <p className="ss-plan-note">{t.pricingPausedNote}</p>
                 </div>
               </Section>
@@ -205,6 +181,22 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           if (section.id === "faq" && (page.faq ?? []).length > 0) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+                <figure
+                  className="ss-figure"
+                  role="img"
+                  aria-label="How billing runs: the first month is charged at the intro price, the plan renews at its regular monthly price, you can cancel at any time, and the plan stays active to the end of the period you paid for before cloud exports stop."
+                >
+                  <div className="ss-figure-flow">
+                    <span className="ss-figure-step">First month — intro price</span>
+                    <span className="ss-figure-arrow" aria-hidden="true">→</span>
+                    <span className="ss-figure-step">Renews at the regular monthly price</span>
+                    <span className="ss-figure-arrow" aria-hidden="true">→</span>
+                    <span className="ss-figure-step">Cancel any time</span>
+                    <span className="ss-figure-arrow" aria-hidden="true">→</span>
+                    <span className="ss-figure-step">Active to the period&apos;s end, then cloud exports stop</span>
+                  </div>
+                  <figcaption>The pack is a one-time purchase — no renewal, and its 50 exports never expire.</figcaption>
+                </figure>
                 <div className="ss-faq">
                   {(page.faq ?? []).map((item) => (
                     <details className="ss-faq-item" key={item.question}>
