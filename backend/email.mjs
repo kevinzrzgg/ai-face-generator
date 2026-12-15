@@ -1,23 +1,25 @@
 // Outgoing email for the site (verification mail, contact notifications,
 // receipts). The plan's approved provider is the owner's own Waffo account
-// (api.waffo.ai) — the same account the payments run on. Never Resend and
-// never any other host: the earlier repair wired api.resend.com here, which
-// the plan's backend contract does not declare, and the send was refused
-// (memory 2026-12-15). The email key is read from the site's secrets.
+// (api.waffo.ai) — the same account the payments run on, so the email key is
+// the Waffo platform's PAYMENT_PRIVATE_KEY, which the owner's verified Waffo
+// payment platform provides to every engineer run. Never Resend and never any
+// other host: the earlier repair wired api.resend.com here, which the plan's
+// backend contract does not declare, and the send was refused (memory
+// 2026-12-15). The backend contract declares PAYMENT_PRIVATE_KEY; it never
+// declared a separate WAFFO_EMAIL_API_KEY, so the email reads that key.
 //
-// Not bound yet: the owner has added no email key (check_site_setup lists it
-// under secrets not added), so emailReady() is false and sendEmail() answers
-// the contract's 503 api_key_missing without opening any connection —
-// callers degrade honestly, and this same code turns itself on the moment
-// the owner pipes the key onto the preview and production Workers with
-// `wrangler secret put WAFFO_EMAIL_API_KEY`.
+// Not bound yet (no PAYMENT_PRIVATE_KEY on the Worker): emailReady() is false
+// and sendEmail() answers the contract's 503 api_key_missing without opening
+// any connection — callers degrade honestly, and this same code turns itself
+// on the moment the owner's Waffo key is piped onto the preview and
+// production Workers with `wrangler secret put PAYMENT_PRIVATE_KEY`.
 
 const EMAIL_ENDPOINT = "https://api.waffo.ai/v1/email/send";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** True only when the owner's email key is on the Worker. Never probes the network. */
+/** True only when the owner's Waffo payment key is on the Worker. Never probes the network. */
 export function emailReady(env) {
-  return Boolean(env.WAFFO_EMAIL_API_KEY);
+  return Boolean(env.PAYMENT_PRIVATE_KEY);
 }
 
 /**
@@ -31,7 +33,7 @@ export async function sendEmail(env, { to, subject, text, html, replyTo } = {}) 
       ok: false,
       status: 503,
       error: "api_key_missing",
-      detail: "No email key is bound yet; the owner adds WAFFO_EMAIL_API_KEY on the Worker.",
+      detail: "No email key is bound yet; PAYMENT_PRIVATE_KEY (the owner's Waffo platform key) is missing on the Worker.",
     };
   }
   const address = String(to ?? "").trim();
@@ -49,7 +51,7 @@ export async function sendEmail(env, { to, subject, text, html, replyTo } = {}) 
   try {
     response = await fetch(EMAIL_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.WAFFO_EMAIL_API_KEY}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.PAYMENT_PRIVATE_KEY}` },
       body: JSON.stringify(payload),
     });
   } catch (error) {

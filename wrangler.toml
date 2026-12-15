@@ -22,14 +22,16 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-faec7889-1ed-ai-face-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
-# 0 while sales are paused (publicSalesAllowed=false, free-first launch): the
-# pay routes answer sales_paused and no checkout control renders anywhere.
-SHIPSITE_PUBLIC_SALES_ALLOWED = "0"
+# 1: the site sells (owner request 2026-12-15 — "要收费，要接登录和支付"): sign-in,
+# hosted checkout and the billing portal are wired; the pay routes serve the
+# pricing contract (backend/pay.mjs).
+SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 # Secrets read when present: REPLICATE_API_TOKEN + REPLICATE_HD_MODEL (the HD
-# line), GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in), PAYMENT_* (Waffo),
-# WAFFO_EMAIL_API_KEY (outgoing email through the owner's Waffo account,
-# backend/email.mjs; not added by the owner yet — sends answer 503
-# api_key_missing and nothing external is contacted until it is bound).
+# line), GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in), PAYMENT_* (Waffo:
+# checkout, portal and — via PAYMENT_PRIVATE_KEY — outgoing email through
+# api.waffo.ai, backend/email.mjs; the email key is the owner's Waffo
+# platform key, not a separate secret; without a key email answers 503
+# api_key_missing and nothing external is contacted).
 # The EXPORTS R2 binding waits until the account's R2 is enabled (API 10042,
 # 2026-12-14); POST /api/generate/hd answers 503 exports_storage_missing then.
 
@@ -58,7 +60,7 @@ database_id = "af4fb7aa-8586-489a-8d61-7cfe4976eb91"
 NEXT_PUBLIC_SITE_URL = "https://prj-faec7889-1ed-ai-face-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
-SHIPSITE_PUBLIC_SALES_ALLOWED = "0"
+SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 
 [env.production]
 name = "ai-face-generator"
@@ -80,7 +82,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://aifacegenerator.org"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
-SHIPSITE_PUBLIC_SALES_ALLOWED = "0"
+SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 
 [[env.production.d1_databases]]
 binding = "DB"
