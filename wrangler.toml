@@ -26,7 +26,10 @@ SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
 # pay routes answer sales_paused and no checkout control renders anywhere.
 SHIPSITE_PUBLIC_SALES_ALLOWED = "0"
 # Secrets read when present: REPLICATE_API_TOKEN + REPLICATE_HD_MODEL (the HD
-# line), GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in), PAYMENT_* (Waffo).
+# line), GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in), PAYMENT_* (Waffo),
+# WAFFO_EMAIL_API_KEY (outgoing email through the owner's Waffo account,
+# backend/email.mjs; not added by the owner yet — sends answer 503
+# api_key_missing and nothing external is contacted until it is bound).
 # The EXPORTS R2 binding waits until the account's R2 is enabled (API 10042,
 # 2026-12-14); POST /api/generate/hd answers 503 exports_storage_missing then.
 
