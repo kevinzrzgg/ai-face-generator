@@ -2,7 +2,7 @@
   "title": "AI Face Generator — Free, Online, No Sign-Up",
   "description": "Generate a unique synthetic face in your browser, free and without sign-up. Pick gender, age and emotion or go random, then download a watermark-free PNG.",
   "h1": "AI Face Generator",
-  "heroText": "A new, unique synthetic face, made right in your browser. Choose gender, age and emotion or leave it to chance, then download the PNG. No sign-up, no upload, no visible watermark on the download.",
+  "heroText": "A new, unique synthetic face, made right in your browser. Choose gender, age and emotion or leave it to chance, then download the PNG — no sign-up, no upload, no visible watermark.",
   "ctas": [
     {
       "label": "Generate a face",
@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Parameter control",
-          "body": "Ask for a young woman with a warm smile, an older man with a serious look, or anything between. The generator follows the gender, age and emotion you name."
+          "body": "Ask for a young woman with a warm smile, an older man with a serious look, or anything between."
         },
         {
           "title": "Random mode",
@@ -36,59 +36,17 @@
       ]
     },
     {
-      "id": "how-it-works",
-      "title": "How to make a face",
-      "body": "Three steps, no account, nothing to install.",
-      "steps": [
-        {
-          "title": "Choose the parameters",
-          "body": "Pick the gender, age range and emotion you need, or leave them on random."
-        },
-        {
-          "title": "Generate",
-          "body": "The tool draws a fresh face from pure noise on your device. If it is not the one, generate again — every run is a different person."
-        },
-        {
-          "title": "Download the PNG",
-          "body": "Save the 256x256 file and use it wherever a synthetic face fits."
-        }
-      ]
-    },
-    {
-      "id": "samples",
-      "title": "What the faces look like",
-      "body": "Every face is invented from scratch, so no two generations share a person.",
-      "items": [
-        {
-          "title": "A full range of ages",
-          "body": "Children, adults in their working years and grey-haired elders all come out of the same generator, shaped by the age you set."
-        },
-        {
-          "title": "Any gender, any expression",
-          "body": "The emotion parameter moves the face between neutral, smiling and serious, so the same seed family can give you a calm portrait or a friendly one."
-        },
-        {
-          "title": "The random face generator view",
-          "body": "Leave everything on chance and you get the classic random face generator experience: a stranger who never existed, one press at a time."
-        },
-        {
-          "title": "Portrait framing",
-          "body": "Each result is a square 256x256 portrait, sized like a profile picture, ready for avatars, mockups and placeholder slots."
-        }
-      ]
-    },
-    {
       "id": "uses",
       "title": "What people use these faces for",
       "body": "A synthetic face fills any slot where you need a person who is not anyone in particular.",
       "items": [
         {
           "title": "Avatars and profile pictures",
-          "body": "Writers, gamers and community members use the tool as an ai avatar generator: a distinct face for a character, forum account or test user that belongs to no real person. For a ready-made portrait preset of the same engine, the [AI avatar generator](/ai-avatar-generator/) sets the controls up for profile-picture work."
+          "body": "Writers, gamers and community members use it as an ai avatar generator: a distinct face for a character, forum account or test user that belongs to no real person. For portrait presets of the same engine, see the [AI avatar generator](/ai-avatar-generator/)."
         },
         {
           "title": "Design mockups and placeholders",
-          "body": "Drop invented faces into wireframes, app screens and layout drafts instead of a colleague's photo. A mobile app team can treat it as a face generator app for test profiles."
+          "body": "Drop invented faces into wireframes, app screens and layout drafts instead of a colleague's photo."
         },
         {
           "title": "Marketing and concept work",
@@ -99,22 +57,7 @@
     {
       "id": "privacy",
       "title": "Your device does the work",
-      "body": "The free face runs entirely on your own device, and the file it makes never leaves your browser — nothing is uploaded. The optional HD download in the paid plans runs on a stronger cloud model instead, and that one does send your input to our server. The [privacy policy](/privacy/) lists every category of data the site handles and how long each one is kept.",
-      "items": [
-        {
-          "title": "No account needed",
-          "body": "You can generate and download without signing in, and the tool sets no daily counter on free use."
-        },
-        {
-          "title": "Read the details",
-          "body": "Withdrawal of consent and deletion requests go through the [contact page](/contact/)."
-        }
-      ]
-    },
-    {
-      "id": "gan-face-generator",
-      "title": "Under the hood",
-      "body": "A GAN face generator works by pitting two model networks against each other: one invents faces, the other judges whether they look real, and the inventions improve round after round. The free model trades resolution for speed, so it fits in a browser tab and answers in seconds. An open-source project shows the same noise-to-portrait pipeline, running on the browser's own graphics chip [the project's package page](https://www.npmjs.com/package/onnxruntime-web)."
+      "body": "The free face runs entirely on your own device — nothing is uploaded. The optional HD download in the paid plans runs on a stronger cloud model, and that one sends your input to our server. The [privacy policy](/privacy/) lists what the site handles; consent withdrawal and deletion requests go through the [contact page](/contact/)."
     },
     {
       "id": "comparison",
@@ -191,43 +134,9 @@
       }
     },
     {
-      "id": "ai-generated-faces",
-      "title": "About ai generated faces",
-      "body": "Ai generated faces are portraits of people who never existed: the model invents bone structure, skin and expression from patterns it learned, not from any single photograph. That is why the same request never returns the same person twice, and why a generated face carries no memory of a real individual. It also means the result is a portrait with no past — no family, no passport, no photo history to check. What you get is a plausible-looking person, and that is exactly the point when you need someone generic for a mockup, an avatar or a storyboard frame."
-    },
-    {
       "id": "licensing",
       "title": "Watermarks and licensing",
-      "body": "Downloads from this page carry no visible watermark, and every face is synthetic — it does not depict a real, identifiable person. Licensing terms for the higher-resolution cloud downloads in the paid plans are described on the [pricing page](/pricing/), and the [general terms of use](/terms/) cover what you may and may not do with the results.",
-      "items": [
-        {
-          "title": "No watermark on the download",
-          "body": "The PNG you save is clean, with no logo or stamp added."
-        },
-        {
-          "title": "Synthetic by construction",
-          "body": "Faces come from the model's own patterns, not from copies of real photos."
-        },
-        {
-          "title": "Commercial use",
-          "body": "The paid plans sell HD downloads intended for commercial work; their licence terms sit on the pricing page."
-        }
-      ]
-    },
-    {
-      "id": "hd-plans",
-      "title": "When you need HD",
-      "body": "The free generator stays at 256x256, drawn on your device. When a project needs higher resolution, the paid plans add a stronger cloud model that produces 1024x1024 faces with commercial-use licensing. Prices, plan sizes and the first-month offer are all listed on the [pricing page](/pricing/).",
-      "items": [
-        {
-          "title": "Monthly and yearly plans",
-          "body": "Two subscription tiers, each billed monthly or yearly, with a fixed monthly allowance of HD faces."
-        },
-        {
-          "title": "One-time pack",
-          "body": "A pack of 50 HD faces bought once, for projects that do not need a subscription."
-        }
-      ]
+      "body": "Downloads carry no visible watermark, and every face depicts no real, identifiable person. The free generator stays at 256x256 on your device; the paid plans' stronger cloud model makes 1024x1024 HD faces for commercial work, with prices and the first-month offer on the [pricing page](/pricing/) and licence terms in the [terms of use](/terms/)."
     },
     {
       "id": "closing",

@@ -17,27 +17,27 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. The in-browser tool: a face from gender, age and emotion parameters or a random seed, downloaded as a 256×256 PNG with no watermark. No account needed. Portrait presets for profile pictures run on the same engine at the [AI avatar generator](/ai-avatar-generator/)."
+          "body": "The in-browser tool: a face from gender, age and emotion parameters or a random seed, downloaded as a 256×256 PNG with no watermark. No account needed. Portrait presets for profile pictures run on the same engine at the [AI avatar generator](/ai-avatar-generator/)."
         },
         {
           "title": "Pro",
-          "body": "$2 your first month, then $9/mo (was $9). 100 cloud HD exports a month at 1024×1024, no watermark, commercial use included. Intro price for new customers, one per customer."
+          "body": "100 cloud HD exports a month at 1024×1024, no watermark, commercial use included. The first month runs at the intro price, for new customers, one per customer."
         },
         {
           "title": "Pro yearly",
-          "body": "$7.42/mo, save 18%, billed $89 yearly. The same 100 cloud HD exports a month at 1024×1024, no watermark, commercial use included."
+          "body": "The same 100 cloud HD exports a month at 1024×1024, no watermark, commercial use included — about 18% less than paying monthly."
         },
         {
           "title": "Studio",
-          "body": "$19/mo. 500 cloud HD exports a month at 1024×1024, no watermark, commercial use included. For teams that publish more."
+          "body": "500 cloud HD exports a month at 1024×1024, no watermark, commercial use included. For teams that publish more."
         },
         {
           "title": "Studio yearly",
-          "body": "$15.75/mo, save 17%, billed $189 yearly. The same 500 cloud HD exports a month at 1024×1024, no watermark, commercial use included."
+          "body": "The same 500 cloud HD exports a month at 1024×1024, no watermark, commercial use included — about 17% less than paying monthly."
         },
         {
           "title": "50 HD Faces Pack",
-          "body": "$9 once. 50 cloud HD exports at 1024×1024 that never expire. No subscription, no renewal."
+          "body": "50 cloud HD exports at 1024×1024 that never expire. No subscription, no renewal."
         }
       ]
     },
@@ -131,7 +131,7 @@
   ],
   "faq": [
     {
-      "question": "How does the first month for $2 work?",
+      "question": "How does the first-month intro price work?",
       "answer": "The intro price applies to your first month of a monthly plan, for new customers, one per customer. After the first month the plan renews at its regular monthly price, shown on each plan card. Cancel before the renewal date and you pay nothing more."
     },
     {
@@ -205,7 +205,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the first month for $2 work?",
+            "name": "How does the first-month intro price work?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The intro price applies to your first month of a monthly plan, for new customers, one per customer. After the first month the plan renews at its regular monthly price, shown on each plan card. Cancel before the renewal date and you pay nothing more."

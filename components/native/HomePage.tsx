@@ -92,6 +92,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const hdHref = page.ctas.find((cta) => cta.href.includes("pricing"))?.href ?? "/pricing/";
   const generateCta = page.ctas.find((cta) => cta.primary) ?? page.ctas[0];
+  // The closing back to the tool renders last, after the FAQ, so the page ends
+  // with the way back to the tool rather than with the question list.
+  const closing = page.sections.find((section) => section.id === "closing");
+  const sections = page.sections.filter((section) => section.id !== "closing");
 
   return (
     <>
@@ -102,22 +106,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} /></div>
           <div className="ss-hero-intro"><p>{page.heroText}</p></div>
         </section>
-        {page.sections.map((section) => {
-          if (section.id === "closing") {
-            return (
-              <Closing
-                key={section.id}
-                id={section.id}
-                title={section.title}
-                line={section.body}
-                action={
-                  <a className="ss-primary" href="#face-tool">
-                    {generateCta?.label ?? t.toolGenerate}
-                  </a>
-                }
-              />
-            );
-          }
+        {sections.map((section) => {
           const steps = (section.steps ?? []) as StepLike[];
           const items = (section.items ?? []) as ItemLike[];
           const table = section.table as unknown as TableLike | undefined;
@@ -168,6 +157,18 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <Section id="faq" title={t.faqTitle}>
             <Faq items={page.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
           </Section>
+        ) : null}
+        {closing ? (
+          <Closing
+            id={closing.id}
+            title={closing.title}
+            line={closing.body}
+            action={
+              <a className="ss-primary" href="#face-tool">
+                {generateCta?.label ?? t.toolGenerate}
+              </a>
+            }
+          />
         ) : null}
       </main>
       <SiteFooter config={config} />

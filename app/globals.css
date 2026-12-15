@@ -457,8 +457,10 @@ main .ss-faq { border-block-start: 0; }
 
 /* Pricing page: three columns, billing toggle, featured tint. */
 .ss-pricing-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
-.ss-pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; margin-top: 4px; }
-.ss-pricing > .ss-plan, .ss-plan-column .ss-plan { padding: 24px; display: flex; flex-direction: column; }
+/* Plan bodies read at 45–75 characters a line: the tighter gap and card
+   padding give each third of the 1200px feature line ~350px of text. */
+.ss-pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; margin-top: 4px; }
+.ss-pricing > .ss-plan, .ss-plan-column .ss-plan { padding: 18px 20px; display: flex; flex-direction: column; }
 .ss-plan-body { font-size: 15px; line-height: 1.55; color: var(--text-body); margin: 12px 0 0; }
 .ss-plan-tag { font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 0 10px; }
 .ss-plan-column { display: flex; flex-direction: column; gap: 14px; }
