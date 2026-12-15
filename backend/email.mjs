@@ -6,7 +6,7 @@
 // other host: the earlier repair wired api.resend.com here, which the plan's
 // backend contract does not declare, and the send was refused (memory
 // 2026-12-15). The backend contract declares PAYMENT_PRIVATE_KEY; it never
-// declared a separate WAFFO_EMAIL_API_KEY, so the email reads that key.
+// declared a separate email key, so the email reads that platform key.
 //
 // Not bound yet (no PAYMENT_PRIVATE_KEY on the Worker): emailReady() is false
 // and sendEmail() answers the contract's 503 api_key_missing without opening
