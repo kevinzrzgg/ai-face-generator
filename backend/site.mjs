@@ -37,10 +37,15 @@ export async function contact(request, env, ctx) {
     if (Number(recent?.n ?? 0) >= RATE_LIMIT_MESSAGES) {
       return jsonResponse({ error: "rate_limited", detail: "Too many messages from this visitor; try again later." }, 429);
     }
+    // Shipsite's contact contract reads one row as: id "msg_" + 16 hex (the
+    // events kit's evt_ derivation), the page path, and the payload JSON
+    // (name, email, message) beside this site's own columns.
+    const id = `msg_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    const path = new URL(request.url).pathname;
     await env.DB.prepare(
-      "INSERT INTO shipsite_contact_messages (id, name, email, message, ip_hash, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO shipsite_contact_messages (id, name, email, message, payload, path, ip_hash, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
     ).bind(
-      crypto.randomUUID(), name || null, email, message, ipHash,
+      id, name || null, email, message, JSON.stringify({ name, email, message }), path, ipHash,
       (request.headers.get("User-Agent") ?? "").slice(0, 200), new Date().toISOString(),
     ).run();
     // Best-effort copy of the message into the owner's inbox through the
