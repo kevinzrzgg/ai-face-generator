@@ -11,6 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
+- 2026-12-15 · 不要再向 owner 要 Resend 密钥（RESEND_API_KEY）：邮件发信已改回方案内批准的 api.waffo.ai，用声明的 Waffo 平台密钥 PAYMENT_PRIVATE_KEY 发信，Resend 分支已废弃。 — why: pmq_95c638b1 的 RESEND_API_KEY 声明已被修复替换（email.mjs 曾连 api.resend.com，超出方案外契约，run_4f5d775a-235 已改接 Waffo）；site_secret_readiness 中也无 RESEND_API_KEY，且 Waffo 平台已持有 PAYMENT_PRIVATE_KEY。 (from dijiang:turn_e7a7c4f1774e479f90b3)
 - 2026-12-15 · backend/email.mjs 发信必须走 api.waffo.ai（WAFFO_EMAIL_API_KEY），绝不能调 api.resend.com 或合同外主机；密钥未绑定时返回 503 api_key_missing 且不发起任何外网请求。 — why: 修复轮要求：早前修复把 api.resend.com 接进 backend/email.mjs 被后端合同拒绝（后端合同只声明 api.replicate.com/Waffo）；2026-12-15 改为 Waffo 发信并通过 check_backend 空水位验证。 (from run_f40bd0a0-d6f)
 
 ## Product decisions

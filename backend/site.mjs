@@ -47,7 +47,7 @@ export async function contact(request, env, ctx) {
     // site's email module (backend/email.mjs, the owner's Waffo account).
     // Only runs when the email key is on the Worker; it never holds the
     // visitor's response and never turns a stored message into an error.
-    if (env.WAFFO_EMAIL_API_KEY && env.CONTACT_NOTIFY_EMAIL) {
+    if (env.PAYMENT_PRIVATE_KEY && env.CONTACT_NOTIFY_EMAIL) {
       ctx?.waitUntil?.(
         sendEmail(env, {
           to: env.CONTACT_NOTIFY_EMAIL,
