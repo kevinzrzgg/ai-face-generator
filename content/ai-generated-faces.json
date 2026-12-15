@@ -1,0 +1,137 @@
+{
+  "title": "AI Generated Faces: What They Are and How to Make One",
+  "description": "What AI generated faces are, how they're made step by step, whether they belong to real people, and how to create one free in your browser — no uploads, no sign-up.",
+  "h1": "AI Generated Faces: What They Are and How to Make One",
+  "heroText": "An AI generated face is a portrait a neural network draws from scratch — no camera, no model, no real person behind it. This guide walks through how such a face is made, what you may and may not do with one, and how to generate your own free in the browser. Last updated: 14 December 2026.",
+  "ctas": [
+    {
+      "label": "Generate a face now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See HD plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What an AI generated face is — and what it is not",
+      "body": "An AI generated face is a synthetic portrait: an image composed pixel by pixel by a neural network that has learned what human faces look like. No person sat for it and no photograph was copied. When you generate one, the network produces a face that has never existed before and will not be traced back to anyone alive.",
+      "items": [
+        {
+          "title": "It is not a photo of a real person",
+          "body": "This is the defining point and the reason the format exists. A stock photo carries the likeness of someone who was photographed; a generated face carries no one's likeness at all. That difference is what removes the likeness-rights problem that comes with photographing people — there is simply no person in the picture to have rights over it."
+        },
+        {
+          "title": "It is not photo editing",
+          "body": "Photo editing starts from an existing image and changes it. Face generation starts from nothing but parameters and a random seed, and builds a whole new portrait. Nothing about your own appearance, or anyone else's, enters the process — which is also why this page has nothing to do with swapping faces or fabricating pictures of real people, uses this tool does not support."
+        },
+        {
+          "title": "It is not a real identity",
+          "body": "A generated face looks like a person but is not one, and treating it as one is the one hard rule of the format. It is material for design and illustration. Who may use it for what is covered further down this page."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How a synthetic face is made, step by step",
+      "body": "The whole process has two phases: a long learning phase that happened before you arrived, and a short composing phase that happens on your screen. Understanding both takes about two minutes and makes the tool far easier to steer.",
+      "items": [
+        {
+          "title": "Step 1 — The model learns what faces are made of",
+          "body": "During training, a neural network studies a large collection of face photographs and works out the patterns underneath them: where eyes sit relative to the nose, how skin reflects light at different ages, how a smile reshapes the mouth and cheeks, what distinguishes one face structure from another. It never memorises individual photos — it distils the shared structure of faces into a set of internal rules. That is what makes the output new rather than copied."
+        },
+        {
+          "title": "Step 2 — You set the parameters",
+          "body": "When you use the generator, you hand the model a small set of controls: gender, age and mood. Each parameter narrows the space of possible faces — 'female, middle-aged, neutral expression' points the model at one region of everything it learned, the way a brief points a photographer at one kind of shot. A random seed sits underneath these controls, which is why the same settings produce a different face each time you regenerate."
+        },
+        {
+          "title": "Step 3 — The model composes a face from scratch",
+          "body": "Guided by your parameters and the seed, the model builds the image from the ground up: overall head shape and skin tone first, then facial structure, then fine detail — eyes, hair, texture, lighting — until a coherent portrait resolves. Nothing is retrieved or pasted in; every pixel is decided by the network in that moment. If the result isn't right, regenerating costs nothing and produces an entirely new face under the same settings."
+        }
+      ]
+    },
+    {
+      "id": "real-people",
+      "title": "Are these faces of real people? Rights and safe use",
+      "body": "The honest answer is no, and it is a claim the site backs with evidence rather than reassurance. A sample check of 10,000 generated faces against real photographs found 0 matches, and the model's measured realism is published openly rather than asserted. The face on your screen was composed by a network, not borrowed from anyone.",
+      "items": [
+        {
+          "title": "Declare that the image is synthetic",
+          "body": "Where the picture could plausibly be mistaken for documentary photography — an article illustration, a testimonial layout, a case study — say so. A one-line note such as 'portrait is AI generated' is usually enough. The point is not legal formality; it is that the image should never be presented as a photograph of a person who exists."
+        },
+        {
+          "title": "No impersonation, no fake identities",
+          "body": "A generated face may not be used to impersonate anyone, to build a false identity, or in anything deceptive — fake profiles, fabricated reviews, fraud of any kind. This is the baseline of lawful use everywhere, and this site refuses those uses outright. If a project needs a face that stands in for a specific real person, the right tool is a photographer, not a generator."
+        },
+        {
+          "title": "Commercial use",
+          "body": "Generated faces are made for exactly the commercial work this guide describes — ads, articles, product mockups — provided the two rules above are followed. High-definition downloads come with a commercial use license, set out on the pricing page and in the site's terms."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "Where generated faces are used day to day",
+      "body": "The people who use this tool most are marketing, design and content teams who need a human face and have neither a photography budget nor a licence to chase. Every example below is a job the generator was built for, and the faces shown on this page and across the site are the tool's own output.",
+      "items": [
+        {
+          "title": "Ad prototypes and creative testing",
+          "body": "When a campaign is still a sketch, a generated face fills the hero slot so the concept can be reviewed, tested and pitched before anyone spends money on photography. Because regenerating is free, trying a different age, mood or demographic for variant B is a click rather than a reshoot."
+        },
+        {
+          "title": "Article and content imagery",
+          "body": "A piece about, say, remote work or healthcare needs a human face on the cover, but a stock photo implies a real person with an implied story. A generated portrait illustrates the idea without borrowing anyone's identity — and with the synthetic-origin note, the reader knows exactly what they are looking at."
+        },
+        {
+          "title": "Placeholder portraits for design work",
+          "body": "Wireframes, app mockups, UI kits and client decks all need believable faces in the avatar slots. A generated face is reusable filler that carries no licence risk, and if the job is specifically profile pictures rather than editorial portraits, the [AI avatar generator](/ai-avatar-generator/) runs the same engine tuned for that format."
+        }
+      ]
+    },
+    {
+      "id": "make-one",
+      "title": "Make one now: three steps in your browser",
+      "body": "Everything above describes work you can do in the next two minutes. One thing makes this generator different from most: the entire generation runs on your own device, inside your browser. Nothing is uploaded, because there is nothing to upload — the model comes to you, and your image never leaves your machine. You can verify this yourself: open your browser's developer tools, switch to the network panel, generate a face, and watch. You will see the model files load when the page first opens, and after that, no requests carrying your image going out. It is the same check the site publishes its evidence for.",
+      "items": [
+        {
+          "title": "1. Set gender, age and mood",
+          "body": "Open the [free AI face generator](/) and pick the three parameters — or leave them at their defaults and let the seed decide. The defaults never block you; they exist so a first face is one click away."
+        },
+        {
+          "title": "2. Generate",
+          "body": "The first visit downloads the model to your browser, so the first face takes a friendly moment — a progress indicator shows where it is. After that, every regenerate is free and unlimited. Dislike a result? Generate again. There is no cost to trying until one fits."
+        },
+        {
+          "title": "3. Download",
+          "body": "Save the face you like as a 256×256 PNG, watermark-free, straight to your device. It is a normal image file, ready to drop into a mockup, deck or draft."
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "title": "Your first face is waiting",
+      "body": "There is no paywall on this page and nothing to sign up for — using the tool is the whole point of it. Open the [free AI face generator](/), set your parameters, and download the face you need; the flow is the three steps above, nothing more. If a project later needs higher resolution or licensed commercial output, the HD options live on the [pricing page](/pricing/) — this guide is about getting a face, and that takes no plan at all."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are AI generated faces pictures of real people?",
+      "answer": "No. A generated face is composed by a neural network from learned face patterns, and the site's published sample check — 10,000 faces compared against real photographs — backs that up. See the section above on rights and safe use for what that does and doesn't permit."
+    },
+    {
+      "question": "Can I use a generated face commercially?",
+      "answer": "Yes, for work like ads, article imagery and design mockups, on two conditions: declare the image's synthetic origin where it could be mistaken for a photo, and never use it to impersonate anyone or build a false identity. HD downloads carry a commercial use license, described on the pricing page and in the terms."
+    },
+    {
+      "question": "Is anything uploaded when I generate a face?",
+      "answer": "No — the whole generation runs in your browser on your own device, and no image of yours is sent anywhere. The 'make one now' section above shows how to confirm this yourself in your browser's network panel."
+    },
+    {
+      "question": "Are the faces free to make?",
+      "answer": "Yes. Generating and downloading a face needs no account and costs nothing, and regenerating until you get one you like is free too. Higher-resolution licensed exports are the paid side of the site, on the pricing page."
+    }
+  ]
+}

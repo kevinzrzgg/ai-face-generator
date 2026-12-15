@@ -218,6 +218,17 @@
       "navLabel": "AI Avatar Generator",
       "lastModified": "2026-12-15",
       "canonical": "/ai-avatar-generator/"
+    },
+    {
+      "path": "/ai-generated-faces/",
+      "contentKey": "ai-generated-faces",
+      "role": "guide",
+      "title": "AI Generated Faces: What They Are and How to Make One",
+      "description": "What AI generated faces are, how they're made step by step, whether they belong to real people, and how to create one free in your browser — no uploads, no sign-up.",
+      "index": true,
+      "navLabel": "AI Generated Faces",
+      "lastModified": "2026-12-15",
+      "canonical": "/ai-generated-faces/"
     }
   ],
   "nav": [
@@ -228,6 +239,10 @@
     {
       "label": "AI Avatar Generator",
       "href": "/ai-avatar-generator/"
+    },
+    {
+      "label": "AI Generated Faces",
+      "href": "/ai-generated-faces/"
     },
     {
       "label": "Pricing",
@@ -1252,6 +1267,10 @@
         {
           "label": "AI Avatar Generator",
           "href": "/ai-avatar-generator/"
+        },
+        {
+          "label": "AI Generated Faces",
+          "href": "/ai-generated-faces/"
         },
         {
           "label": "Pricing",

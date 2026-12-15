@@ -66,7 +66,7 @@
     },
     {
       "question": "Is the face a real person?",
-      "answer": "No. Every avatar is generated from parameters inside the model — there is no source photograph behind it, so it is not any real, living person."
+      "answer": "No. Every avatar is generated from parameters inside the model — there is no source photograph behind it, so it is not any real, living person. The guide to [AI generated faces](/ai-generated-faces/) explains what those portraits are and where using them is safe."
     },
     {
       "question": "What resolution can I download?",
