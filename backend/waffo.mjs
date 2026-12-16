@@ -1,0 +1,112 @@
+// Waffo checkout backend — the site's payment platform ($SHIPSITE_PAYMENT_PROVIDER
+// = "waffo"). This module wraps @waffo/pancake-ts for the three things the pay
+// routes need: the mode-specific key pair, the store catalog (products tagged
+// shipsite_project_id / shipsite_tier_id by the setup script) and webhook
+// verification with Waffo's own built-in keys. api.waffo.ai is used for
+// checkout and the customer portal only — never for email.
+import {
+  WaffoPancake,
+  WebhookEventType,
+  verifyWebhook,
+} from "@waffo/pancake-ts";
+
+// What the site sells, from the pricing contract: tier id → product shape.
+// Amounts are the contract's USD prices; pro's intro offer (first month $2.00)
+// is a first-period coupon restricted to first-time customers, applied at
+// checkout only when this buyer has never paid before.
+export const PAYMENT_TIERS = {
+  pro: { kind: "subscription", billingPeriod: "MONTHLY", amount: "9.00", name: "AI Face Generator Pro" },
+  "pro-annual": { kind: "subscription", billingPeriod: "YEARLY", amount: "89.00", name: "AI Face Generator Pro (Annual)" },
+  studio: { kind: "subscription", billingPeriod: "MONTHLY", amount: "19.00", name: "AI Face Generator Studio" },
+  "studio-annual": { kind: "subscription", billingPeriod: "YEARLY", amount: "189.00", name: "AI Face Generator Studio (Annual)" },
+  "pack-50": { kind: "onetime", amount: "9.00", name: "50 HD Faces Pack" },
+};
+
+// The webhook listens for the handler's payment, subscription and refund
+// events. Enum values the installed SDK version does not define are dropped
+// rather than crashing the module.
+const WANTED_EVENTS = [
+  "order.completed",
+  "subscription.activated",
+  "subscription.renewed",
+  "subscription.canceled",
+  "refund.succeeded",
+  "refund.failed",
+];
+export const PAYMENT_EVENTS = WANTED_EVENTS.filter((value) =>
+  Object.values(WebhookEventType ?? {}).includes(value),
+);
+
+// The environment picks its own keys: production charges with the live
+// PAYMENT_* pair, the preview with the PAYMENT_TEST_* pair. The mode follows
+// the environment, never "whichever keys are found".
+export function payKeys(env) {
+  const production = env.SHIPSITE_ENVIRONMENT === "production";
+  const mode = production ? "live" : "test";
+  const merchantId = production
+    ? env.PAYMENT_MERCHANT_ID
+    : (env.PAYMENT_TEST_MERCHANT_ID ?? env.PAYMENT_MERCHANT_ID);
+  const privateKey = production
+    ? env.PAYMENT_PRIVATE_KEY
+    : (env.PAYMENT_TEST_PRIVATE_KEY ?? env.PAYMENT_PRIVATE_KEY);
+  const bound = Boolean(env.PAYMENT_PROVIDER && merchantId && privateKey);
+  return { mode, production, merchantId, privateKey, bound, testMode: !production };
+}
+
+export function payClient(env) {
+  const keys = payKeys(env);
+  return new WaffoPancake({
+    merchantId: keys.merchantId,
+    privateKey: keys.privateKey,
+    environment: keys.mode === "live" ? "prod" : "test",
+  });
+}
+
+// The tier → product map for this project, read from the store's own catalog:
+// products are found by their shipsite_project_id / shipsite_tier_id metadata,
+// never by name or price. Cached briefly; a failed read answers {} so callers
+// degrade to "not for sale" instead of erroring.
+let catalogCache = null;
+export function forgetCatalog() {
+  catalogCache = null;
+}
+export async function catalogTierProducts(env) {
+  const storeId = env.WAFFO_STORE_ID;
+  const project = env.SHIPSITE_PROJECT_ID;
+  if (!storeId || !project) return {};
+  if (catalogCache && Date.now() - catalogCache.at < 60_000 && catalogCache.project === project) {
+    return catalogCache.map;
+  }
+  const client = payClient(env);
+  const query = `
+    query StoreProducts($storeId: ID!) {
+      store(id: $storeId) {
+        onetimeProducts { id metadata }
+        subscriptionProducts { id metadata }
+      }
+    }`;
+  const result = await client.graphql.query(query, { storeId });
+  const store = result?.data?.store ?? result?.store ?? null;
+  const items = [
+    ...((store?.onetimeProducts ?? [])),
+    ...((store?.subscriptionProducts ?? [])),
+  ];
+  const map = {};
+  for (const item of items) {
+    let metadata = item?.metadata;
+    if (typeof metadata === "string") {
+      try { metadata = JSON.parse(metadata); } catch { metadata = {}; }
+    }
+    if (!metadata || metadata.shipsite_project_id !== project) continue;
+    const tier = metadata.shipsite_tier_id;
+    if (tier && item.id) map[tier] = item.id;
+  }
+  catalogCache = { at: Date.now(), project, map };
+  return map;
+}
+
+// Webhook verification with Waffo's own keys — no signing secret is stored on
+// the Worker (Waffo webhooks have none). Throws on a bad signature.
+export function verifyEvent(rawBody, signature) {
+  return verifyWebhook(rawBody, signature);
+}

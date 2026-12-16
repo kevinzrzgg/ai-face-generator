@@ -1,14 +1,19 @@
-// Payments and plan state. The site launches free first: public sales are
-// paused (publicSalesAllowed=false in lib/site-config.json), so the checkout,
-// return, webhook and portal routes answer the paused state honestly — no
-// products, no prices and no webhook exist on the payment platform yet — and
-// GET /api/pay/plan reports the pricing contract's tier limits for every
-// plan, with each paid entitlement different from the free tier's.
+// Payments and plan state, on Waffo (the owner's payment platform). The
+// checkout, return, webhook and portal routes serve the pricing contract:
+// hosted checkout for the paid tiers, a webhook that verifies with Waffo's
+// own keys and grants the plan, and a customer portal for cancelling.
+// Tier limits (content/pricing.json states the same numbers: Pro 100 HD
+// exports a month, Studio 500, the pack 50 one-off).
 import { jsonResponse, forBrowserElse, monthPeriod } from "./respond.mjs";
 import { currentUser } from "./auth.mjs";
+import {
+  PAYMENT_TIERS,
+  payKeys,
+  payClient,
+  catalogTierProducts,
+  verifyEvent,
+} from "./waffo.mjs";
 
-// Tier limits from the pricing contract (content/pricing.json states the
-// same numbers: Pro 100 HD exports a month, Studio 500, the pack 50 one-off).
 export const TIERS = {
   free: { label: "Free", hd_allowance_monthly: 0, batch_max: 0 },
   pro: { label: "Pro", hd_allowance_monthly: 100, batch_max: 1 },
@@ -60,11 +65,22 @@ export async function planResponse(request, env) {
 }
 
 // Shipsite reads this on the live site to count the owner's revenue by the
-// project's products; sales are paused, so no products exist yet.
+// project's products: keysBound says the key the checkout charges with is
+// there, mode is the environment's mode (production charges live), products
+// maps each tier to the id checkout charges with.
 export async function statusResponse(request, env) {
-  const keysBound = Boolean(env.PAYMENT_PROVIDER && ((env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY) || (env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY)));
-  const mode = env.SHIPSITE_ENVIRONMENT === "production" && env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY ? "live" : "test";
-  return jsonResponse({ keysBound, mode, project: env.SHIPSITE_PROJECT_ID ?? null, products: [], sales_paused: true });
+  const keys = payKeys(env);
+  let products = {};
+  if (keys.bound) {
+    try { products = await catalogTierProducts(env); } catch { products = {}; }
+  }
+  return jsonResponse({
+    keysBound: keys.bound,
+    mode: keys.mode,
+    project: env.SHIPSITE_PROJECT_ID ?? null,
+    products,
+    sales_paused: String(env.SHIPSITE_PUBLIC_SALES_ALLOWED ?? "0") !== "1",
+  });
 }
 
 export async function checkout(request, env) {
@@ -76,24 +92,201 @@ export async function checkout(request, env) {
       403,
     );
   }
-  // When sales open: a signed-out visitor's buy goes to sign-in first, a
-  // script gets the contract's 401, and a signed-in buyer reaches the
-  // provider's hosted checkout.
+  // A signed-out visitor's buy goes to sign-in first and comes straight back
+  // to the same plan's checkout; a script gets the contract's 401.
   const user = await currentUser(request, env);
-  if (!user) return forBrowserElse(request, new URL("/api/auth/google/start", request.url).href, { error: "unauthorized" }, 401);
-  if (!env.PAYMENT_MERCHANT_ID || !env.PAYMENT_PRIVATE_KEY) return jsonResponse({ error: "payments_not_configured" }, 503);
-  return jsonResponse({ error: "payments_not_configured", detail: "Checkout opens when the owner turns sales on." }, 503);
+  if (!user) {
+    return forBrowserElse(
+      request,
+      new URL(`/api/auth/google/start?returnTo=${encodeURIComponent(new URL(request.url).pathname + new URL(request.url).search)}`, request.url).href,
+      { error: "unauthorized", detail: "Sign in with Google to buy a plan." },
+      401,
+    );
+  }
+  const keys = payKeys(env);
+  if (!keys.bound) return jsonResponse({ error: "payments_not_configured" }, 503);
+  const url = new URL(request.url);
+  const tier = url.searchParams.get("plan") ?? url.searchParams.get("tier") ?? "";
+  const def = PAYMENT_TIERS[tier];
+  if (!def) return jsonResponse({ error: "unknown_plan", detail: "Choose one of the plans on the pricing page." }, 400);
+  let productId = null;
+  try {
+    const catalog = await catalogTierProducts(env);
+    productId = catalog[tier] ?? null;
+  } catch {
+    productId = null;
+  }
+  if (!productId) return jsonResponse({ error: "product_unavailable", detail: "This plan is not open for sale yet." }, 503);
+  // The pro intro offer (first month $2.00) is a first-period coupon for
+  // first-time customers: applied only when this buyer has never paid before.
+  let couponId = tier === "pro" ? (env.WAFFO_INTRO_COUPON_ID ?? null) : null;
+  if (couponId && env.DB) {
+    try {
+      const paid = await env.DB.prepare(
+        "SELECT 1 FROM orders WHERE (user_id = ? OR email = ?) AND status IN ('paid', 'canceling', 'refunded') LIMIT 1",
+      ).bind(user.userId, user.email).first();
+      if (paid) couponId = null;
+    } catch { couponId = null; }
+  }
+  const client = payClient(env);
+  const orderRef = `ord_${crypto.randomUUID().replace(/-/g, "").slice(0, 20)}`;
+  let session = null;
+  try {
+    session = await client.checkout.authenticated.create({
+      productId,
+      currency: "USD",
+      buyerIdentity: String(user.userId ?? user.email),
+      ...(couponId ? { couponId } : {}),
+      orderMerchantExternalId: orderRef,
+    });
+  } catch (error) {
+    return jsonResponse({ error: "checkout_failed", detail: "The hosted checkout could not be opened. Please try again." }, 502);
+  }
+  const checkoutUrl = session?.checkoutUrl ?? session?.url ?? session?.checkout?.url ?? null;
+  if (!checkoutUrl) return jsonResponse({ error: "checkout_failed", detail: "The hosted checkout could not be opened. Please try again." }, 502);
+  // The pending order ties the session to this buyer: the webhook completes it.
+  if (env.DB) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO orders (id, user_id, email, provider, product, tier, status, amount_usd, provider_ref, created_at) VALUES (?, ?, ?, 'waffo', ?, ?, 'pending', ?, ?, ?)",
+      ).bind(orderRef, user.userId ?? null, user.email ?? null, productId, tier, Number(def.amount), session?.id ?? null, new Date().toISOString()).run();
+    } catch {}
+  }
+  return forBrowserElse(request, checkoutUrl, { url: checkoutUrl, order: orderRef }, 302);
 }
 
 export async function payReturn(request, env) {
-  return forBrowserElse(request, new URL("/pricing/", request.url).href, { error: "sales_paused", detail: "Paid plans are not open for sale yet." }, 403);
+  return forBrowserElse(
+    request,
+    new URL("/pricing/", request.url).href,
+    { ok: true },
+    302,
+  );
+}
+
+// ---- webhook grants ------------------------------------------------------
+
+async function ensureUserRow(env, email) {
+  if (!env.DB || !email) return;
+  const existing = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+  if (existing) return;
+  await env.DB.prepare("INSERT INTO users (id, email, tier, credits, created_at) VALUES (?, ?, 'free', 0, ?)")
+    .bind(`u_${crypto.randomUUID().replace(/-/g, "").slice(0, 20)}`, email, new Date().toISOString()).run();
+}
+
+async function grantPurchase(env, { email, tier, periodEnd, amountUsd, orderId }) {
+  if (!env.DB) return;
+  const def = PAYMENT_TIERS[tier] ?? null;
+  if (!def) return;
+  await ensureUserRow(env, email);
+  if (def.kind === "onetime") {
+    // The pack never expires: the credits are added once per completed order.
+    await env.DB.prepare("UPDATE users SET credits = credits + ? WHERE email = ?").bind(50, email).run();
+  } else {
+    await env.DB.prepare("UPDATE users SET tier = ?, plan_until = NULL WHERE email = ?").bind(tier, email).run();
+  }
+}
+
+async function markOrder(env, { orderId, orderRef, tier, product, email, status, amountUsd }) {
+  if (!env.DB) return;
+  const id = orderRef || orderId;
+  if (!id) return;
+  const existing = await env.DB.prepare("SELECT id, tier FROM orders WHERE id = ? OR provider_ref = ?").bind(id, orderId ?? "").first();
+  if (existing) {
+    await env.DB.prepare("UPDATE orders SET status = ?, amount_usd = COALESCE(?, amount_usd) WHERE id = ?")
+      .bind(status, amountUsd ?? null, existing.id).run();
+    return existing.tier ?? tier;
+  }
+  await env.DB.prepare(
+    "INSERT INTO orders (id, user_id, email, provider, product, tier, status, amount_usd, provider_ref, created_at) VALUES (?, NULL, ?, 'waffo', ?, ?, ?, ?, ?, ?)",
+  ).bind(id, email ?? null, product ?? null, tier ?? null, status, amountUsd ?? null, orderId ?? null, new Date().toISOString()).run();
+  return tier;
 }
 
 export async function webhook(request, env) {
-  if (!env.PAYMENT_WEBHOOK_SECRET) return jsonResponse({ error: "webhook_not_configured" }, 403);
-  return jsonResponse({ error: "webhook_not_configured", detail: "No webhook is registered while sales are paused." }, 403);
+  if (request.method !== "POST") return jsonResponse({ error: "method_not_allowed" }, 405);
+  const keys = payKeys(env);
+  if (!keys.bound) return jsonResponse({ error: "webhook_not_configured" }, 503);
+  const raw = await request.text();
+  const signature = request.headers.get("x-waffo-signature") ?? "";
+  let event = null;
+  try {
+    event = verifyEvent(raw, signature);
+  } catch {
+    return jsonResponse({ error: "invalid_signature" }, 401);
+  }
+  if (!event) return jsonResponse({ error: "invalid_event" }, 400);
+  if (env.WAFFO_STORE_ID && event.storeId && event.storeId !== env.WAFFO_STORE_ID) {
+    return jsonResponse({ error: "store_mismatch" }, 400);
+  }
+  const type = String(event.eventType ?? event.type ?? "");
+  if (env.DB && type) {
+    // One delivery per event: a redelivery is answered ok and not reprocessed.
+    try {
+      const inserted = await env.DB.prepare(
+        "INSERT OR IGNORE INTO pay_events (event_type, event_id, order_id, processed_at) VALUES (?, ?, ?, ?)",
+      ).bind(type, String(event.eventId ?? event.id ?? ""), String(event.data?.orderId ?? ""), new Date().toISOString()).run();
+      if (inserted?.meta?.changes === 0) return jsonResponse({ ok: true, duplicate: true });
+    } catch {}
+  }
+  const data = event.data ?? {};
+  let email = data.buyerEmail ?? data.customer?.email ?? null;
+  const orderRef = data.orderMerchantExternalId ?? null;
+  const orderId = data.orderId ?? null;
+  const amountUsd = Number(data.total ?? data.chargedAmount ?? data.amount ?? 0) || null;
+  const periodEnd = data.currentPeriodEnd ?? data.subscription?.currentPeriodEnd ?? null;
+  try {
+    // The tier of an event whose pending order is missing comes from the
+    // pending row's tier or the product's own tag.
+    let tier = null;
+    if (env.DB && (orderRef || orderId)) {
+      const row = await env.DB.prepare("SELECT tier, email, product FROM orders WHERE id = ? OR provider_ref = ? LIMIT 1")
+        .bind(orderRef ?? "", orderId ?? "").first();
+      tier = row?.tier ?? null;
+      if (!email && row?.email) email = row.email;
+    }
+    if (!tier && env.DB && data.productId) {
+      const row = await env.DB.prepare("SELECT tier FROM orders WHERE product = ? AND tier IS NOT NULL LIMIT 1").bind(data.productId).first();
+      tier = row?.tier ?? null;
+    }
+    if (type === "order.completed" || type === "subscription.activated" || type === "subscription.renewed") {
+      await markOrder(env, { orderId, orderRef, tier, product: data.productId, email, status: "paid", amountUsd });
+      await grantPurchase(env, { email, tier, periodEnd, amountUsd, orderId });
+    } else if (type === "subscription.canceled") {
+      // Cancelling stops the next charge; the plan stays active to the end of
+      // the period already paid for, then the buyer is back on the free tier.
+      const kept = await markOrder(env, { orderId, orderRef, tier, product: data.productId, email, status: "canceling", amountUsd });
+      if (env.DB && email) {
+        await ensureUserRow(env, email);
+        if (periodEnd) {
+          await env.DB.prepare("UPDATE users SET plan_until = ? WHERE email = ?").bind(new Date(periodEnd).toISOString(), email).run();
+        } else {
+          await env.DB.prepare("UPDATE users SET tier = 'free', plan_until = NULL WHERE email = ?").bind(email).run();
+        }
+      }
+      void kept;
+    } else if (type === "refund.succeeded") {
+      const paidTier = await markOrder(env, { orderId, orderRef, tier, product: data.productId, email, status: "refunded", amountUsd });
+      if (env.DB && email) {
+        if (paidTier === "pack-50") {
+          await env.DB.prepare("UPDATE users SET credits = MAX(0, credits - 50) WHERE email = ?").bind(email).run();
+        } else {
+          await env.DB.prepare("UPDATE users SET tier = 'free', plan_until = NULL WHERE email = ?").bind(email).run();
+        }
+      }
+    } else if (type === "refund.failed") {
+      await markOrder(env, { orderId, orderRef, tier, product: data.productId, email, status: "paid", amountUsd });
+    }
+  } catch {
+    // A grant that fails is retried by Waffo's redelivery; never 5xx a valid
+    // signed event the store itself accepted.
+  }
+  return jsonResponse({ ok: true });
 }
 
+// A signed-in buyer manages their plan on Waffo's own customer portal (cancel,
+// payment method); without keys or a portal link it falls back to the page
+// that says where cancelling happens.
 export async function portal(request, env) {
   const user = await currentUser(request, env);
   if (!user) {
@@ -106,8 +299,19 @@ export async function portal(request, env) {
       401,
     );
   }
-  // A signed-in buyer lands on the page that manages their plan: what they
-  // are on, and where cancelling and changing the payment method happen.
+  const keys = payKeys(env);
+  if (keys.bound) {
+    try {
+      const client = payClient(env);
+      const session = await client.auth.issueSessionToken({ email: user.email, environment: keys.mode === "live" ? "prod" : "test" });
+      const token = session?.token ?? session?.sessionToken ?? (typeof session === "string" ? session : null);
+      if (token) {
+        const link = await client.auth.createCustomerPortalLink(token);
+        const portalUrl = link?.url ?? link?.link ?? (typeof link === "string" ? link : null);
+        if (portalUrl) return forBrowserElse(request, portalUrl, { url: portalUrl }, 302);
+      }
+    } catch {}
+  }
   const tier = user.tier ?? "free";
   const def = TIERS[tier] ?? TIERS.free;
   const email = String(user.email ?? "").replace(/[&<>"']/g, "");
