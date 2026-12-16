@@ -13,10 +13,10 @@ import type { NativeRouteProps } from "./registry";
 const TIER_IDS: Record<string, string> = {
   Free: "free",
   Pro: "pro",
-  "Pro yearly": "pro_yearly",
+  "Pro yearly": "pro-annual",
   Studio: "studio",
-  "Studio yearly": "studio_yearly",
-  "50 HD Faces Pack": "pack_50",
+  "Studio yearly": "studio-annual",
+  "50 HD Faces Pack": "pack-50",
 };
 
 const TIER_FIGURES: Record<
@@ -25,10 +25,10 @@ const TIER_FIGURES: Record<
 > = {
   free: { amount: "$0", period: "forever" },
   pro: { amount: "$2", period: "first month, then $9/mo", strikethrough: "$9", featured: true },
-  pro_yearly: { amount: "$7.42", period: "/mo · billed $89 yearly", featured: true },
+  "pro-annual": { amount: "$7.42", period: "/mo · billed $89 yearly", featured: true },
   studio: { amount: "$19", period: "/mo" },
-  studio_yearly: { amount: "$15.75", period: "/mo · billed $189 yearly" },
-  pack_50: { amount: "$9", period: "once" },
+  "studio-annual": { amount: "$15.75", period: "/mo · billed $189 yearly" },
+  "pack-50": { amount: "$9", period: "once" },
 };
 
 // Sales are on (owner request 2026-12-15 — "要收费，要接登录和支付"): every paid
@@ -65,7 +65,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <p className="ss-plan-body">{renderInline(item.body ?? "", `plan-${id}`)}</p>
         {paid ? (
           <a className="ss-plan-cta ss-primary" href={`/api/pay/checkout?plan=${id}`} data-shipsite-checkout data-product={id}>
-            {id === "pack_50" ? t.planCtaBuyPack : t.planCtaSubscribe}
+            {id === "pack-50" ? t.planCtaBuyPack : t.planCtaSubscribe}
           </a>
         ) : null}
       </article>
@@ -81,7 +81,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     if (!item) return null;
     const id = TIER_IDS[title] ?? "";
     const fig = TIER_FIGURES[id];
-    const yearlyFig = TIER_FIGURES[`${id}_yearly`];
+    const yearlyFig = TIER_FIGURES[`${id}-annual`];
     const yearly = byTitle.get(`${title} yearly`);
     const state = (billing: "month" | "year", tierItem: PlanItem | undefined, tierId: string, stateFig: typeof fig) => (
       <div className="ss-plan-billing-set" data-billing={billing} data-product={tierId}>
@@ -112,7 +112,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </fieldset>
         </header>
         {state("month", item, id, fig)}
-        {state("year", yearly, `${id}_yearly`, yearlyFig)}
+        {state("year", yearly, `${id}-annual`, yearlyFig)}
       </article>
     );
   };
@@ -209,6 +209,18 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     </details>
                   ))}
                 </div>
+              </Section>
+            );
+          }
+          if (section.id === "trust") {
+            return (
+              <Section key={section.id} id={section.id} title={section.title}>
+                <p>{renderInline(section.body ?? "", `pricing-${section.id}`)}</p>
+                <p className="ss-portal-line">
+                  <a className="ss-plan-cta" href="/api/pay/portal" data-shipsite-billing-portal>
+                    {t.pricingManagePlan}
+                  </a>
+                </p>
               </Section>
             );
           }

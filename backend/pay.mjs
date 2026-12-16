@@ -12,10 +12,10 @@ import { currentUser } from "./auth.mjs";
 export const TIERS = {
   free: { label: "Free", hd_allowance_monthly: 0, batch_max: 0 },
   pro: { label: "Pro", hd_allowance_monthly: 100, batch_max: 1 },
-  pro_yearly: { label: "Pro yearly", hd_allowance_monthly: 100, batch_max: 1 },
+  "pro-annual": { label: "Pro yearly", hd_allowance_monthly: 100, batch_max: 1 },
   studio: { label: "Studio", hd_allowance_monthly: 500, batch_max: 1 },
-  studio_yearly: { label: "Studio yearly", hd_allowance_monthly: 500, batch_max: 1 },
-  pack_50: { label: "50 HD Faces Pack", hd_allowance_monthly: 0, hd_credits: 50, batch_max: 1 },
+  "studio-annual": { label: "Studio yearly", hd_allowance_monthly: 500, batch_max: 1 },
+  "pack-50": { label: "50 HD Faces Pack", hd_allowance_monthly: 0, hd_credits: 50, batch_max: 1 },
 };
 
 export async function usageCount(env, userId, period, metric = "hd_export") {
@@ -95,5 +95,34 @@ export async function webhook(request, env) {
 }
 
 export async function portal(request, env) {
-  return forBrowserElse(request, new URL("/pricing/", request.url).href, { error: "sales_paused", detail: "Paid plans are not open for sale yet." }, 403);
+  const user = await currentUser(request, env);
+  if (!user) {
+    // A visitor without an account signs in first and comes back here.
+    const back = new URL("/api/pay/portal", request.url).href;
+    return forBrowserElse(
+      request,
+      new URL(`/api/auth/google/start?returnTo=${encodeURIComponent(back)}`, request.url).href,
+      { error: "unauthorized", detail: "Sign in with Google to manage your plan." },
+      401,
+    );
+  }
+  // A signed-in buyer lands on the page that manages their plan: what they
+  // are on, and where cancelling and changing the payment method happen.
+  const tier = user.tier ?? "free";
+  const def = TIERS[tier] ?? TIERS.free;
+  const email = String(user.email ?? "").replace(/[&<>"']/g, "");
+  const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing — AI Face Generator</title><meta name="robots" content="noindex, nofollow"></head>
+<body style="font-family:system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:2rem 1.25rem;line-height:1.6">
+<h1 style="font-size:1.5rem">Billing</h1>
+<p>Signed in as <strong>${email || "your account"}</strong>.</p>
+<p>Current plan: <strong>${def.label}</strong>.</p>
+<p>To cancel your subscription or change your payment method, open your payment platform's customer portal from the receipt email you received when you bought the plan, or write to hello@aifacegenerator.org and the site's owner will cancel it for you. Cancelling stops the next charge; you keep the plan until the period you paid for ends.</p>
+<p><a href="/pricing/">Back to plans</a> · <a href="/">Back to the tool</a></p>
+</body></html>`;
+  return new Response(html, {
+    status: 200,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+  });
 }

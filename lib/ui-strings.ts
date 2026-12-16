@@ -111,6 +111,7 @@ const primary = {
   planComingSoon: "Coming soon",
   planCtaSubscribe: "Subscribe",
   planCtaBuyPack: "Buy the pack",
+  pricingManagePlan: "Manage your plan",
   plansFreeAction: "Open the free generator",
 
   // ---- Contact form ----

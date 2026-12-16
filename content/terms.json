@@ -31,6 +31,11 @@
       "body": "The service is provided as is, without a warranty of any particular result. Faces are generated automatically and can look imperfect; that is a property of the tool, not a defect to be claimed."
     },
     {
+      "id": "billing",
+      "title": "Billing, cancelling and refunds",
+      "body": "Subscriptions renew automatically at the interval you chose until you cancel. You can cancel at any time in the site's billing portal: the “Manage your plan” button on the [pricing page](/pricing/), which opens the site's billing portal and lists what you are subscribed to. Cancelling stops the next charge; you keep the plan until the end of the period you paid for. Refunds of a mistaken or duplicate charge go through the billing portal or [contact](/contact/); a charge you do not recognise should be raised with the site first, so the owner can resolve and reverse it without a bank dispute."
+    },
+    {
       "id": "changes",
       "title": "Changes",
       "body": "Terms are dated and may change; the version on this page applies. Last updated 14 December 2026. Questions go through the [contact page](/contact/), plan questions to the [pricing page](/pricing/)."
