@@ -101,6 +101,11 @@ async function recordPayEvent(env, name, props, request) {
 }
 
 export async function checkout(request, env) {
+  // The funnel's "打开付款页" count: every hit of the checkout route is an
+  // open, whatever happens next (early exit, sign-in demand, hosted session).
+  const openUrl = new URL(request.url);
+  const openTier = openUrl.searchParams.get("plan") ?? openUrl.searchParams.get("tier") ?? "";
+  recordPayEvent(env, "checkout_open", { offer: openTier }, request);
   if (String(env.SHIPSITE_PUBLIC_SALES_ALLOWED ?? "0") !== "1") {
     recordPayEvent(env, "checkout_error", { reason: "sales_paused" }, request);
     return forBrowserElse(
@@ -114,6 +119,7 @@ export async function checkout(request, env) {
   // to the same plan's checkout; a script gets the contract's 401.
   const user = await currentUser(request, env);
   if (!user) {
+    recordPayEvent(env, "checkout_signin_required", { offer: openTier }, request);
     return forBrowserElse(
       request,
       new URL(`/api/auth/google/start?returnTo=${encodeURIComponent(new URL(request.url).pathname + new URL(request.url).search)}`, request.url).href,
