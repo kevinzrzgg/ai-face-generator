@@ -60,6 +60,8 @@ database_id = "af4fb7aa-8586-489a-8d61-7cfe4976eb91"
 NEXT_PUBLIC_SITE_URL = "https://prj-faec7889-1ed-ai-face-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
+PAYMENT_PROVIDER = "waffo"
+WAFFO_STORE_ID = "STO_6C0E3PIYlycWFjPsFbfGQ4"
 SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 
 [env.production]
@@ -82,6 +84,8 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://aifacegenerator.org"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
+PAYMENT_PROVIDER = "waffo"
+WAFFO_STORE_ID = "STO_6C0E3PIYlycWFjPsFbfGQ4"
 SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 
 [[env.production.d1_databases]]
