@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-16 · Live payments status on ai-face-generator (end of run 2026-12-15): pay backend implemented (backend/waffo.mjs, backend/pay.mjs, migrations/0006_pay_events.sql, wrangler.toml WAFFO_STORE_ID=STO_6C0E3PIYlycWFjPsFbfGQ4 in b — why: Next run must not re-derive the Waffo implementation or re-pipe secrets, and must do catalog/webhook/migration in that order before judging keysBound. (from run_4e0828e5-8fe)
 - 2026-12-15 · 发信最终方案与当前状态（2026-12-15 23:32 UTC 核实）：邮件定案走 Resend（api.resend.com/emails），密钥名 RESEND_API_KEY（先在后端合同声明，EMAIL_FROM_ADDRESS 一并声明），发件地址 hello@aifacegenerator.org；api.waffo.ai 仅限结账/portal，绝不能发邮件。当前后端合同批准的外呼主机不含 api.resend.com， — why: 避免后续跟进误判已接线或提前收密钥被拒收；统一此前六条互相矛盾的记录。 (from dijiang:turn_06c74a37f64c45fab65d)
 - 2026-12-15 · face-generator/basic acceptance sample is self-contradictory: it demands equals "256x256" AND json-has-fields on the same trimmed [data-tool-output] string; QA probe parses JSON only from that trimmed text (not the regio (from run_52d2959b-c7c)
 

@@ -31,6 +31,18 @@ const TIER_FIGURES: Record<
   "pack-50": { amount: "$9", period: "once" },
 };
 
+/** The size row each paid column lists: the HD-export count the tier buys,
+ * its price and what one export costs, derived from the approved pricing
+ * contract's tiers[] (100/mo at $9, 500/mo at $19, the yearly tiers bill the
+ * same monthly quota once a year, the pack sells 50 total for $9 once). */
+const PLAN_ROWS: Record<string, { size: string; price: string; unit: string }> = {
+  pro: { size: "100 HD exports a month", price: "$2 first month, then $9/mo", unit: "$0.09 an HD export" },
+  "pro-annual": { size: "100 HD exports a month", price: "$89 a year", unit: "$0.07 an HD export" },
+  studio: { size: "500 HD exports a month", price: "$19/mo", unit: "$0.04 an HD export" },
+  "studio-annual": { size: "500 HD exports a month", price: "$189 a year", unit: "$0.03 an HD export" },
+  "pack-50": { size: "50 HD exports", price: "$9 once", unit: "$0.18 an HD export" },
+};
+
 // Sales are on (owner request 2026-12-15 — "要收费，要接登录和支付"): every paid
 // tier's call to action is its own checkout link — /api/pay/checkout?plan=<tier
 // id>, tagged data-shipsite-checkout data-product=<tier id> — so each
@@ -57,11 +69,26 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     return (
       <article className="ss-plan" key={title} data-product={id || undefined} data-featured={fig?.featured || undefined}>
         <h3 className="ss-plan-name">{item.title}{fig?.featured ? <span className="ss-plan-tag">{t.pricingPopularTag}</span> : null}</h3>
-        <p className="ss-plan-price">
-          {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
-          <span className="ss-plan-amount">{fig?.amount}</span>
-          <span className="ss-plan-period">{fig?.period}</span>
-        </p>
+        {paid && id ? (
+          <ul className="ss-plan-options">
+            <li>
+              <div className="ss-plan-option" data-shipsite-plan-option data-product={id}>
+                <span className="ss-plan-option-size">{PLAN_ROWS[id]?.size}</span>
+                <span className="ss-plan-option-price">
+                  {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
+                  {fig?.amount} {fig?.period}
+                </span>
+                <span className="ss-plan-option-unit">{PLAN_ROWS[id]?.unit}</span>
+              </div>
+            </li>
+          </ul>
+        ) : (
+          <p className="ss-plan-price">
+            {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
+            <span className="ss-plan-amount">{fig?.amount}</span>
+            <span className="ss-plan-period">{fig?.period}</span>
+          </p>
+        )}
         <p className="ss-plan-body">{renderInline(item.body ?? "", `plan-${id}`)}</p>
         {paid ? (
           <a className="ss-plan-cta ss-primary" href={`/api/pay/checkout?plan=${id}`} data-shipsite-checkout data-product={id}>
@@ -81,15 +108,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     if (!item) return null;
     const id = TIER_IDS[title] ?? "";
     const fig = TIER_FIGURES[id];
-    const yearlyFig = TIER_FIGURES[`${id}-annual`];
     const yearly = byTitle.get(`${title} yearly`);
-    const state = (billing: "month" | "year", tierItem: PlanItem | undefined, tierId: string, stateFig: typeof fig) => (
+    const state = (billing: "month" | "year", tierItem: PlanItem | undefined, tierId: string) => (
       <div className="ss-plan-billing-set" data-billing={billing} data-product={tierId}>
-        <p className="ss-plan-price">
-          {billing === "month" && stateFig?.strikethrough ? <s>{stateFig.strikethrough}</s> : null}
-          <span className="ss-plan-amount">{stateFig?.amount}</span>
-          <span className="ss-plan-period">{stateFig?.period}</span>
-        </p>
         <p className="ss-plan-body">{renderInline(tierItem?.body ?? "", `plan-${tierId}`)}</p>
         <a className="ss-plan-cta ss-primary" href={`/api/pay/checkout?plan=${tierId}`} data-shipsite-checkout data-product={tierId}>
           {tierId.startsWith("pack") ? t.planCtaBuyPack : t.planCtaSubscribe}
@@ -102,17 +123,35 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <h3 className="ss-plan-name">{item.title}{fig?.featured ? <span className="ss-plan-tag">{t.pricingPopularTag}</span> : null}</h3>
           <fieldset className="ss-plan-periods ss-card-billing" aria-label={`${item.title} — ${t.pricingBillingLabel}`}>
             <label>
-              <input type="radio" name={`billing-${id}`} value="month" defaultChecked />
+              <input type="radio" name={`billing-${id}`} id={`billing-${id}-month`} value="month" defaultChecked />
               <span>{t.pricingBillingMonthly}</span>
             </label>
             <label>
-              <input type="radio" name={`billing-${id}`} value="year" />
+              <input type="radio" name={`billing-${id}`} id={`billing-${id}-year`} value="year" />
               <span>{t.pricingBillingYearly}</span>
             </label>
           </fieldset>
         </header>
-        {state("month", item, id, fig)}
-        {state("year", yearly, `${id}-annual`, yearlyFig)}
+        <ul className="ss-plan-options">
+          <li>
+            <label className="ss-plan-option" htmlFor={`billing-${id}-month`} data-billing="month" data-shipsite-plan-option data-product={id}>
+              <span className="ss-plan-option-size">{PLAN_ROWS[id]?.size}</span>
+              <span className="ss-plan-option-price">
+                {PLAN_ROWS[id]?.price}
+              </span>
+              <span className="ss-plan-option-unit">{PLAN_ROWS[id]?.unit}</span>
+            </label>
+          </li>
+          <li>
+            <label className="ss-plan-option" htmlFor={`billing-${id}-year`} data-billing="year" data-shipsite-plan-option data-product={`${id}-annual`}>
+              <span className="ss-plan-option-size">{PLAN_ROWS[`${id}-annual`]?.size}</span>
+              <span className="ss-plan-option-price">{PLAN_ROWS[`${id}-annual`]?.price}</span>
+              <span className="ss-plan-option-unit">{PLAN_ROWS[`${id}-annual`]?.unit}</span>
+            </label>
+          </li>
+        </ul>
+        {state("month", item, id)}
+        {state("year", yearly, `${id}-annual`)}
       </article>
     );
   };
@@ -188,7 +227,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 <figure
                   className="ss-figure"
                   role="img"
-                  aria-label="How billing runs: the first month is charged at the intro price, the plan renews at its regular monthly price, you can cancel at any time, and the plan stays active to the end of the period you paid for before cloud exports stop."
+                  aria-label="How billing runs: the first month is charged at the intro price, the plan renews at its regular monthly price, you can cancel at any time."
                 >
                   <div className="ss-figure-flow">
                     <span className="ss-figure-step">First month — intro price</span>
@@ -196,10 +235,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     <span className="ss-figure-step">Renews at the regular monthly price</span>
                     <span className="ss-figure-arrow" aria-hidden="true">→</span>
                     <span className="ss-figure-step">Cancel any time</span>
-                    <span className="ss-figure-arrow" aria-hidden="true">→</span>
-                    <span className="ss-figure-step">Active to the period&apos;s end, then cloud exports stop</span>
                   </div>
-                  <figcaption>The pack is a one-time purchase — no renewal, and its 50 exports never expire.</figcaption>
                 </figure>
                 <div className="ss-faq">
                   {(page.faq ?? []).map((item) => (

@@ -507,6 +507,25 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 .ss-plan-billing-set { display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .ss-plan-billing:has(.ss-card-billing input[value="month"]:checked) .ss-plan-billing-set[data-billing="year"],
 .ss-plan-billing:has(.ss-card-billing input[value="year"]:checked) .ss-plan-billing-set[data-billing="month"] { display: none; }
+/* The size rows each paid column lists (HD exports, price, price per
+   export); the selected billing's row is highlighted with the header
+   switch, the same rule pair that shows its body and buy button. */
+.ss-plan-options { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ss-plan-option {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); cursor: pointer;
+}
+.ss-plan-options .ss-plan-option { width: 100%; }
+.ss-plan-option-size { font-size: 14px; color: var(--text-body); }
+.ss-plan-option-price { font-size: 16px; font-weight: 700; color: var(--text); }
+.ss-plan-option-price s { font-weight: 400; color: var(--text-faint); margin-right: 6px; }
+.ss-plan-option-unit { font-size: 13px; color: var(--text-faint); }
+.ss-plan-option:not(label) { cursor: default; }
+.ss-plan-billing:has(.ss-card-billing input[value="month"]:checked) .ss-plan-option[data-billing="month"],
+.ss-plan-billing:has(.ss-card-billing input[value="year"]:checked) .ss-plan-option[data-billing="year"] {
+  border-color: var(--accent); background: var(--surface-alt);
+}
 
 /* Sales are paused: the paid plans' call to action stays in the pending
    state (no working checkout button); the checkout route answers the paused
