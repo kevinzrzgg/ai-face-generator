@@ -83,8 +83,26 @@ export async function statusResponse(request, env) {
   });
 }
 
+// Measurement: the pay funnel's own rows in shipsite_events, in the
+// measurement contract's shape (id "evs_" + 16 hex — this pay code is the
+// only writer of "evs_" events; backend/site.mjs refuses browser posts of
+// these names). A failed measurement never touches the pay response.
+async function recordPayEvent(env, name, props, request) {
+  if (!env.DB) return;
+  try {
+    const id = `evs_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+    ).bind(
+      id, name, new URL(request.url).pathname, JSON.stringify(props ?? {}).slice(0, 2000),
+      new Date().toISOString(), "",
+    ).run();
+  } catch { /* measurement never breaks the pay response */ }
+}
+
 export async function checkout(request, env) {
   if (String(env.SHIPSITE_PUBLIC_SALES_ALLOWED ?? "0") !== "1") {
+    recordPayEvent(env, "checkout_error", { reason: "sales_paused" }, request);
     return forBrowserElse(
       request,
       new URL("/pricing/", request.url).href,
@@ -104,11 +122,17 @@ export async function checkout(request, env) {
     );
   }
   const keys = payKeys(env);
-  if (!keys.bound) return jsonResponse({ error: "payments_not_configured" }, 503);
+  if (!keys.bound) {
+    recordPayEvent(env, "checkout_error", { reason: "payments_not_configured" }, request);
+    return jsonResponse({ error: "payments_not_configured" }, 503);
+  }
   const url = new URL(request.url);
   const tier = url.searchParams.get("plan") ?? url.searchParams.get("tier") ?? "";
   const def = PAYMENT_TIERS[tier];
-  if (!def) return jsonResponse({ error: "unknown_plan", detail: "Choose one of the plans on the pricing page." }, 400);
+  if (!def) {
+    recordPayEvent(env, "checkout_error", { offer: tier, reason: "unknown_plan" }, request);
+    return jsonResponse({ error: "unknown_plan", detail: "Choose one of the plans on the pricing page." }, 400);
+  }
   let productId = null;
   try {
     const catalog = await catalogTierProducts(env);
@@ -116,7 +140,10 @@ export async function checkout(request, env) {
   } catch {
     productId = null;
   }
-  if (!productId) return jsonResponse({ error: "product_unavailable", detail: "This plan is not open for sale yet." }, 503);
+  if (!productId) {
+    recordPayEvent(env, "checkout_error", { offer: tier, reason: "product_unavailable" }, request);
+    return jsonResponse({ error: "product_unavailable", detail: "This plan is not open for sale yet." }, 503);
+  }
   // The pro intro offer (first month $2.00) is a first-period coupon for
   // first-time customers: applied only when this buyer has never paid before.
   let couponId = tier === "pro" ? (env.WAFFO_INTRO_COUPON_ID ?? null) : null;
@@ -140,10 +167,14 @@ export async function checkout(request, env) {
       orderMerchantExternalId: orderRef,
     });
   } catch (error) {
+    recordPayEvent(env, "checkout_error", { offer: tier, reason: "checkout_failed" }, request);
     return jsonResponse({ error: "checkout_failed", detail: "The hosted checkout could not be opened. Please try again." }, 502);
   }
   const checkoutUrl = session?.checkoutUrl ?? session?.url ?? session?.checkout?.url ?? null;
-  if (!checkoutUrl) return jsonResponse({ error: "checkout_failed", detail: "The hosted checkout could not be opened. Please try again." }, 502);
+  if (!checkoutUrl) {
+    recordPayEvent(env, "checkout_error", { offer: tier, reason: "checkout_failed" }, request);
+    return jsonResponse({ error: "checkout_failed", detail: "The hosted checkout could not be opened. Please try again." }, 502);
+  }
   // The pending order ties the session to this buyer: the webhook completes it.
   if (env.DB) {
     try {
@@ -152,6 +183,7 @@ export async function checkout(request, env) {
       ).bind(orderRef, user.userId ?? null, user.email ?? null, productId, tier, Number(def.amount), session?.id ?? null, new Date().toISOString()).run();
     } catch {}
   }
+  recordPayEvent(env, "checkout_started", { offer: tier, product: productId, order: orderRef }, request);
   return forBrowserElse(request, checkoutUrl, { url: checkoutUrl, order: orderRef }, 302);
 }
 
@@ -250,6 +282,7 @@ export async function webhook(request, env) {
       tier = row?.tier ?? null;
     }
     if (type === "order.completed" || type === "subscription.activated" || type === "subscription.renewed") {
+      recordPayEvent(env, "checkout_completed", { offer: tier, product: data.productId, order: orderId || orderRef }, request);
       await markOrder(env, { orderId, orderRef, tier, product: data.productId, email, status: "paid", amountUsd });
       await grantPurchase(env, { email, tier, periodEnd, amountUsd, orderId });
     } else if (type === "subscription.canceled") {
