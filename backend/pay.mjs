@@ -230,7 +230,7 @@ export async function webhook(request, env) {
     } catch {}
   }
   const data = event.data ?? {};
-  const email = data.buyerEmail ?? data.customer?.email ?? null;
+  let email = data.buyerEmail ?? data.customer?.email ?? null;
   const orderRef = data.orderMerchantExternalId ?? null;
   const orderId = data.orderId ?? null;
   const amountUsd = Number(data.total ?? data.chargedAmount ?? data.amount ?? 0) || null;
