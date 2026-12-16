@@ -50,9 +50,8 @@ const PLAN_ROWS: Record<string, { size: string; price: string; unit: string }> =
 
 type PlanItem = { title?: string; body?: string };
 
-/** /pricing/ — three plan columns on one desktop screen: Free, the cloud HD
- * subscription (each paid card carries its own Monthly/Annual switch in the
- * card header, both billing states in the HTML), and the one-time HD pack.
+/** /pricing/ — Free and the one-time pack above the two cloud HD plans.
+ * Each subscription keeps its own Monthly/Annual switch in the card header.
  * Sales are on, so every paid billing state's call to action is its own
  * checkout link; the page's closing action leads back to the free tool. */
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
@@ -169,14 +168,16 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           if (section.id === "plans") {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-                <div className="ss-pricing">
-                  {card("Free")}
-                  <div className="ss-plan-column">
-                    <h3 className="ss-plan-column-name">{t.pricingSubColumnTitle}</h3>
+                <div className="ss-plans-wrap">
+                  <div className="ss-plans">
+                    {card("Free")}
+                    {card("50 HD Faces Pack", true)}
+                  </div>
+                  <h3 className="ss-plan-column-name">{t.pricingSubColumnTitle}</h3>
+                  <div className="ss-plans">
                     {paidCard("Pro")}
                     {paidCard("Studio")}
                   </div>
-                  {card("50 HD Faces Pack", true)}
                 </div>
               </Section>
             );
