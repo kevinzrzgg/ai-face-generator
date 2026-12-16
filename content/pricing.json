@@ -136,7 +136,7 @@
     },
     {
       "question": "Can I cancel my subscription?",
-      "answer": "Yes, any time, from your account settings. The plan stays active to the end of the period you paid for, then cloud exports stop. The free in-browser tool is not affected by a cancellation."
+      "answer": "Yes, any time, from the billing portal on this site: the “Manage your plan” button on this page (it opens the site's billing portal at /api/pay/portal, where you sign in with Google first if you are signed out). The plan stays active to the end of the period you paid for, then cloud exports stop. The free in-browser tool is not affected by a cancellation."
     },
     {
       "question": "Do pack exports expire?",
@@ -216,7 +216,7 @@
             "name": "Can I cancel my subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, any time, from your account settings. The plan stays active to the end of the period you paid for, then cloud exports stop. The free in-browser tool is not affected by a cancellation."
+              "text": "Yes, any time, from the billing portal on this site: the “Manage your plan” button on this page (it opens the site's billing portal at /api/pay/portal, where you sign in with Google first if you are signed out). The plan stays active to the end of the period you paid for, then cloud exports stop. The free in-browser tool is not affected by a cancellation."
             }
           },
           {
