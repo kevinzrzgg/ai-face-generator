@@ -10,6 +10,14 @@ import { generateHd } from "./hd.mjs";
 import { contact, events, stats } from "./site.mjs";
 
 const OAUTH_STATE_COOKIE = "sh_oauth_state";
+const OAUTH_RETURN_COOKIE = "sh_oauth_return";
+
+/** Only a same-origin path (with its query) may be a sign-in return target:
+ * anything else (//host, a scheme, control characters) is dropped. */
+function safeReturnTo(raw) {
+  if (typeof raw !== "string" || !raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\") || /[\r\n\u0000]/.test(raw)) return null;
+  return raw;
+}
 
 function googleConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
@@ -28,14 +36,13 @@ async function authStart(request, env, url) {
   authorize.searchParams.set("scope", "openid email");
   authorize.searchParams.set("state", state);
   authorize.searchParams.set("prompt", "select_account");
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: authorize.href,
-      "Set-Cookie": `${OAUTH_STATE_COOKIE}=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
-      "Cache-Control": "no-store",
-    },
-  });
+  // A signed-out buyer was sent here from their plan's checkout: carry that
+  // checkout path through Google sign-in so the return lands back on it.
+  const returnTo = safeReturnTo(url.searchParams.get("returnTo"));
+  const headers = new Headers({ Location: authorize.href, "Cache-Control": "no-store" });
+  headers.append("Set-Cookie", `${OAUTH_STATE_COOKIE}=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  if (returnTo) headers.append("Set-Cookie", `${OAUTH_RETURN_COOKIE}=${encodeURIComponent(returnTo)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  return new Response(null, { status: 302, headers });
 }
 
 async function authCallback(request, env, url) {
@@ -72,14 +79,20 @@ async function authCallback(request, env, url) {
   const userRow = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
   await env.DB.prepare("INSERT INTO sessions (id, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
     .bind(sessionId, userRow.id, new Date().toISOString(), expiresAt).run();
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: new URL("/", url).href,
-      "Set-Cookie": `sh_sid=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Expires=${new Date(expiresAt).toUTCString()}`,
-      "Cache-Control": "no-store",
-    },
-  });
+  // Back to wherever the visitor was: a buyer goes on to the checkout that
+  // sent them to sign in (same plan, no second buy press needed).
+  let returnTo = "/";
+  try {
+    const carried = decodeURIComponent((request.headers.get("Cookie") ?? "").match(/(?:^|;\s*)sh_oauth_return=([^;\s]+)/)?.[1] ?? "");
+    returnTo = safeReturnTo(carried) ?? "/";
+  } catch {
+    returnTo = "/";
+  }
+  const headers = new Headers({ "Cache-Control": "no-store" });
+  headers.set("Location", new URL(returnTo, url.origin).href);
+  headers.append("Set-Cookie", `sh_sid=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Expires=${new Date(expiresAt).toUTCString()}`);
+  headers.append("Set-Cookie", `${OAUTH_RETURN_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+  return new Response(null, { status: 302, headers });
 }
 
 export async function handleApiRequest(request, env, ctx) {
