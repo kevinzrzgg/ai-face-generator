@@ -30,7 +30,9 @@ SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 # Secrets read when present: REPLICATE_API_TOKEN + REPLICATE_HD_MODEL (the HD
 # line), GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in), PAYMENT_* (Waffo:
 # checkout and portal only), and the email names the backend contract
-# declares (owner request orq_r1mfekat1p, Resend): EMAIL_API_URL (the
+# amendment declares (owner request orq_r1mfekat1p, 2026-12-17: RESEND_API_KEY,
+# EMAIL_API_URL and EMAIL_FROM_ADDRESS are in the contract's secret_names;
+# api.resend.com is the approved outbound host, email path only): EMAIL_API_URL (the
 # owner-pointed send endpoint — the contract names no email host, so the
 # owner's own value decides where mail goes) plus the send key, RESEND_API_KEY
 # (the contract-declared name) or EMAIL_API_KEY (the generic alternative
