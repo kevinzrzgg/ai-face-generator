@@ -1,49 +1,36 @@
 // Outgoing email for the site (contact notifications, future verification
-// mail, receipts) is PENDING: no mail provider is approved for this backend
-// yet. The plan's contract allows checkout on the owner's Waffo payment
-// platform (api.waffo.ai) — it never approved Waffo as a mail sender (and an
-// earlier repair's api.resend.com was never declared either), so both of
-// those endpoints are gone from here and the mail path stays parked until
-// the owner approves a mail provider and its key is bound on the Worker.
+// mail, receipts) is wired but provider-configured: the backend contract
+// names no email host, so the send endpoint and the key are the owner's own
+// Worker values, EMAIL_API_URL + EMAIL_API_KEY (the contract's sanctioned
+// *_BASE_URL pattern). api.waffo.ai stays checkout/portal only — it is never
+// a mail sender.
 //
-// Until then nothing here claims a delivery: emailReady() is false and
-// sendEmail() degrades honestly with the contract's 503
-// { error: "email_provider_not_configured" } without opening any connection.
-// Callers treat that as "kept, not sent" and never turn it into an error for
-// the visitor.
-//
-// Switch-on (when the owner approves a provider and its key is piped onto
-// the preview and production Workers with `wrangler secret put` under the
-// provider's declared name): set MAIL_PROVIDER below to the provider's id,
-// point the provider call at its own endpoint with its own key, and flip the
-// two switches marked SWITCH. The validation, payload shape and return
-// contract below already match what the callers expect, so nothing else
-// changes.
-
-// SWITCH 1: the approved provider's id ("resend", "postmark", ...). null
-// means nothing is approved — the mail path stays parked and offline.
-const MAIL_PROVIDER = null;
+// Until both values are bound on the Worker, emailReady() is false and
+// sendEmail() degrades honestly with the contract's
+// 503 { error: "email_provider_not_configured" } without opening any
+// connection. Callers treat that as "kept, not sent" and never turn it into
+// an error for the visitor. Email goes live by itself the moment the owner
+// binds their provider's send URL and key — no code change, no redeploy.
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**
- * True only when an approved mail provider's key is actually bound on the
- * Worker. With MAIL_PROVIDER unset no key can turn this true, so it is false
- * on every environment today. Never probes the network.
+ * True only when the owner's email endpoint and key are actually bound on
+ * the Worker. With either missing this is false on every environment, so the
+ * site keeps working (contact messages are stored, nothing else claims a
+ * delivery) and email goes live by itself the moment both are bound. Never
+ * probes the network.
  */
 export function emailReady(env) {
-  // SWITCH 2: once MAIL_PROVIDER above names the approved provider and its
-  // key is bound on the Worker under the name the backend contract declares,
-  // this becomes Boolean(MAIL_PROVIDER && env.MAIL_API_KEY) and email goes
-  // live with the next deploy that carries the bound key.
-  return Boolean(MAIL_PROVIDER);
+  return Boolean(env && env.EMAIL_API_URL && (env.EMAIL_API_KEY || env.RESEND_API_KEY));
 }
 
 /**
- * Send one message through the approved mail provider. With no provider
- * approved this never reaches any external service — no fetch is made at
- * all — and answers 503 { error: "email_provider_not_configured" } as a
- * plain result, so nothing here claims a message was delivered.
+ * Send one message: POST env.EMAIL_API_URL with
+ * Authorization: Bearer env.EMAIL_API_KEY and a JSON body of
+ * { from: env.EMAIL_FROM_ADDRESS, to, subject, text, html?, reply_to? }.
+ * Answers { ok: true, status } on the provider's 2xx and the 400/502/503
+ * shapes below on everything else; never throws to the caller.
  */
 export async function sendEmail(env, { to, subject, text, html, replyTo } = {}) {
   if (!emailReady(env)) {
@@ -51,7 +38,7 @@ export async function sendEmail(env, { to, subject, text, html, replyTo } = {}) 
       ok: false,
       status: 503,
       error: "email_provider_not_configured",
-      detail: "No mail provider is approved and bound yet; outgoing email is pending and nothing was sent.",
+      detail: "EMAIL_API_URL and the send key (EMAIL_API_KEY or RESEND_API_KEY) are not bound on this Worker yet; outgoing email is pending and nothing was sent.",
     };
   }
   const address = String(to ?? "").trim();
@@ -60,15 +47,43 @@ export async function sendEmail(env, { to, subject, text, html, replyTo } = {}) 
   if (!EMAIL.test(address) || !title || !bodyText) {
     return { ok: false, status: 400, error: "invalid", detail: "to, subject and text are required." };
   }
-  const payload = { to: address, subject: title, text: bodyText };
   const from = String(env.EMAIL_FROM_ADDRESS ?? "").trim();
-  if (from) payload.from = from;
+  if (!EMAIL.test(from)) {
+    return {
+      ok: false,
+      status: 503,
+      error: "email_provider_not_configured",
+      detail: "EMAIL_FROM_ADDRESS is not bound on this Worker yet; outgoing email is pending and nothing was sent.",
+    };
+  }
+  const payload = { from, to: address, subject: title, text: bodyText };
   if (typeof html === "string" && html.trim()) payload.html = html.slice(0, 20000);
   if (replyTo && EMAIL.test(String(replyTo).trim())) payload.reply_to = String(replyTo).trim();
-  // The provider call goes here when MAIL_PROVIDER is set: POST `payload` to
-  // that provider's own endpoint with its own bound key, then return
-  // { ok: true, status: response.status } on success and the existing 502
-  // shapes below on failure. Until then the gate above already answered, so
-  // this line is unreachable while mail is parked.
-  return { ok: false, status: 503, error: "email_provider_not_configured", detail: "No mail provider is approved and bound yet." };
+  try {
+    const response = await fetch(String(env.EMAIL_API_URL), {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${env.EMAIL_API_KEY || env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) {
+      const detail = await response.text().catch(() => "");
+      return {
+        ok: false,
+        status: 502,
+        error: "email_provider_failed",
+        detail: `Email provider answered ${response.status}${detail ? `: ${detail.slice(0, 200)}` : ""}.`,
+      };
+    }
+    return { ok: true, status: response.status };
+  } catch (error) {
+    return {
+      ok: false,
+      status: 502,
+      error: "email_provider_unreachable",
+      detail: String(error?.message ?? error).slice(0, 200),
+    };
+  }
 }

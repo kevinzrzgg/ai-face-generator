@@ -8,7 +8,7 @@
 // events are the Worker's own pay code alone ("evs_" ids): the route refuses
 // them and stores nothing.
 import { jsonResponse, sha256Hex } from "./respond.mjs";
-import { sendEmail, emailReady } from "./email.mjs";
+import { sendEmail, emailReady } from "./email.mjs"; // provider configured by the owner (EMAIL_API_URL + EMAIL_API_KEY)
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RATE_LIMIT_MESSAGES = 5;

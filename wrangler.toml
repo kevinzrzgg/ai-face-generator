@@ -22,17 +22,21 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-faec7889-1ed-ai-face-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
+EMAIL_FROM_ADDRESS = "hello@aifacegenerator.org"
 # 1: the site sells (owner request 2026-12-15 — "要收费，要接登录和支付"): sign-in,
 # hosted checkout and the billing portal are wired; the pay routes serve the
 # pricing contract (backend/pay.mjs).
 SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 # Secrets read when present: REPLICATE_API_TOKEN + REPLICATE_HD_MODEL (the HD
 # line), GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in), PAYMENT_* (Waffo:
-# checkout and portal only), RESEND_API_KEY + EMAIL_FROM_ADDRESS (transactional
-# email — declared in the backend contract for the owner to supply when email
-# is switched on; until RESEND_API_KEY is set emailReady() is false, so
-# backend/email.mjs answers 503 email_provider_not_configured and contacts no
-# external service).
+# checkout and portal only), EMAIL_API_KEY + EMAIL_API_URL (transactional
+# email: the backend contract names no email host, so the owner points
+# EMAIL_API_URL at their own email provider's send endpoint and binds their
+# own key; until both are set emailReady() is false, so backend/email.mjs
+# answers 503 email_provider_not_configured and contacts no external
+# service).
+# EMAIL_FROM_ADDRESS is a public var, not a secret: it is the sender address
+# hello@aifacegenerator.org.
 # The EXPORTS R2 binding waits until the account's R2 is enabled (API 10042,
 # 2026-12-14); POST /api/generate/hd answers 503 exports_storage_missing then.
 
@@ -61,6 +65,7 @@ database_id = "af4fb7aa-8586-489a-8d61-7cfe4976eb91"
 NEXT_PUBLIC_SITE_URL = "https://prj-faec7889-1ed-ai-face-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
+EMAIL_FROM_ADDRESS = "hello@aifacegenerator.org"
 PAYMENT_PROVIDER = "waffo"
 WAFFO_STORE_ID = "STO_6C0E3PIYlycWFjPsFbfGQ4"
 SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
@@ -85,6 +90,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://aifacegenerator.org"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
+EMAIL_FROM_ADDRESS = "hello@aifacegenerator.org"
 PAYMENT_PROVIDER = "waffo"
 WAFFO_STORE_ID = "STO_6C0E3PIYlycWFjPsFbfGQ4"
 SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
