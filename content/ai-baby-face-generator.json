@@ -1,0 +1,81 @@
+{
+  "title": "AI Baby Face Generator — Free & Online",
+  "description": "What an AI baby face generator is, how it works in your browser, and how to create AI-generated baby faces free with the on-device face generator.",
+  "h1": "AI Baby Face Generator",
+  "heroText": "Synthetic baby faces, generated in your browser — free, with no sign-up and no image leaving your device.",
+  "ctas": [
+    {
+      "label": "Open the AI face generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What an AI baby face generator is for",
+      "body": "An AI baby face generator makes portraits of babies and young children that no camera ever took. A generative model synthesizes each face from scratch, so it does not depict any real child — which is exactly why designers reach for one: a young face is needed, and a photo of a real one would carry consent and rights problems.\n\nThis page is about using a baby face generator online, in the browser, with nothing to install. It runs on the same on-device engine as the main AI face generator on this site, and everything below applies to the free tier. What the tool is not for: identifying or re-creating an actual person. These faces are synthetic by design.",
+      "items": [
+        {
+          "title": "Character concepts",
+          "body": "A baby or child version of a game, comic or story character, for concept boards and pitches."
+        },
+        {
+          "title": "Avatars",
+          "body": "A face for an account, an NPC or a demo user that reads as an infant or toddler."
+        },
+        {
+          "title": "Placeholders",
+          "body": "Stand-in imagery for mockups, wireframes and ad prototypes, swapped out before launch."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How baby face generation works here",
+      "body": "The baby faces come from the same on-device engine the whole site runs on. When you open the tool the first time, your browser downloads the model once; from then on, generation happens on your own hardware. Nothing is uploaded at any point — you can confirm it yourself in the browser's network panel, which stays silent while a face renders.\n\nThe face is shaped by parameters rather than text prompts: gender, emotion and age. Age is the control that matters for a baby face — set it to the youngest end of its range and the engine renders infant proportions: a rounder face, larger-looking eyes, softer features. Change any parameter and the next generation reflects it."
+    },
+    {
+      "id": "how-to",
+      "title": "How to create a baby face, step by step",
+      "body": "Four steps, all on the main tool page:",
+      "items": [
+        {
+          "title": "Open the generator",
+          "body": "Head to the [AI face generator](/), the hub page where the engine lives."
+        },
+        {
+          "title": "Set the parameters",
+          "body": "Drag the age control down to its youngest range, and pick a gender and emotion — or leave the random seed and let the model decide."
+        },
+        {
+          "title": "Generate and compare",
+          "body": "Produce a face, then regenerate as often as you like. Retries cost nothing, so you can keep the candidates you prefer."
+        },
+        {
+          "title": "Download",
+          "body": "Save the face you like as a 256×256 PNG."
+        }
+      ]
+    },
+    {
+      "id": "about-the-files",
+      "title": "What every download carries",
+      "body": "Every face you download includes a synthetic-content statement and a hidden watermark: the file itself states that it was generated, so nothing about it can pass as a photograph of a real child. To the eye the image is clean — no visible watermark sits on the picture.\n\nSearching for an AI baby face generator free of charge, with no sign-up between you and the download? That is the main [AI face generator](/): open it, set the age control down, generate. For adult faces meant as profile pictures, the portrait presets on the [AI avatar generator](/ai-avatar-generator/) run on the same engine."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is an AI baby face generator used for?",
+      "answer": "It creates synthetic portraits of babies and toddlers for creative work: character concepts, avatars, and placeholder faces in mockups and prototypes. The faces are generated rather than photographed, and the tool is not meant to identify or re-create a real person."
+    },
+    {
+      "question": "Is the AI baby face generator free?",
+      "answer": "Yes. The baby face generator runs online in your browser at no cost and without an account: you can generate as many faces as you like and download each one as a 256×256 PNG. Higher-resolution exports are the paid option listed on the pricing page."
+    },
+    {
+      "question": "Does the generated image leave my device?",
+      "answer": "No. The model runs on-device, so the face is created and rendered entirely in your browser — no image is uploaded at any point, and the download is saved straight from your own machine."
+    }
+  ]
+}

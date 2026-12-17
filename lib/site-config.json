@@ -218,6 +218,17 @@
       "navLabel": "AI Avatar Generator",
       "lastModified": "2026-12-15",
       "canonical": "/ai-avatar-generator/"
+    },
+    {
+      "path": "/ai-baby-face-generator/",
+      "contentKey": "ai-baby-face-generator",
+      "role": "article",
+      "title": "AI Baby Face Generator — Free & Online",
+      "description": "What an AI baby face generator is, how it works in your browser, and how to create AI-generated baby faces free with the on-device face generator.",
+      "index": true,
+      "navLabel": "Baby face generator",
+      "lastModified": "2026-12-17",
+      "canonical": "/ai-baby-face-generator/"
     }
   ],
   "nav": [
@@ -228,6 +239,10 @@
     {
       "label": "AI Avatar Generator",
       "href": "/ai-avatar-generator/"
+    },
+    {
+      "label": "Baby face generator",
+      "href": "/ai-baby-face-generator/"
     },
     {
       "label": "Pricing",
@@ -1252,6 +1267,10 @@
         {
           "label": "AI Avatar Generator",
           "href": "/ai-avatar-generator/"
+        },
+        {
+          "label": "Baby face generator",
+          "href": "/ai-baby-face-generator/"
         },
         {
           "label": "Pricing",
