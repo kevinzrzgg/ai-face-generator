@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-17 · Resend 邮件接线（orq_r1mfekat1p）卡在后端合同未声明 api.resend.com：relaunch_stage 返回等待该服务加入批准方案，方案批准前任何重排都会被拒，等合同声明后构建会自动接续一次。 — why: 避免重复重排同一次被拒的修补（修补约 2026-12-18 05:42 UTC 前也不可再重排），等合同批准后再推进密钥收卡与 DNS 验证。 (from dijiang:turn_cac344e55a2b4906bf38)
 - 2026-12-17 · Live payments on ai-face-generator now fully bound (2026-12-16): catalogTierProducts fixed (top-level onetimeProducts/subscriptionProducts with storeId String!, SDK object call), all 5 Waffo tier products created AND pub — why: QA finding commerce:site-payment-redirect (preview payment binding unconfirmed) resolved end to end; next run must not re-derive the Waffo catalog/publish/migration steps or re-judge keysBound before them. (from run_dade93e1-5d6)
 - 2026-12-16 · Live payments status on ai-face-generator (end of run 2026-12-15): pay backend implemented (backend/waffo.mjs, backend/pay.mjs, migrations/0006_pay_events.sql, wrangler.toml WAFFO_STORE_ID=STO_6C0E3PIYlycWFjPsFbfGQ4 in b — why: Next run must not re-derive the Waffo implementation or re-pipe secrets, and must do catalog/webhook/migration in that order before judging keysBound. (from run_4e0828e5-8fe)
 - 2026-12-15 · 发信最终方案与当前状态（2026-12-15 23:32 UTC 核实）：邮件定案走 Resend（api.resend.com/emails），密钥名 RESEND_API_KEY（先在后端合同声明，EMAIL_FROM_ADDRESS 一并声明），发件地址 hello@aifacegenerator.org；api.waffo.ai 仅限结账/portal，绝不能发邮件。当前后端合同批准的外呼主机不含 api.resend.com， — why: 避免后续跟进误判已接线或提前收密钥被拒收；统一此前六条互相矛盾的记录。 (from dijiang:turn_06c74a37f64c45fab65d)
