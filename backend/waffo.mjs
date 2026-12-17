@@ -73,23 +73,39 @@ export function forgetCatalog() {
 export async function catalogTierProducts(env) {
   const storeId = env.WAFFO_STORE_ID;
   const project = env.SHIPSITE_PROJECT_ID;
-  if (!storeId || !project) return {};
+  if (!storeId || !project) {
+    console.warn("catalogTierProducts: store catalog unavailable —", !storeId ? "WAFFO_STORE_ID is not set" : "SHIPSITE_PROJECT_ID is not set");
+    return {};
+  }
   if (catalogCache && Date.now() - catalogCache.at < 60_000 && catalogCache.project === project) {
     return catalogCache.map;
   }
   const client = payClient(env);
+  // Waffo's schema: store(id: String!) with the product lists as top-level
+  // fields taking storeId — they are not nested under store (a $storeId typed
+  // ID! or read from store.* always fails the whole query).
   const query = `
-    query StoreProducts($storeId: ID!) {
-      store(id: $storeId) {
-        onetimeProducts { id metadata }
-        subscriptionProducts { id metadata }
-      }
+    query StoreProducts($id: String!) {
+      store(id: $id) { id }
+      onetimeProducts(storeId: $id, limit: 100) { id metadata }
+      subscriptionProducts(storeId: $id, limit: 100) { id metadata }
     }`;
-  const result = await client.graphql.query(query, { storeId });
-  const store = result?.data?.store ?? result?.store ?? null;
+  let result;
+  try {
+    result = await client.graphql.query({ query, variables: { id: storeId } });
+  } catch (error) {
+    // The QA trace sees why the catalog read failed, not just an empty map.
+    console.warn("catalogTierProducts: store catalog read failed:", error?.message ?? String(error));
+    throw error;
+  }
+  const data = result?.data ?? result ?? null;
+  const store = data?.store ?? null;
+  if (!store) {
+    console.warn("catalogTierProducts: store catalog read returned no store for", storeId);
+  }
   const items = [
-    ...((store?.onetimeProducts ?? [])),
-    ...((store?.subscriptionProducts ?? [])),
+    ...(Array.isArray(data?.onetimeProducts) ? data.onetimeProducts : []),
+    ...(Array.isArray(data?.subscriptionProducts) ? data.subscriptionProducts : []),
   ];
   const map = {};
   for (const item of items) {

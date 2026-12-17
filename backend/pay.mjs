@@ -72,11 +72,23 @@ export async function statusResponse(request, env) {
   const keys = payKeys(env);
   let products = {};
   if (keys.bound) {
-    try { products = await catalogTierProducts(env); } catch { products = {}; }
+    try {
+      products = await catalogTierProducts(env);
+    } catch (error) {
+      // Names the reason in the QA trace instead of silently answering an
+      // empty map: the catalog read, not the binding, is what failed.
+      console.warn("pay/status: catalog read failed:", error?.message ?? String(error));
+      products = {};
+    }
   }
+  const testMode = keys.mode !== "live";
   return jsonResponse({
     keysBound: keys.bound,
     mode: keys.mode,
+    provider: env.PAYMENT_PROVIDER ?? null,
+    merchantKeyName: testMode ? "PAYMENT_TEST_MERCHANT_ID" : "PAYMENT_MERCHANT_ID",
+    privateKeyKeyName: testMode ? "PAYMENT_TEST_PRIVATE_KEY" : "PAYMENT_PRIVATE_KEY",
+    storeIdSet: Boolean(env.WAFFO_STORE_ID),
     project: env.SHIPSITE_PROJECT_ID ?? null,
     products,
     sales_paused: String(env.SHIPSITE_PUBLIC_SALES_ALLOWED ?? "0") !== "1",
@@ -140,14 +152,16 @@ export async function checkout(request, env) {
     return jsonResponse({ error: "unknown_plan", detail: "Choose one of the plans on the pricing page." }, 400);
   }
   let productId = null;
+  let catalogDetail = "no_matching_product";
   try {
     const catalog = await catalogTierProducts(env);
     productId = catalog[tier] ?? null;
   } catch {
     productId = null;
+    catalogDetail = "catalog_read_failed";
   }
   if (!productId) {
-    recordPayEvent(env, "checkout_error", { offer: tier, reason: "product_unavailable" }, request);
+    recordPayEvent(env, "checkout_error", { offer: tier, reason: "product_unavailable", detail: catalogDetail }, request);
     return jsonResponse({ error: "product_unavailable", detail: "This plan is not open for sale yet." }, 503);
   }
   // The pro intro offer (first month $2.00) is a first-period coupon for
