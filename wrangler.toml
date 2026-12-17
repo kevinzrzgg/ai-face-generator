@@ -29,14 +29,17 @@ EMAIL_FROM_ADDRESS = "hello@aifacegenerator.org"
 SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 # Secrets read when present: REPLICATE_API_TOKEN + REPLICATE_HD_MODEL (the HD
 # line), GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in), PAYMENT_* (Waffo:
-# checkout and portal only), EMAIL_API_KEY + EMAIL_API_URL (transactional
-# email: the backend contract names no email host, so the owner points
-# EMAIL_API_URL at their own email provider's send endpoint and binds their
-# own key; until both are set emailReady() is false, so backend/email.mjs
-# answers 503 email_provider_not_configured and contacts no external
-# service).
-# EMAIL_FROM_ADDRESS is a public var, not a secret: it is the sender address
-# hello@aifacegenerator.org.
+# checkout and portal only), and the email names the backend contract
+# declares (owner request orq_r1mfekat1p, Resend): EMAIL_API_URL (the
+# owner-pointed send endpoint — the contract names no email host, so the
+# owner's own value decides where mail goes) plus the send key, RESEND_API_KEY
+# (the contract-declared name) or EMAIL_API_KEY (the generic alternative
+# emailReady() also accepts); until both are set emailReady() is false, so
+# backend/email.mjs answers 503 email_provider_not_configured and contacts no
+# external service. api.waffo.ai stays checkout/portal only — it is never a
+# mail sender.
+# EMAIL_FROM_ADDRESS is a declared-by-name public var, not a secret: it is
+# the sender address hello@aifacegenerator.org.
 # The EXPORTS R2 binding waits until the account's R2 is enabled (API 10042,
 # 2026-12-14); POST /api/generate/hd answers 503 exports_storage_missing then.
 
