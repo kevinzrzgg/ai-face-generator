@@ -81,28 +81,31 @@ export async function catalogTierProducts(env) {
     return catalogCache.map;
   }
   const client = payClient(env);
+  // Waffo's schema: store(id: String!) with the product lists as top-level
+  // fields taking storeId — they are not nested under store (a $storeId typed
+  // ID! or read from store.* always fails the whole query).
   const query = `
-    query StoreProducts($storeId: ID!) {
-      store(id: $storeId) {
-        onetimeProducts { id metadata }
-        subscriptionProducts { id metadata }
-      }
+    query StoreProducts($id: String!) {
+      store(id: $id) { id }
+      onetimeProducts(storeId: $id, limit: 100) { id metadata }
+      subscriptionProducts(storeId: $id, limit: 100) { id metadata }
     }`;
   let result;
   try {
-    result = await client.graphql.query(query, { storeId });
+    result = await client.graphql.query({ query, variables: { id: storeId } });
   } catch (error) {
     // The QA trace sees why the catalog read failed, not just an empty map.
     console.warn("catalogTierProducts: store catalog read failed:", error?.message ?? String(error));
     throw error;
   }
-  const store = result?.data?.store ?? result?.store ?? null;
+  const data = result?.data ?? result ?? null;
+  const store = data?.store ?? null;
   if (!store) {
     console.warn("catalogTierProducts: store catalog read returned no store for", storeId);
   }
   const items = [
-    ...((store?.onetimeProducts ?? [])),
-    ...((store?.subscriptionProducts ?? [])),
+    ...(Array.isArray(data?.onetimeProducts) ? data.onetimeProducts : []),
+    ...(Array.isArray(data?.subscriptionProducts) ? data.subscriptionProducts : []),
   ];
   const map = {};
   for (const item of items) {
