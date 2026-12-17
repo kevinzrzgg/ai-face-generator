@@ -73,7 +73,10 @@ export function forgetCatalog() {
 export async function catalogTierProducts(env) {
   const storeId = env.WAFFO_STORE_ID;
   const project = env.SHIPSITE_PROJECT_ID;
-  if (!storeId || !project) return {};
+  if (!storeId || !project) {
+    console.warn("catalogTierProducts: store catalog unavailable —", !storeId ? "WAFFO_STORE_ID is not set" : "SHIPSITE_PROJECT_ID is not set");
+    return {};
+  }
   if (catalogCache && Date.now() - catalogCache.at < 60_000 && catalogCache.project === project) {
     return catalogCache.map;
   }
@@ -85,8 +88,18 @@ export async function catalogTierProducts(env) {
         subscriptionProducts { id metadata }
       }
     }`;
-  const result = await client.graphql.query(query, { storeId });
+  let result;
+  try {
+    result = await client.graphql.query(query, { storeId });
+  } catch (error) {
+    // The QA trace sees why the catalog read failed, not just an empty map.
+    console.warn("catalogTierProducts: store catalog read failed:", error?.message ?? String(error));
+    throw error;
+  }
   const store = result?.data?.store ?? result?.store ?? null;
+  if (!store) {
+    console.warn("catalogTierProducts: store catalog read returned no store for", storeId);
+  }
   const items = [
     ...((store?.onetimeProducts ?? [])),
     ...((store?.subscriptionProducts ?? [])),
