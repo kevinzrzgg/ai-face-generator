@@ -1,9 +1,12 @@
 // Outgoing email for the site (contact notifications, future verification
-// mail, receipts) is wired but provider-configured: the backend contract
-// names no email host, so the send endpoint and the key are the owner's own
-// Worker values, EMAIL_API_URL + EMAIL_API_KEY (the contract's sanctioned
-// *_BASE_URL pattern). api.waffo.ai stays checkout/portal only — it is never
-// a mail sender.
+// mail, receipts) is wired and contract-declared: the backend contract now
+// declares the names RESEND_API_KEY, EMAIL_API_URL and EMAIL_FROM_ADDRESS
+// (owner request orq_r1mfekat1p, 2026-12-17) exactly as this module uses
+// them. The contract declares no email host, so the send endpoint is the
+// owner's own EMAIL_API_URL value (their chosen Resend send URL) and the key
+// is RESEND_API_KEY — EMAIL_API_KEY stays accepted as the generic
+// alternative. api.waffo.ai stays checkout/portal only — it is never a mail
+// sender.
 //
 // Until both values are bound on the Worker, emailReady() is false and
 // sendEmail() degrades honestly with the contract's
