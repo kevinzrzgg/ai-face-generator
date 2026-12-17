@@ -28,10 +28,11 @@ SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
 SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 # Secrets read when present: REPLICATE_API_TOKEN + REPLICATE_HD_MODEL (the HD
 # line), GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in), PAYMENT_* (Waffo:
-# checkout and portal only), RESEND_API_KEY (transactional email — declared in
-# the backend contract for the owner to supply when email is switched on; no
-# email-sending call is wired yet, so backend/email.mjs still answers 503
-# email_provider_not_configured and contacts no external service).
+# checkout and portal only), RESEND_API_KEY + EMAIL_FROM_ADDRESS (transactional
+# email — declared in the backend contract for the owner to supply when email
+# is switched on; until RESEND_API_KEY is set emailReady() is false, so
+# backend/email.mjs answers 503 email_provider_not_configured and contacts no
+# external service).
 # The EXPORTS R2 binding waits until the account's R2 is enabled (API 10042,
 # 2026-12-14); POST /api/generate/hd answers 503 exports_storage_missing then.
 
