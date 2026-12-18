@@ -6,6 +6,7 @@
 import { Cards, Closing, Faq, Section } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import FaceTool from "./FaceTool";
+import GenerationDemo from "./GenerationDemo";
 import { sanitizePageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderInline } from "@/lib/rich-text";
@@ -20,32 +21,24 @@ export default function AvatarPage({ content, config }: NativeRouteProps) {
   const page = sanitizePageContent(content);
   const t = uiStringsFor(config.language);
   const hdHref = page.ctas.find((cta) => cta.href.includes("pricing"))?.href ?? "/pricing/";
+  // The closing back to the tool renders last, after the FAQ, so the page ends
+  // with the way back to the generator rather than with the question list.
+  const closing = page.sections.find((section) => section.id === "next-step");
+  const sections = page.sections.filter((section) => section.id !== "next-step");
 
   return (
     <>
       <SiteHeader config={config} />
       <main id="ss-main">
         <section className="ss-hero" id="avatar-tool">
-          <div className="ss-hero-head"><h1>{page.h1}</h1></div>
+          <div className="ss-hero-head">
+            <h1>{page.h1}</h1>
+            <p className="ss-hero-hint">Pick gender, age and expression, press Generate — the 256×256 PNG downloads straight from your browser.</p>
+          </div>
           <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} variant="avatar" /></div>
           <div className="ss-hero-intro"><p>{page.heroText}</p></div>
         </section>
-        {page.sections.map((section) => {
-          if (section.id === "next-step") {
-            return (
-              <Closing
-                key={section.id}
-                id={section.id}
-                title={section.title}
-                line={renderInline(section.body ?? "", "next-step")}
-                action={
-                  <a className="ss-primary" href="#avatar-tool">
-                    {t.toolGenerate}
-                  </a>
-                }
-              />
-            );
-          }
+        {sections.map((section) => {
           const items = (section.items ?? []) as ItemLike[];
           return (
             <Section
@@ -55,6 +48,7 @@ export default function AvatarPage({ content, config }: NativeRouteProps) {
               lead={section.body}
               band={BANDED_SECTIONS.has(section.id)}
             >
+              {section.id === "generation-example" ? <GenerationDemo mode="avatar" /> : null}
               {items.length ? (
                 <Cards>
                   {items.map((item, index) => (
@@ -69,9 +63,21 @@ export default function AvatarPage({ content, config }: NativeRouteProps) {
           );
         })}
         {page.faq?.length ? (
-          <Section id="faq" title={t.faqTitle}>
+          <Section id="faq" title={page.faqTitle ?? t.faqTitle}>
             <Faq items={page.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
           </Section>
+        ) : null}
+        {closing ? (
+          <Closing
+            id={closing.id}
+            title={closing.title}
+            line={renderInline(closing.body ?? "", "next-step")}
+            action={
+              <a className="ss-primary" href="#avatar-tool">
+                {t.toolGenerate}
+              </a>
+            }
+          />
         ) : null}
       </main>
       <SiteFooter config={config} />

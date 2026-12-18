@@ -2,7 +2,7 @@
   "title": "AI Face Generator — Free, Online, No Sign-Up",
   "description": "Generate a unique synthetic face in your browser, free and without sign-up. Pick gender, age and emotion or go random, then download a watermark-free PNG.",
   "h1": "AI Face Generator",
-  "heroText": "A new, unique synthetic face, made right in your browser. Choose gender, age and emotion or leave it to chance, then download the PNG. No sign-up, no upload, no visible watermark on the download.",
+  "heroText": "A new, unique synthetic face, made right in your browser. Use it as a random face generator: one press rolls a seed and draws a stranger, and the same seed brings the same face back — or set gender, age and emotion yourself, then download the PNG. No sign-up, no upload, no visible watermark on the download.",
   "ctas": [
     {
       "label": "Generate a face",
@@ -95,6 +95,49 @@
           "body": "Sketch ad layouts, deck visuals and storyboards with faces that carry no model release and no photo licence."
         }
       ]
+    },
+    {
+      "id": "random-mode",
+      "title": "One press, one stranger",
+      "body": "The random face generator is this tool with the decisions left to chance, and it sits at the top of this page. Press Random and the tool rolls a seed for you, stamps it into the seed box and draws a complete stranger in seconds — no settings to work out first, and the 256×256 PNG still downloads straight from your own device."
+    },
+    {
+      "id": "random-seed",
+      "title": "The same seed brings the same face back",
+      "body": "Every face this random face maker draws starts from a number. Press Random and the tool rolls a seed for you; type a seed you have used before and the engine redraws exactly that person — the same face on this device or any other, as long as the gender, age and emotion settings match. Seeds run from 1 to 999999, so a face you liked is one remembered number away."
+    },
+    {
+      "id": "random-example",
+      "title": "A real example: one press, twice",
+      "body": "One press, then the same press again: the engine drew a stranger from seed 483920, then drew from the same seed once more. The two portraits are identical — that is what a saved seed buys you."
+    },
+    {
+      "id": "random-uses",
+      "title": "What a random face is for",
+      "body": "A chance stranger fits wherever you need a face that belongs to nobody:",
+      "items": [
+        {
+          "title": "Test profiles and dummy data",
+          "body": "Populate staging apps, spreadsheets and demos with faces that are not anyone's photograph."
+        },
+        {
+          "title": "Crowd scenes and background faces",
+          "body": "Fill a mockup or illustration with passers-by that no model release has to cover."
+        },
+        {
+          "title": "Character brainstorming",
+          "body": "Roll strangers until one suggests a story — a random face maker is a prompt machine for writers and game masters."
+        },
+        {
+          "title": "Inspiration with no wrong answer",
+          "body": "When you cannot name what you want, chance shows you faces you would never have asked for."
+        }
+      ]
+    },
+    {
+      "id": "vs-library",
+      "title": "A library ships photos; we invent on the spot",
+      "body": "A static face library serves pre-rendered photos from a fixed catalog: you pick from what the vendor shot, thousands of other customers pick from the same shelf, and the catalog only grows when the vendor re-releases it. This generator invents each face the moment you land on its seed — the seed space is the catalog, every press is a person nobody has browsed before, and the face is drawn on your own device rather than fetched from someone's server."
     },
     {
       "id": "privacy",
@@ -246,7 +289,7 @@
     {
       "id": "closing",
       "title": "Make a face now",
-      "body": "The tool is already on this page, above the fold — set your parameters and press generate."
+      "body": "The random face generator is at the top of this page. Press Random for another stranger — or type a seed you liked and get exactly that face back."
     }
   ],
   "faq": [
@@ -269,6 +312,18 @@
     {
       "question": "Do you use cookies?",
       "answer": "The site runs without advertising or tracking cookies. The [cookie notice](/cookies/) explains the few technical cookies that remain and how to withdraw consent for them."
+    },
+    {
+      "question": "What exactly does the seed control?",
+      "answer": "The seed picks the person: the engine unfolds a whole face from that one number, and gender, age and emotion act as settings on top of it. The same seed with the same settings draws the identical portrait every time, on this device or any other. Random mode rolls a fresh seed for you on each press."
+    },
+    {
+      "question": "How many different faces can the generator make?",
+      "answer": "The seed space holds 999,999 values and each one combines with every gender, age and emotion setting, so the pool runs into millions of distinct people. Unlike a photo library it is not a fixed catalog either — each face is invented the moment you land on its seed."
+    },
+    {
+      "question": "Is a random face any different to use than one I set parameters for?",
+      "answer": "No. Both routes draw the face from parameters by code, never from photographs of anyone, so the person in the image does not exist either way. The parameter route just lets you aim at a type; random leaves the choice to chance."
     },
     {
       "question": "A face looked wrong — can I report it?",

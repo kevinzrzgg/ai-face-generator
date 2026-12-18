@@ -74,6 +74,7 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  faqTitle?: string;
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];
@@ -188,6 +189,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
         : section.table,
     })),
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
+    faqTitle: page.faqTitle ? sanitizeHeading(page.faqTitle) : page.faqTitle,
   };
 }
 
