@@ -9,6 +9,7 @@ import { Cards, Closing, Faq, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import FaceTool from "./FaceTool";
+import GenerationDemo from "./GenerationDemo";
 import WeeklyResults from "./WeeklyResults";
 import { sanitizePageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -120,6 +121,35 @@ const FIGURES: Record<string, ReactNode> = {
       <figcaption>The paid cloud export is four times the side of the free download.</figcaption>
     </figure>
   ),
+  "random-mode": (
+    <FigureFlow
+      steps={["Press Random", "A seed is stamped into the seed box", "A stranger draws in seconds"]}
+      label="Random mode in moves: one press stamps a random seed and draws a completely random face in seconds."
+      caption="Random mode, one press end to end."
+    />
+  ),
+  "random-seed": (
+    <FigureChips
+      chips={["Same seed", "Same gender, age and emotion", "Same face — on this device or any other"]}
+      label="Seed reproducibility: with the same seed and the same settings, the engine draws the same face every time."
+      caption="What the seed guarantees."
+    />
+  ),
+  "random-uses": (
+    <FigureChips
+      chips={["Test profiles and dummy data", "Crowd scenes and background faces", "Character brainstorming", "Inspiration with no wrong answer"]}
+      label="What random faces get used for: test profiles and dummy data, crowd scenes and background faces, character brainstorming and quick inspiration."
+      caption="Where a chance face fits."
+    />
+  ),
+  "vs-library": (
+    <FigureFlow
+      steps={["A static library ships fixed photos", "This engine invents on demand", "The seed space is the catalog"]}
+      label="The difference from a static face library: a library serves pre-rendered photos from a fixed catalog, while this generator invents each face on the spot from the seed you land on."
+      caption="Static library versus on-the-spot generation."
+    />
+  ),
+  "random-example": <GenerationDemo mode="random" />,
 };
 
 /** The comparison table: rows cite their source, the last column states the row's status once, and the check date sits beside the table. */
@@ -192,7 +222,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="ss-main">
         <section className="ss-hero" id="face-tool">
-          <div className="ss-hero-head"><h1>{page.h1}</h1></div>
+          <div className="ss-hero-head">
+            <h1>{page.h1}</h1>
+            <p className="ss-hero-hint">Press Random for a stranger in one click — the same seed brings the same face back.</p>
+          </div>
           <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} /><WeeklyResults /></div>
           <div className="ss-hero-intro"><p>{page.heroText}</p></div>
         </section>
