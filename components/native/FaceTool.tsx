@@ -119,7 +119,7 @@ export default function FaceTool({
     return clearTimers;
   }, [clearTimers, presetEmotion]);
 
-  const run = useCallback((seed: number) => {
+  const run = useCallback((seed: number, params?: { gender: Gender; age: Age; emotion: Emotion }) => {
     clearTimers();
     setSeedError(null);
     setRenderError(null);
@@ -135,7 +135,7 @@ export default function FaceTool({
     });
     timers.current.push(window.setTimeout(() => {
       try {
-        const face = renderFace({ gender, age, emotion, seed });
+        const face = renderFace({ gender: params?.gender ?? gender, age: params?.age ?? age, emotion: params?.emotion ?? emotion, seed });
         setResult(face);
         setProgress(100);
         setState("success");
@@ -145,6 +145,18 @@ export default function FaceTool({
       }
     }, WORK_MS));
   }, [clearTimers, gender, age, emotion, t.toolRenderError]);
+
+  // Conversion experiment exp-example-chip-tool-start: one click on the
+  // empty-state sample card reproduces exactly the sample being shown —
+  // the sample's own settings and its seed 42 — as the visitor's result.
+  // The Random button and the visitor's own parameter choices are untouched.
+  const onTryExample = useCallback(() => {
+    setGender("female");
+    setAge("young");
+    setEmotion(presetEmotion);
+    setSeedText("42");
+    run(42, { gender: "female", age: "young", emotion: presetEmotion });
+  }, [run, presetEmotion]);
 
   const onGenerate = useCallback(() => {
     const text = seedText.trim();
@@ -296,6 +308,21 @@ export default function FaceTool({
                   ? formatMessage(t.toolSamplePlate, { seed: shown.seed })
                   : formatMessage(t.toolPlate, { seed: shown.seed })}
               </p>
+            ) : null}
+            {/* Conversion experiment exp-example-chip-tool-start: the one-click
+                example chip sits with the sample it reproduces, only while the
+                sample is showing (idle, no result yet) — never over the visitor's
+                own result, and hidden while working like the rest of the sample. */}
+            {isSample && state === "idle" ? (
+              <button
+                type="button"
+                className="ss-secondary"
+                data-shipsite-cta="example-chip"
+                data-shipsite-moment="tool_start"
+                onClick={onTryExample}
+              >
+                {t.toolTryExample}
+              </button>
             ) : null}
             {result ? (
               <div className="ss-result-links">
