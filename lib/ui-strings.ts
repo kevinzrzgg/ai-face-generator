@@ -57,6 +57,7 @@ const primary = {
   toolGenerate: "Generate Face",
   toolGenerateAgain: "Generate again",
   toolRandomSeed: "Random seed",
+  toolTryExample: "Try this example",
 
   // ---- Result states ----
   toolResultNote: "Your face appears here — pick your settings and press Generate Face.",
