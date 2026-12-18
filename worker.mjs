@@ -20,6 +20,7 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleApiRequest } from "./backend/api.mjs";
+import { runCheckoutRecovery } from "./backend/recovery.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -278,5 +279,16 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+  },
+
+  // Maintenance (crons in wrangler.toml): abandoned-checkout recovery, and
+  // room beside it for whatever maintenance comes next. It fails soft — a
+  // broken scan or send is logged, the schedule itself never breaks.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(
+      runCheckoutRecovery(env).catch((error) =>
+        console.warn("scheduled recovery failed:", String(error?.message ?? error).slice(0, 200)),
+      ),
+    );
   },
 };
