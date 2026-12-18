@@ -70,6 +70,11 @@ binding = "DB"
 database_name = "ai-face-generator-preview-db"
 database_id = "af4fb7aa-8586-489a-8d61-7cfe4976eb91"
 
+[env.preview.triggers]
+# Abandoned-checkout recovery (backend/recovery.mjs) runs every 6 hours; its
+# guards keep each order marked once and reminded at most once.
+crons = ["17 */6 * * *"]
+
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-faec7889-1ed-ai-face-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
@@ -112,3 +117,8 @@ SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 binding = "DB"
 database_name = "ai-face-generator-db"
 database_id = "bfebbcc7-ae88-40e3-82d5-124094ed1903"
+
+[env.production.triggers]
+# Same maintenance as the preview (backend/recovery.mjs): idempotent by
+# guards, so a repeat run writes nothing new.
+crons = ["17 */6 * * *"]
