@@ -156,12 +156,14 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 .ss-hero-intro { max-width: 640px; margin: 28px auto 0; padding-bottom: 56px; }
 .ss-hero-intro p { color: var(--text-quiet); text-align: center; font-size: 16px; margin: 0; }
 
+/* the tool: one left alignment for everything inside it */
 .ss-tool {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: 26px;
   padding: 24px;
   border: 1px solid var(--line);
+  text-align: left;
 }
 .ss-tool-body { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .ss-tool-part { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -256,7 +258,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 .ss-progress-pct { font-size: 12.5px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
 
 /* the plate: where the face lands */
-.ss-result { min-height: 300px; align-items: center; justify-content: center; }
+.ss-result { min-height: 300px; align-items: flex-start; justify-content: flex-start; }
 .ss-result-note {
   color: var(--text-faint);
   font-size: 14.5px;
@@ -311,7 +313,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
   flex: none;
 }
 .ss-plate-seed { font-variant-numeric: tabular-nums; color: var(--text); }
-.ss-result-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.ss-result-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: flex-start; }
 .ss-hd-line { font-size: 13.5px; color: var(--text-faint); margin: 0; }
 .ss-result-data { width: 100%; max-width: 280px; font-size: 12.5px; color: var(--text-faint); }
 .ss-result-data summary { cursor: pointer; color: var(--text-quiet); padding: 4px 0; }
@@ -328,9 +330,9 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 }
 
 /* the wait's optional one-tap question (skippable) */
-.ss-use-row { display: flex; flex-direction: column; gap: 10px; align-items: center; width: 100%; }
+.ss-use-row { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; width: 100%; }
 .ss-use-question { font-size: 14px; color: var(--text-quiet); margin: 0; }
-.ss-use-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ss-use-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
 .ss-use-chip {
   background: var(--surface-alt);
   border: 1px solid var(--line);
@@ -385,7 +387,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 .ss-band { background: var(--surface); }
 .ss-head h2 { margin: 0; }
 .ss-lead { color: var(--text-quiet); max-inline-size: var(--ss-measure, 72ch); }
-.ss-flow > p { max-inline-size: var(--ss-measure, 72ch); }
+.ss-flow > p { max-inline-size: min(80ch, 45rem); }
 .ss-flow { display: flex; flex-direction: column; gap: 14px; }
 .ss-flow p { color: var(--text-body); margin: 0; }
 .ss-flow a { color: var(--accent); }
@@ -657,13 +659,12 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 .ss-result-error {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
   border-radius: var(--radius);
   padding: 22px;
   max-width: 300px;
-  text-align: center;
 }
 .ss-result-error p { color: var(--danger); font-size: 14.5px; margin: 0; }
 
@@ -691,8 +692,27 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
   top: 24px;
 }
 .ss-aside-title { font-size: 19px; margin: 0 0 14px; }
-.ss-aside-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
-.ss-aside-item { display: flex; flex-direction: column; gap: 3px; font-size: 16px; color: var(--text-body); line-height: 1.55; }
+.ss-aside-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; counter-reset: ss-aside-item; }
+/* numbered kinds, and the body in the quiet type, so four long entries read
+   as four scannable rows instead of one wall of text */
+.ss-aside-item {
+  counter-increment: ss-aside-item;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 1px 10px;
+  font-size: 16px;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+.ss-aside-item::before {
+  content: counter(ss-aside-item, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  padding-top: 4px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.ss-aside-item > span:last-child { font-size: 14.5px; color: var(--text-quiet); line-height: 1.55; }
 .ss-form-grid { grid-template-columns: 1fr 1fr; }
 .ss-field-wide { grid-column: 1 / -1; }
 @media (max-width: 900px) {
@@ -719,6 +739,15 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 /* Balanced headings and leads: no orphan last line under a wide first one. */
 h1, h2, h3, h4, .ss-page-lead, .ss-hero-lead, .ss-hero-hint, .ss-lead { text-wrap: balance; }
 p, li, figcaption, dd { text-wrap: pretty; }
+/* A lead stays a readable measure (~60 characters), not the kit's 880px head. */
+.ss-lead { max-width: 62ch; }
+/* Titled points: the title sits on its text, so a list item reads as one
+   paragraph instead of two loosely spaced lines. */
+.ss-point { gap: 6px; }
+.ss-point-title { line-height: 1.25; }
+/* Entering a dark band used to double the section token (the previous
+   section's padding plus the band's own); one token now spaces every pair. */
+.ss-section:not(.ss-band):has(+ .ss-section.ss-band) { padding-block-end: 0; }
 /* The comparison table's label column keeps its words on one line even on
    a 390px phone, where the row otherwise squeezes to ~100px and wraps. */
 .ss-table :is(th, td):first-child { min-width: 12em; }

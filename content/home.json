@@ -104,7 +104,7 @@
     {
       "id": "random-seed",
       "title": "The same seed brings the same face back",
-      "body": "Every face this random face maker draws starts from a number. Press Random and the tool rolls a seed for you; type a seed you have used before and the engine redraws exactly that person — the same face on this device or any other, as long as the gender, age and emotion settings match. Seeds run from 1 to 999999, so a face you liked is one remembered number away."
+      "body": "Every face this random face maker draws starts from a number. Type a seed you have used before and the engine redraws exactly that person — the same face on this device or any other, as long as the gender, age and emotion settings match. Seeds run from 1 to 999999, so a face you liked is one remembered number away."
     },
     {
       "id": "random-example",
