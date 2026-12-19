@@ -2,8 +2,8 @@
 // checkout, return, webhook and portal routes serve the pricing contract:
 // hosted checkout for the paid tiers, a webhook that verifies with Waffo's
 // own keys and grants the plan, and a customer portal for cancelling.
-// Tier limits (content/pricing.json states the same numbers: Pro 100 HD
-// exports a month, Studio 500, the pack 50 one-off).
+// Tier limits (content/pricing.json states the same numbers, from the pricing
+// contract: Pro 490 cloud minutes a month, the pack 120 uses one-off).
 import { jsonResponse, forBrowserElse, monthPeriod } from "./respond.mjs";
 import { currentUser } from "./auth.mjs";
 import {
@@ -16,11 +16,9 @@ import {
 
 export const TIERS = {
   free: { label: "Free", hd_allowance_monthly: 0, batch_max: 0 },
-  pro: { label: "Pro", hd_allowance_monthly: 100, batch_max: 1 },
-  "pro-annual": { label: "Pro yearly", hd_allowance_monthly: 100, batch_max: 1 },
-  studio: { label: "Studio", hd_allowance_monthly: 500, batch_max: 1 },
-  "studio-annual": { label: "Studio yearly", hd_allowance_monthly: 500, batch_max: 1 },
-  "pack-50": { label: "50 HD Faces Pack", hd_allowance_monthly: 0, hd_credits: 50, batch_max: 1 },
+  pro: { label: "Pro", hd_allowance_monthly: 490, batch_max: 1 },
+  "pro-annual": { label: "Pro yearly", hd_allowance_monthly: 490, batch_max: 1 },
+  pack: { label: "Credit pack", hd_allowance_monthly: 0, hd_credits: 120, batch_max: 1 },
 };
 
 export async function usageCount(env, userId, period, metric = "hd_export") {
@@ -164,17 +162,8 @@ export async function checkout(request, env) {
     recordPayEvent(env, "checkout_error", { offer: tier, reason: "product_unavailable", detail: catalogDetail }, request);
     return jsonResponse({ error: "product_unavailable", detail: "This plan is not open for sale yet." }, 503);
   }
-  // The pro intro offer (first month $2.00) is a first-period coupon for
-  // first-time customers: applied only when this buyer has never paid before.
-  let couponId = tier === "pro" ? (env.WAFFO_INTRO_COUPON_ID ?? null) : null;
-  if (couponId && env.DB) {
-    try {
-      const paid = await env.DB.prepare(
-        "SELECT 1 FROM orders WHERE (user_id = ? OR email = ?) AND status IN ('paid', 'canceling', 'refunded') LIMIT 1",
-      ).bind(user.userId, user.email).first();
-      if (paid) couponId = null;
-    } catch { couponId = null; }
-  }
+  // The contract sets no intro price, so checkout always charges the tier's
+  // regular amount — no coupon, no struck price anywhere on the site.
   const client = payClient(env);
   const orderRef = `ord_${crypto.randomUUID().replace(/-/g, "").slice(0, 20)}`;
   let session = null;
@@ -183,7 +172,6 @@ export async function checkout(request, env) {
       productId,
       currency: "USD",
       buyerIdentity: String(user.userId ?? user.email),
-      ...(couponId ? { couponId } : {}),
       orderMerchantExternalId: orderRef,
     });
   } catch (error) {
@@ -233,7 +221,7 @@ async function grantPurchase(env, { email, tier, periodEnd, amountUsd, orderId }
   await ensureUserRow(env, email);
   if (def.kind === "onetime") {
     // The pack never expires: the credits are added once per completed order.
-    await env.DB.prepare("UPDATE users SET credits = credits + ? WHERE email = ?").bind(50, email).run();
+    await env.DB.prepare("UPDATE users SET credits = credits + ? WHERE email = ?").bind(120, email).run();
   } else {
     await env.DB.prepare("UPDATE users SET tier = ?, plan_until = NULL WHERE email = ?").bind(tier, email).run();
   }

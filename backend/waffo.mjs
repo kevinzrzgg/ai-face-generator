@@ -11,15 +11,12 @@ import {
 } from "@waffo/pancake-ts";
 
 // What the site sells, from the pricing contract: tier id → product shape.
-// Amounts are the contract's USD prices; pro's intro offer (first month $2.00)
-// is a first-period coupon restricted to first-time customers, applied at
-// checkout only when this buyer has never paid before.
+// Amounts are the contract's USD prices at their regular rate — the contract
+// sets no intro price, so nothing here is a coupon or a struck price.
 export const PAYMENT_TIERS = {
-  pro: { kind: "subscription", billingPeriod: "MONTHLY", amount: "9.00", name: "AI Face Generator Pro" },
-  "pro-annual": { kind: "subscription", billingPeriod: "YEARLY", amount: "89.00", name: "AI Face Generator Pro (Annual)" },
-  studio: { kind: "subscription", billingPeriod: "MONTHLY", amount: "19.00", name: "AI Face Generator Studio" },
-  "studio-annual": { kind: "subscription", billingPeriod: "YEARLY", amount: "189.00", name: "AI Face Generator Studio (Annual)" },
-  "pack-50": { kind: "onetime", amount: "9.00", name: "50 HD Faces Pack" },
+  pro: { kind: "subscription", billingPeriod: "MONTHLY", amount: "10.00", name: "AI Face Generator Pro" },
+  "pro-annual": { kind: "subscription", billingPeriod: "YEARLY", amount: "100.00", name: "AI Face Generator Pro (Annual)" },
+  pack: { kind: "onetime", amount: "4.99", name: "AI Face Generator Credit Pack" },
 };
 
 // The webhook listens for the handler's payment, subscription and refund

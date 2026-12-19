@@ -5,8 +5,9 @@
 // generator — no new engine, no upload, no sign-in, no price (free-first launch).
 import { Cards, Closing, Faq, Section } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import FaceTool from "./FaceTool";
+import { FaceTool } from "./FaceTool";
 import GenerationDemo from "./GenerationDemo";
+import PromptTool from "./PromptTool";
 import { sanitizePageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderInline } from "@/lib/rich-text";
@@ -20,7 +21,6 @@ type ItemLike = { title?: string; body?: string };
 export default function AvatarPage({ content, config }: NativeRouteProps) {
   const page = sanitizePageContent(content);
   const t = uiStringsFor(config.language);
-  const hdHref = page.ctas.find((cta) => cta.href.includes("pricing"))?.href ?? "/pricing/";
   // The closing back to the tool renders last, after the FAQ, so the page ends
   // with the way back to the generator rather than with the question list.
   const closing = page.sections.find((section) => section.id === "next-step");
@@ -35,7 +35,7 @@ export default function AvatarPage({ content, config }: NativeRouteProps) {
             <h1>{page.h1}</h1>
             <p className="ss-hero-hint">Pick gender, age and expression, press Generate — the 256×256 PNG downloads straight from your browser.</p>
           </div>
-          <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} variant="avatar" /></div>
+          <div className="ss-hero-tool"><FaceTool ui={t} variant="avatar" promptLane={<PromptTool ui={t} />} /></div>
           <div className="ss-hero-intro"><p>{page.heroText}</p></div>
         </section>
         {sections.map((section) => {

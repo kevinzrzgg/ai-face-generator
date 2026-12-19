@@ -10,36 +10,39 @@
    ========================================================================== */
 
 @font-face {
-  font-family: "Young Serif";
+  font-family: "Parkinsans";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 800;
   font-display: swap;
-  src: url("/fonts/young-serif-latin.woff2") format("woff2");
+  src: url("/fonts/parkinsans-latin.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Albert Sans";
+  font-family: "DM Sans";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 100 1000;
   font-display: swap;
-  src: url("/fonts/albert-sans-latin.woff2") format("woff2");
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
 }
 
 :root {
-  --surface-deep: #1c1611;
-  --surface-raised: #362c24;
-  --text-body: #e9dfd7;
-  --text-faint: #a5968b;
-  --green: #9db08a;
-  --danger: #ffb4a8;
-  --accent-hover: #ff7d72;
-  --accent-active: #e4564b;
+  --surface-deep: #d8effa;
+  --surface-raised: #ffffff;
+  --text-body: #092b39;
+  --text-faint: #33505f;
+  --green: #2e7d4f;
+  --danger: #b3402f;
+  --accent-hover: #781336;
+  /* Links set on the sky page ground need 4.5:1; the accent stops at 4.43. */
+  --accent-link: #7d1b3d;
+  --accent-active: #560b27;
   --radius-small: 10px;
-  --font-body: var(--font);
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Parkinsans", "DM Sans", system-ui, sans-serif;
 }
 
 /* ---- base ------------------------------------------------------------ */
 html {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
 }
 body {
@@ -59,7 +62,7 @@ h3 { font-size: 20px; line-height: 1.3; }
   border-radius: 3px;
 }
 a {
-  color: var(--accent);
+  color: var(--accent-link);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
   text-underline-offset: 3px;
@@ -104,7 +107,7 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
   padding: 9px 2px;
 }
 .ss-header-nav a:hover { color: var(--text); }
-.ss-header-nav a[aria-current="page"] { color: var(--accent); }
+.ss-header-nav a[aria-current="page"] { color: var(--accent-link); }
 .ss-header-menu summary { color: var(--text-quiet); padding: 8px; cursor: pointer; }
 .ss-header-menu summary:hover { color: var(--text); }
 .ss-header-drawer a { color: var(--text-quiet); text-decoration: none; font-size: 15px; padding: 10px 4px; display: block; }
@@ -112,7 +115,7 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 .ss-header-drop a { color: var(--text-quiet); text-decoration: none; font-size: 15px; display: block; padding: 9px 4px; }
 .ss-header-group summary { color: var(--text-quiet); cursor: pointer; list-style: none; font-size: 15px; padding: 9px 2px; }
 .ss-header-group summary:hover { color: var(--text); }
-.ss-header-drop { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-small); padding: 8px 14px; min-width: 180px; box-shadow: 0 12px 28px rgba(0,0,0,0.4); }
+.ss-header-drop { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-small); padding: 8px 14px; min-width: 180px; box-shadow: 0 12px 28px rgba(9, 43, 57, 0.18); }
 
 /* ---- footer ---------------------------------------------------------- */
 .ss-footer { background: var(--surface); margin-top: 40px; }
@@ -137,7 +140,7 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 /* ---- hero + tool ------------------------------------------------------ */
 .ss-hero { padding: 52px 0 0; }
 .ss-hero-head h1 { text-align: center; margin: 0; }
-.ss-hero-hint { color: var(--text-faint); font-size: 14px; text-align: center; margin: 10px auto 0; max-width: 52ch; }
+.ss-hero-hint { color: var(--text-quiet); font-size: 14px; text-align: center; margin: 10px auto 0; max-width: 52ch; }
 .ss-hero-tool { max-width: 1020px; margin: 36px auto 0; }
 .ss-hero-intro { max-width: 640px; margin: 28px auto 0; padding-bottom: 56px; }
 .ss-hero-intro p { color: var(--text-quiet); text-align: center; font-size: 16px; margin: 0; }
@@ -161,12 +164,12 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
   font-family: var(--font-body);
 }
 select.ss-field-control {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23c9bfb4' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23476676' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   padding-right: 34px;
 }
-.ss-field-control:hover { border-color: #a08a72; }
+.ss-field-control:hover { border-color: #2e4c59; }
 .ss-field-control:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 textarea.ss-field-control { min-height: 150px; resize: vertical; line-height: 1.55; }
 
@@ -186,6 +189,31 @@ button.ss-primary {
   border: none;
 }
 button.ss-primary:active { background: var(--accent-active); filter: none; }
+
+/* Preset chips: one wrapping row, real gaps, and a pressed chip the eye
+   picks out at a glance (filled with the ink ground, light label). */
+.ss-chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 2px 0 6px; }
+.ss-chip {
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 9px 16px;
+  display: inline-flex;
+  align-items: center;
+}
+.ss-chip:hover { border-color: var(--accent); }
+.ss-chip[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--on-accent);
+  border-color: var(--text);
+}
+.ss-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button.ss-primary:disabled { opacity: 0.55; cursor: default; filter: none; }
 a.ss-primary {
   display: inline-flex;
@@ -196,8 +224,8 @@ a.ss-primary {
   font-size: 17px;
   text-decoration: none;
 }
-main a.ss-primary { color: var(--on-accent, #1c1611); }
-main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1611); }
+main a.ss-primary { color: var(--on-accent, #ffffff); }
+main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #ffffff); }
 .ss-secondary {
   padding: 12px 6px;
   font-size: 15.5px;
@@ -267,7 +295,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
   height: 118px;
   transform: translateX(-50%);
   border-radius: 46% 54% 60% 60% / 52% 48% 68% 68%;
-  background: #c9a189;
+  background: #c3e4f2;
 }
 .ss-result-card[data-filled]::after { content: none; }
 .ss-result-face {
@@ -333,7 +361,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 .ss-use-chip[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--text);
-  background: var(--surface-raised);
+  background: var(--surface-deep);
 }
 .ss-use-skip { font-size: 12.5px; color: var(--text-faint); margin: 0; }
 
@@ -341,7 +369,6 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 .ss-figure { margin: 20px 0 0; max-inline-size: var(--ss-lead); }
 .ss-figure-grid { display: flex; flex-wrap: wrap; gap: 10px; }
 .ss-figure-chip {
-  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 8px 16px;
   font-size: 14.5px;
@@ -350,7 +377,6 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 }
 .ss-figure-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .ss-figure-step {
-  border: 1px solid var(--line);
   border-radius: var(--radius-small);
   padding: 10px 16px;
   font-size: 14.5px;
@@ -363,7 +389,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 .ss-demo-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
 .ss-demo-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .ss-demo-label { font-size: 13px; color: var(--text-faint); }
-.ss-demo-face { display: block; inline-size: 128px; block-size: 128px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+.ss-demo-face { display: block; inline-size: 128px; block-size: 128px; border-radius: 8px; }
 
 /* One reading measure: body copy edges align with the headings above them. */
 .ss-flow > p, .ss-flow > ul, .ss-flow > ol { max-inline-size: var(--ss-lead); }
@@ -390,7 +416,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 .ss-faq { display: flex; flex-direction: column; gap: 10px; }
 .ss-faq-item {
-  background: var(--surface);
+  background: var(--surface-alt);
   border-radius: var(--radius-small);
   border-block-end: 0;
   padding: 16px 20px;
@@ -446,7 +472,9 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
   flex-direction: column;
   gap: 12px;
 }
-.ss-plan[data-featured] { background: #342a23; }
+.ss-plan[data-featured] { background: var(--surface); border: 2px solid var(--accent); }
+/* the kit paints a 1px ring shadow under data-featured; the 2px border is the emphasis */
+.ss-plan.ss-plan[data-featured] { box-shadow: none; }
 .ss-plan-name { font-size: 21px; margin: 0; }
 .ss-plan-price { display: flex; align-items: baseline; gap: 8px; margin: 0; flex-wrap: wrap; }
 .ss-plan-amount { font-size: 40px; font-family: var(--font-display); line-height: 1.1; }
@@ -468,7 +496,7 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 .ss-plan-action { margin-top: auto; }
 .ss-plan-periods { display: flex; gap: 8px; border: none; padding: 0; margin: 0 0 18px; flex-wrap: wrap; }
 .ss-plan-periods label {
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 99px;
   padding: 9px 18px;
   font-size: 14.5px;
@@ -478,11 +506,13 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  transition: border-color 140ms ease, background 140ms ease;
 }
+.ss-plan-periods label:hover { border-color: var(--accent); }
 .ss-plan-periods label:has(input:checked) {
-  border-color: var(--accent);
-  color: var(--text);
-  background: var(--surface-alt);
+  border-color: var(--text);
+  color: var(--on-accent);
+  background: var(--text);
 }
 .ss-plan-periods label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ss-plan-periods input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
@@ -519,9 +549,14 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 .ss-plan-options { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .ss-plan-option {
   display: flex; flex-direction: column; gap: 2px;
-  padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 14px; border: 2px solid var(--line); border-radius: 12px;
   background: var(--surface); cursor: pointer;
+  transition: border-color 140ms ease;
 }
+label.ss-plan-option:hover { border-color: var(--accent); }
+/* Every section body reads at the 45–90-character measure: cap paragraphs
+   (descendant selector, the kit wraps bodies), the container alone runs ~100. */
+.ss-section p { max-inline-size: 78ch; }
 .ss-plan-options .ss-plan-option { width: 100%; }
 .ss-plan-option-size { font-size: 14px; color: var(--text-body); }
 .ss-plan-option-price { font-size: 16px; font-weight: 700; color: var(--text); }
@@ -542,14 +577,16 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
   justify-content: center;
   margin-top: auto;
   padding: 10px 18px;
-  border: 1px solid var(--line);
   border-radius: 99px;
   font-size: 14.5px;
   font-weight: 600;
   color: var(--text-quiet);
-  background: var(--surface);
+  background: var(--surface-raised);
 }
-.ss-col-featured { background: rgba(255, 106, 94, 0.08); }
+.ss-plan-cta.ss-primary { background: var(--accent); color: var(--on-accent); }
+.ss-plan-cta.ss-primary:hover { background: #781336; }
+.ss-plan-cta.ss-primary:active { background: #560b27; }
+.ss-col-featured { background: rgba(150, 33, 75, 0.08); }
 @media (max-width: 860px) {
   .ss-pricing { grid-template-columns: 1fr; }
   .ss-pricing-head-row { align-items: flex-start; }

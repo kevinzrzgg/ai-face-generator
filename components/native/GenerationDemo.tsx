@@ -14,12 +14,12 @@ type Panel = {
   chips?: string[];
 };
 
-const AVATAR_REQUEST: FaceParams = { gender: "female", age: "young", emotion: "happy", seed: 128731 };
-const RANDOM_PRESS: FaceParams = { gender: "male", age: "middle", emotion: "neutral", seed: 483920 };
+const AVATAR_REQUEST: FaceParams = { gender: "female", age: 28, emotion: "happy", seed: 128731 };
+const RANDOM_PRESS: FaceParams = { gender: "male", age: 52, emotion: "neutral", seed: 483920 };
 
 function faceAlt(result: FaceResult): string {
   const p = result.params;
-  return `A generated portrait: a ${p.age} ${p.gender} with a ${p.emotion} expression, drawn from seed ${p.seed}.`;
+  return `A generated portrait: a ${p.age}-year-old ${p.gender} with a ${p.emotion} expression, drawn from seed ${p.seed}.`;
 }
 
 export default function GenerationDemo({ mode }: { mode: "avatar" | "random" }) {

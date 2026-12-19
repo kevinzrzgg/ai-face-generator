@@ -50,7 +50,8 @@
             "cells": [
               "Price",
               "$0",
-              "$10 a month"
+              "$10 a month",
+              "$4.99 once"
             ],
             "status": "working",
             "recordKey": "cmp-price"
@@ -59,7 +60,8 @@
             "cells": [
               "Cloud minutes",
               "none",
-              "490 a month, reset monthly"
+              "490 a month, reset monthly",
+              "120, never expire"
             ],
             "status": "working",
             "recordKey": "cmp-minutes"
@@ -68,6 +70,7 @@
             "cells": [
               "Where the face is made",
               "Your own device",
+              "The site's server",
               "The site's server"
             ],
             "status": "working",
@@ -77,6 +80,7 @@
             "cells": [
               "Face size",
               "256×256",
+              "High resolution",
               "High resolution"
             ],
             "status": "working",
@@ -86,6 +90,7 @@
             "cells": [
               "Made from a text prompt",
               "No",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -94,6 +99,7 @@
           {
             "cells": [
               "Watermark on output",
+              "None",
               "None",
               "None"
             ],
@@ -129,7 +135,7 @@
     },
     {
       "question": "Who handles the payment?",
-      "answer": "Payments run through Stripe, and your card details go to Stripe, not to this site. You can pay with the cards Stripe supports in your country."
+      "answer": "Payments run through a hosted payment provider, and your card details go to the provider, not to this site. You can pay with the cards the provider supports in your country."
     }
   ],
   "schema": {

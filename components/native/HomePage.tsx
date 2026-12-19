@@ -8,8 +8,9 @@ import type { ReactNode } from "react";
 import { Cards, Closing, Faq, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import FaceTool from "./FaceTool";
+import { FaceTool } from "./FaceTool";
 import GenerationDemo from "./GenerationDemo";
+import PromptTool from "./PromptTool";
 import WeeklyResults from "./WeeklyResults";
 import { sanitizePageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -210,7 +211,6 @@ function HomeTable({ table, t }: { table: TableLike; t: UiStrings }) {
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const page = sanitizePageContent(content);
   const t = uiStringsFor(config.language);
-  const hdHref = page.ctas.find((cta) => cta.href.includes("pricing"))?.href ?? "/pricing/";
   const generateCta = page.ctas.find((cta) => cta.primary) ?? page.ctas[0];
   // The closing back to the tool renders last, after the FAQ, so the page ends
   // with the way back to the tool rather than with the question list.
@@ -226,7 +226,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <h1>{page.h1}</h1>
             <p className="ss-hero-hint">Press Random for a stranger in one click — the same seed brings the same face back.</p>
           </div>
-          <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} /><WeeklyResults /></div>
+          <div className="ss-hero-tool"><FaceTool ui={t} promptLane={<PromptTool ui={t} />} /><WeeklyResults /></div>
           <div className="ss-hero-intro"><p>{page.heroText}</p></div>
         </section>
         {sections.map((section) => {

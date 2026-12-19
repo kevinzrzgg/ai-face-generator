@@ -20,7 +20,7 @@
         },
         {
           "title": "A billing question",
-          "body": "The plan or pack, roughly when you paid, and what the question is. Billing runs through Stripe; account questions need the email on the account."
+          "body": "The plan or pack, roughly when you paid, and what the question is. Billing questions need the plan or pack name; account questions need the email on the account."
         },
         {
           "title": "A privacy or deletion request",

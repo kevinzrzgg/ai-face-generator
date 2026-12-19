@@ -6,7 +6,7 @@
 import { jsonResponse, forBrowserElse } from "./respond.mjs";
 import { currentUser, clearSessionCookieHeader } from "./auth.mjs";
 import { planResponse, statusResponse, checkout, payReturn, webhook, portal } from "./pay.mjs";
-import { generateHd } from "./hd.mjs";
+import { generateCloud } from "./generate.mjs";
 import { contact, events, stats } from "./site.mjs";
 
 const OAUTH_STATE_COOKIE = "sh_oauth_state";
@@ -128,8 +128,8 @@ export async function handleApiRequest(request, env, ctx) {
       return webhook(request, env);
     case "GET /api/pay/portal":
       return portal(request, env);
-    case "POST /api/generate/hd":
-      return generateHd(request, env, ctx);
+    case "POST /api/generate":
+      return generateCloud(request, env);
     case "POST /api/_site/contact":
       return contact(request, env, ctx);
     case "POST /api/_site/events":

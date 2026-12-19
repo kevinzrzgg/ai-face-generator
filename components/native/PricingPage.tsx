@@ -7,61 +7,46 @@ import { sanitizePageContent } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
 /** The paid tiers' display figures, read from the approved pricing contract
- * (.shipsite/plan/pricing.md tiers[]): the big number is the first payment
- * for Pro ($2 intro), the monthly average for the yearly tiers, the flat
- * price for the pack. content/pricing.json carries the same prices in prose. */
+ * (.shipsite/plan/pricing.md tiers[]): the big number is the amount the
+ * checkout charges — $10 a month for Pro, the monthly average for the
+ * yearly tier, the flat price for the pack. The contract sets no intro
+ * price, so no price is struck anywhere. content/pricing.json carries the
+ * same prices in prose. */
 const TIER_IDS: Record<string, string> = {
   Free: "free",
   Pro: "pro",
   "Pro yearly": "pro-annual",
-  Studio: "studio",
-  "Studio yearly": "studio-annual",
-  "50 HD Faces Pack": "pack-50",
+  "Credit pack": "pack",
 };
 
-const TIER_FIGURES: Record<
-  string,
-  { amount: string; period: string; strikethrough?: string; featured?: boolean }
-> = {
+const TIER_FIGURES: Record<string, { amount: string; period: string; featured?: boolean }> = {
   free: { amount: "$0", period: "forever" },
-  pro: { amount: "$2", period: "first month, then $9/mo", strikethrough: "$9", featured: true },
-  "pro-annual": { amount: "$7.42", period: "/mo · billed $89 yearly", featured: true },
-  studio: { amount: "$19", period: "/mo" },
-  "studio-annual": { amount: "$15.75", period: "/mo · billed $189 yearly" },
-  "pack-50": { amount: "$9", period: "once" },
+  pro: { amount: "$10", period: "/mo", featured: true },
+  "pro-annual": { amount: "$8.33", period: "/mo · billed $100 yearly", featured: true },
+  pack: { amount: "$4.99", period: "once" },
 };
 
 /** The row each paid card leads with: the felt value the approved pricing
- * contract's conversion_design.felt_value sells, then the HD-export count the
- * tier buys and its price from the contract's tiers[] (100/mo at $9,
- * 500/mo at $19, the yearly tiers bill the same monthly quota once a year,
- * the pack sells 50 total for $9 once). No per-export price: the contract
- * prices no tier by the export, so the page sells none. */
+ * contract's conversion_design.felt_value sells, then the cloud-minute
+ * entitlement the tier buys and its price from the contract's tiers[]
+ * (Pro 490/mo at $10, the yearly tier bills the same monthly quota once a
+ * year, the pack sells 120 total for $4.99 once). No per-export price: the
+ * contract prices no tier by the export, so the page sells none. */
 const PLAN_ROWS: Record<string, { lead: string; size: string; price: string }> = {
   pro: {
     lead: "Sharp 1024x1024 faces in seconds, ready for anything you publish",
-    size: "100 HD exports a month",
-    price: "$2 first month, then $9/mo",
+    size: "490 cloud minutes a month",
+    price: "$10 a month",
   },
   "pro-annual": {
-    lead: "Everything in Pro, billed yearly — two months free versus paying monthly",
-    size: "100 HD exports a month",
-    price: "$89 a year",
+    lead: "Everything in Pro, billed yearly — twelve months for the price of ten",
+    size: "490 cloud minutes a month",
+    price: "$100 a year",
   },
-  studio: {
-    lead: "Five times the faces your campaign needs, exported in batches",
-    size: "500 HD exports a month",
-    price: "$19/mo",
-  },
-  "studio-annual": {
-    lead: "Everything in Studio, billed yearly — two months free versus paying monthly",
-    size: "500 HD exports a month",
-    price: "$189 a year",
-  },
-  "pack-50": {
+  pack: {
     lead: "A batch of HD faces, bought once, yours forever",
-    size: "50 HD exports",
-    price: "$9 once",
+    size: "120 cloud minutes, never expire",
+    price: "$4.99 once",
   },
 };
 
@@ -72,10 +57,11 @@ const PLAN_ROWS: Record<string, { lead: string; size: string; price: string }> =
 
 type PlanItem = { title?: string; body?: string };
 
-/** /pricing/ — Free and the one-time pack above the two cloud HD plans.
- * Each subscription keeps its own Monthly/Annual switch in the card header.
- * Sales are on, so every paid billing state's call to action is its own
- * checkout link; the page's closing action leads back to the free tool. */
+/** /pricing/ — the free tool, Pro and the one-time credit pack side by side.
+ * Pro keeps its own Monthly/Annual switch in the card header (owner request:
+ * the switch sits in the card, like the reference design). Sales are on, so
+ * every paid tier's call to action is its own checkout link; the page's
+ * closing action leads back to the free tool. */
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const page = sanitizePageContent(content);
   const t = uiStringsFor(config.language ?? "en");
@@ -97,7 +83,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 <span className="ss-plan-option-lead">{PLAN_ROWS[id]?.lead}</span>
                 <span className="ss-plan-option-size">{PLAN_ROWS[id]?.size}</span>
                 <span className="ss-plan-option-price">
-                  {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
                   {fig?.amount} {fig?.period}
                 </span>
               </div>
@@ -105,7 +90,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </ul>
         ) : (
           <p className="ss-plan-price">
-            {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
             <span className="ss-plan-amount">{fig?.amount}</span>
             <span className="ss-plan-period">{fig?.period}</span>
           </p>
@@ -113,7 +97,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <p className="ss-plan-body">{renderInline(item.body ?? "", `plan-${id}`)}</p>
         {paid ? (
           <a className="ss-plan-cta ss-primary" href={`/api/pay/checkout?plan=${id}`} data-shipsite-checkout data-product={id}>
-            {id === "pack-50" ? t.planCtaBuyPack : t.planCtaSubscribe}
+            {id === "pack" ? t.planCtaBuyPack : t.planCtaSubscribe}
           </a>
         ) : null}
       </article>
@@ -191,12 +175,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 <div className="ss-plans-wrap">
                   <div className="ss-plans">
                     {card("Free")}
-                    {card("50 HD Faces Pack", true)}
-                  </div>
-                  <h3 className="ss-plan-column-name">{t.pricingSubColumnTitle}</h3>
-                  <div className="ss-plans">
                     {paidCard("Pro")}
-                    {paidCard("Studio")}
+                    {card("Credit pack", true)}
                   </div>
                 </div>
               </Section>
@@ -248,12 +228,12 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 <figure
                   className="ss-figure"
                   role="img"
-                  aria-label="How billing runs: the first month is charged at the intro price, the plan renews at its regular monthly price, you can cancel at any time."
+                  aria-label="How billing runs: Pro charges $10 a month, renews monthly until cancelled, and you can cancel at any time."
                 >
                   <div className="ss-figure-flow">
-                    <span className="ss-figure-step">First month — intro price</span>
+                    <span className="ss-figure-step">Pro: $10 a month</span>
                     <span className="ss-figure-arrow" aria-hidden="true">→</span>
-                    <span className="ss-figure-step">Renews at the regular monthly price</span>
+                    <span className="ss-figure-step">Renews monthly</span>
                     <span className="ss-figure-arrow" aria-hidden="true">→</span>
                     <span className="ss-figure-step">Cancel any time</span>
                   </div>

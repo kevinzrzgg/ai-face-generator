@@ -23,7 +23,7 @@
     {
       "id": "billing-terms",
       "title": "Plans and billing",
-      "body": "Paid plans are billed through Stripe at the prices shown on the [pricing](/pricing/) page. Subscriptions renew until cancelled; cancellations take effect at the end of the paid period. Refunds follow the [refund policy](/refund/)."
+      "body": "Paid plans are billed through a hosted payment provider at the prices shown on the [pricing](/pricing/) page. Subscriptions renew until cancelled; cancellations take effect at the end of the paid period. Refunds follow the [refund policy](/refund/)."
     },
     {
       "id": "liability",

@@ -9,15 +9,22 @@
 // output size), supersampled so edges stay smooth.
 
 export type Gender = "female" | "male";
-export type Age = "young" | "middle" | "old";
+/** Age in years. The free lane accepts 5–80; the same age always draws the same face. */
+export type Age = number;
 export type Emotion = "neutral" | "happy" | "sad" | "surprised" | "angry";
+/** Presentation crop drawn into the PNG itself, so a download matches the preview. */
+export type FaceCrop = "square" | "profile" | "circle";
 
 export type FaceParams = {
   gender: Gender;
   age: Age;
   emotion: Emotion;
   seed: number;
+  crop?: FaceCrop;
 };
+
+export const FACE_AGE_MIN = 5;
+export const FACE_AGE_MAX = 80;
 
 export type FaceResult = {
   dataUrl: string;
@@ -68,8 +75,7 @@ function hashParams(seed: number, gender: Gender, age: Age, emotion: Emotion): n
   h = Math.imul(h ^ 0x9e3779b9, 0x85ebca6b) >>> 0;
   h ^= gender === "male" ? 0x27d4eb2f : 0x165667b1;
   h = Math.imul(h, 0xc2b2ae35) >>> 0;
-  h ^= age === "young" ? 0x3c6ef372 : age === "middle" ? 0x7673262f : 0x5ad2ce9d;
-  h = Math.imul(h, 0x27220a95) >>> 0;
+  h ^= Math.imul(((age + 3) * 0x9e3779b1) >>> 0, 0x27220a95) >>> 0;
   h ^= emotion === "neutral" ? 0x49b39f2f : emotion === "happy" ? 0x8d3fb3ab : emotion === "sad" ? 0x2c1b3c6d : emotion === "surprised" ? 0xa1e35b7f : 0x6d84c5b9;
   h = Math.imul(h, 0x9e3779b1) >>> 0;
   return h >>> 0;
@@ -149,16 +155,19 @@ const EMOTION_TABLE: Record<Emotion, EmotionLook> = {
 
 type HairStyle = "crop" | "sidepart" | "buzz" | "curly" | "long" | "bob" | "bun" | "ponytail" | "receding" | "bald";
 
-const FEMALE_HAIR: Record<Age, readonly HairStyle[]> = {
-  young: ["long", "long", "bob", "bun", "curly", "ponytail"],
-  middle: ["long", "bob", "bun", "curly", "ponytail"],
-  old: ["bob", "bun", "curly", "long"],
-};
-const MALE_HAIR: Record<Age, readonly HairStyle[]> = {
-  young: ["crop", "crop", "sidepart", "curly", "buzz"],
-  middle: ["crop", "sidepart", "receding", "buzz", "curly"],
-  old: ["receding", "bald", "crop", "sidepart"],
-};
+/** Hair pools by gender and age band: under 35, 35–58, 59+. */
+function hairStylesFor(gender: Gender, age: number): readonly HairStyle[] {
+  const young = age < 35;
+  const old = age > 58;
+  if (gender === "female") {
+    if (old) return ["bob", "bun", "curly", "long"];
+    if (young) return ["long", "long", "bob", "bun", "curly", "ponytail"];
+    return ["long", "bob", "bun", "curly", "ponytail"];
+  }
+  if (old) return ["receding", "bald", "crop", "sidepart"];
+  if (young) return ["crop", "crop", "sidepart", "curly", "buzz"];
+  return ["crop", "sidepart", "receding", "buzz", "curly"];
+}
 
 type BeardStyle = "none" | "stubble" | "mustache" | "beard";
 
@@ -180,7 +189,25 @@ export function renderFace(params: FaceParams): FaceResult {
   if (!outCtx) throw new Error("canvas-unavailable");
   outCtx.imageSmoothingEnabled = true;
   outCtx.imageSmoothingQuality = "high";
-  outCtx.drawImage(work, 0, 0, FACE_WIDTH, FACE_HEIGHT);
+  if (params.crop === "circle") {
+    // The avatar crop is drawn into the PNG itself: a circle centred on the
+    // face with transparent corners, so the download is the avatar a visitor saw.
+    outCtx.save();
+    outCtx.beginPath();
+    outCtx.arc(FACE_WIDTH / 2, FACE_HEIGHT / 2, FACE_WIDTH / 2, 0, Math.PI * 2);
+    outCtx.clip();
+    outCtx.drawImage(work, 0, 0, FACE_WIDTH, FACE_HEIGHT);
+    outCtx.restore();
+  } else if (params.crop === "profile") {
+    // The profile crop zooms to the head so the face fills the square.
+    const source = FACE_WIDTH * RENDER_SCALE;
+    const side = Math.round(source * 0.74);
+    const sx = Math.round((source - side) / 2);
+    const sy = Math.max(0, Math.round(222 - side / 2));
+    outCtx.drawImage(work, sx, sy, side, side, 0, 0, FACE_WIDTH, FACE_HEIGHT);
+  } else {
+    outCtx.drawImage(work, 0, 0, FACE_WIDTH, FACE_HEIGHT);
+  }
   return { dataUrl: out.toDataURL("image/png"), seed: params.seed, width: FACE_WIDTH, height: FACE_HEIGHT, params };
 }
 
@@ -200,21 +227,22 @@ export function drawFaceInto(canvas: HTMLCanvasElement, params: FaceParams): voi
 export function drawFace(ctx: CanvasRenderingContext2D, params: FaceParams, size: number): void {
   const rng = mulberry32(hashParams(params.seed, params.gender, params.age, params.emotion));
   const female = params.gender === "female";
-  const young = params.age === "young";
-  const old = params.age === "old";
+  const young = params.age < 35;
+  const old = params.age > 58;
+  const child = params.age < 13;
   const emo = EMOTION_TABLE[params.emotion];
 
   const skin = pick(rng, SKIN_TONES);
   const grayHair = old && chance(rng, params.gender === "male" ? 0.72 : 0.85);
   const hairColor = grayHair ? pick(rng, GRAY_HAIR) : pick(rng, HAIR_COLORS);
-  const hairStyle = pick(rng, female ? FEMALE_HAIR[params.age] : MALE_HAIR[params.age]);
+  const hairStyle = pick(rng, hairStylesFor(params.gender, params.age));
   const eyeColor = pick(rng, EYE_COLORS);
   const clothColor = pick(rng, CLOTH_COLORS);
   const bg = pick(rng, BG_FAMILIES);
   const glasses = chance(rng, 0.14);
   const earrings = female && chance(rng, 0.4);
-  const freckles = female && young && chance(rng, 0.3);
-  const beard: BeardStyle = female
+  const freckles = young && chance(rng, 0.3);
+  const beard: BeardStyle = female || params.age < 18
     ? "none"
     : old
       ? (chance(rng, 0.34) ? "beard" : chance(rng, 0.3) ? "stubble" : chance(rng, 0.5) ? "mustache" : "none")
@@ -222,19 +250,19 @@ export function drawFace(ctx: CanvasRenderingContext2D, params: FaceParams, size
 
   // skeleton (512 space)
   const cx = 256;
-  const headCy = 222 - (old ? 4 : 0);
-  const headRx = (female ? 104 : 113) + (young ? 4 : 0);
-  const headRy = 136 + (young ? 6 : 0) - (old ? 4 : 0);
-  const jawWidth = headRx * (female ? 0.82 : 0.94);
+  const headCy = 222 + (child ? 8 : 0) - (old ? 4 : 0);
+  const headRx = (female ? 104 : 113) * (child ? 0.92 : 1);
+  const headRy = (136 + (young ? 6 : 0)) * (child ? 0.9 : 1) - (old ? 4 : 0);
+  const jawWidth = headRx * (female ? 0.82 : 0.94) * (child ? 0.94 : 1);
   const chinW = headRx * (female ? 0.44 : 0.58);
   const chinY = headCy + headRy * 0.88;
   const eyeY = headCy - 4;
-  const eyeDx = headRx * 0.42;
-  const eyeRx = headRx * 0.27;
-  const eyeRy = 14 * emo.eyeOpen;
-  const browY = eyeY - eyeRy - 18 + emo.browLift;
-  const noseBaseY = eyeY + 46;
-  const mouthY = noseBaseY + 38;
+  const eyeDx = headRx * (child ? 0.44 : 0.42);
+  const eyeRx = headRx * (child ? 0.3 : 0.27);
+  const eyeRy = (child ? 17 : 14) * emo.eyeOpen;
+  const browY = eyeY - eyeRy - (child ? 14 : 18) + emo.browLift;
+  const noseBaseY = eyeY + (child ? 34 : 46);
+  const mouthY = noseBaseY + (child ? 32 : 38);
   const earY = headCy + 8;
   const hairTop = headCy - headRy;
 
@@ -424,7 +452,7 @@ export function drawFace(ctx: CanvasRenderingContext2D, params: FaceParams, size
       ctx.stroke();
       ctx.globalAlpha = 1;
     }
-  } else if (params.age === "middle") {
+  } else if (!young) {
     ctx.globalAlpha = 0.08;
     ctx.beginPath();
     ctx.moveTo(cx - 30, browY - 24);

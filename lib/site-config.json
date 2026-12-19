@@ -133,7 +133,7 @@
     "path": "/privacy/",
     "contentKey": "privacy",
     "title": "Privacy Policy – AI Face Generator",
-    "description": "How AI Face Generator handles data: the free tool runs on your device, cloud prompts reach the site's server, payments go through Stripe.",
+    "description": "How AI Face Generator handles data: the free tool runs on your device, cloud prompts reach the site's server, payments go through a hosted payment provider.",
     "index": true,
     "canonical": "/privacy/",
     "navLabel": "Privacy Policy",
