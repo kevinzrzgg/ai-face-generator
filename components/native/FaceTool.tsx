@@ -54,7 +54,7 @@ export function FaceTool({ ui, variant = "standard", promptLane }: FaceToolProps
   const [emotion, setEmotion] = useState<Emotion>("happy");
   const [seedText, setSeedText] = useState("42");
   const [crop, setCrop] = useState<FaceCrop>(variant === "avatar" ? "circle" : "square");
-  const [preset, setPreset] = useState<PresetId>(variant === "avatar" ? "avatar" : "default");
+  const [preset, setPreset] = useState<PresetId | null>(null);
   const [state, setState] = useState<ToolState>("idle");
   const [result, setResult] = useState<FaceResult | null>(null);
   const [errorText, setErrorText] = useState<string | null>(null);
@@ -93,7 +93,18 @@ export function FaceTool({ ui, variant = "standard", promptLane }: FaceToolProps
     setSeedText(String(randomSeed()));
   };
 
-  const generate = useCallback(() => {
+  /** The marked example: one control that fills every input, then renders it. */
+  const runExample = () => {
+    setGender("female");
+    setAge(24);
+    setEmotion("happy");
+    setSeedText("424242");
+    setPreset("profile");
+    setCrop("profile");
+    generate({ gender: "female", age: 24, emotion: "happy", seed: 424242, crop: "profile" });
+  };
+
+  const generate = useCallback((override?: FaceParams) => {
     if (state === "working") return;
     const trimmed = seedText.trim();
     let seed: number;
@@ -115,7 +126,7 @@ export function FaceTool({ ui, variant = "standard", promptLane }: FaceToolProps
     setSaved(false);
     setResult(null);
     setStageIndex(0);
-    const params: FaceParams = { gender, age, emotion, seed, crop };
+    const params: FaceParams = override ?? { gender, age, emotion, seed, crop };
     stageLabels.forEach((_, index) => {
       stageTimers.current.push(
         window.setTimeout(() => setStageIndex(index + 1), 260 * (index + 1)),
@@ -212,10 +223,17 @@ export function FaceTool({ ui, variant = "standard", promptLane }: FaceToolProps
           className="ss-primary ss-generate"
           data-jtbd-action
           aria-busy={state === "working"}
-          onClick={generate}
+          onClick={() => generate()}
         >
           {state === "success" ? ui.toolGenerateAgain : ui.toolGenerate}
         </button>
+
+        <div className="ss-example-row">
+          <button type="button" className="ss-secondary ss-example" data-shipsite-example onClick={runExample}>
+            {ui.toolExampleLabel}
+          </button>
+          <span className="ss-hint" data-shipsite-example-credit>{ui.toolExampleCredit}</span>
+        </div>
 
         {state === "working" ? (
           <div className="ss-wait" role="status">

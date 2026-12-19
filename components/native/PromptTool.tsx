@@ -35,7 +35,7 @@ export default function PromptTool({ ui }: { ui: UiStrings }) {
   const offer = packOffer(ui);
 
   async function run() {
-    const text = prompt.trim();
+    const text = (inputRef.current?.value ?? prompt).trim();
     if (text === "") {
       setError("invalid");
       setState("error");
@@ -100,11 +100,27 @@ export default function PromptTool({ ui }: { ui: UiStrings }) {
         className="ss-primary ss-generate"
         data-jtbd-action
         aria-busy={state === "working"}
-        aria-disabled={prompt.trim() === "" ? "true" : undefined}
         onClick={run}
       >
         {ui.promptAction}
       </button>
+
+      <div className="ss-example-row">
+        <button
+          type="button"
+          className="ss-secondary ss-example"
+          data-shipsite-example
+          onClick={() => {
+            setPrompt(ui.promptExampleText);
+            if (inputRef.current) inputRef.current.value = ui.promptExampleText;
+            setError(null);
+            setState("idle");
+          }}
+        >
+          {ui.promptExampleLabel}
+        </button>
+        <span className="ss-hint" data-shipsite-example-credit>{ui.promptExampleCredit}</span>
+      </div>
       {state === "working" ? (
         <div className="ss-wait" role="status">
           <span className="ss-wait-title">{ui.promptWorking}</span>
