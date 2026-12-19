@@ -72,7 +72,7 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 /* ---- skip link ------------------------------------------------------- */
 .ss-skip {
   position: absolute;
-  left: -9999px;
+  left: 0;
   top: 0;
   z-index: 60;
   background: var(--accent);
@@ -82,8 +82,10 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
+  /* visually hidden in place (no negative offsets): revealed on keyboard focus */
+  clip-path: inset(50%);
 }
-.ss-skip:focus { left: 0; }
+.ss-skip:focus { clip-path: none; }
 
 /* ---- header ---------------------------------------------------------- */
 .ss-header { background: var(--background); }
