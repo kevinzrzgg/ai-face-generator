@@ -150,6 +150,13 @@ const FIGURES: Record<string, ReactNode> = {
     />
   ),
   "random-example": <GenerationDemo mode="random" />,
+  faq: (
+    <FigureChips
+      chips={["Real people? No — invented from random noise", "999,999 seeds × settings — millions of faces", "Free to try; HD plans for commercial work", "No advertising or tracking cookies"]}
+      label="The FAQ's answers at a glance: the faces are invented from random noise, the seed space covers millions of combinations, the tool is free to try with paid HD plans for commercial work, and no advertising or tracking cookies run."
+      caption="The FAQ's answers at a glance."
+    />
+  ),
 };
 
 /** The comparison table: rows cite their source, the last column states the row's status once, and the check date sits beside the table. */
@@ -279,6 +286,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         })}
         {page.faq?.length ? (
           <Section id="faq" title={t.faqTitle}>
+            {FIGURES.faq}
             <Faq items={page.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}
