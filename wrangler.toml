@@ -26,8 +26,9 @@ SHIPSITE_PROJECT_ID = "prj_faec7889-1ed"
 # hosted checkout and the billing portal are wired; the pay routes serve the
 # pricing contract (backend/pay.mjs).
 SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
-# Secrets read when present: REPLICATE_API_TOKEN + REPLICATE_HD_MODEL (the HD
-# line), GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in), PAYMENT_* (Waffo:
+# Secrets read when present: OPENAI_API_KEY (the HD line, gpt-image-1 at
+# api.openai.com — the PRD's image-generation provider; the unapproved
+# api.replicate.com call was replaced 2026-12-19), GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (sign-in), PAYMENT_* (Waffo:
 # checkout and portal only), and the email names requested in the backend
 # contract amendment (owner request orq_r1mfekat1p, handed to the platform
 # 2026-12-18: secret_names gain RESEND_API_KEY, EMAIL_API_URL and
