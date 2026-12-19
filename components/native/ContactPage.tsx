@@ -15,6 +15,18 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
   const language = config.language ?? "en";
   const [write, kinds, limits] = page.sections;
   const kindItems = kinds?.items ?? [];
+  // The strategy commits this page to showing when its content was last
+  // checked; the date comes from the page's own content, not the build day.
+  const raw = content as Record<string, unknown>;
+  const lastUpdated = typeof raw.lastUpdated === "string" ? raw.lastUpdated : null;
+  const lastUpdatedLabel = lastUpdated
+    ? new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : null;
   return (
     <>
       <SiteHeader config={config} />
@@ -24,6 +36,11 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           <div className="ss-container">
             <h1 className="ss-page-title">{page.h1 ?? "Contact"}</h1>
             {page.heroText ? <p className="ss-page-lead">{page.heroText}</p> : null}
+            {lastUpdatedLabel ? (
+              <p className="ss-table-note ss-page-updated">
+                Last updated: <time dateTime={lastUpdated ?? undefined}>{lastUpdatedLabel}</time>
+              </p>
+            ) : null}
           </div>
         </section>
         {write ? (

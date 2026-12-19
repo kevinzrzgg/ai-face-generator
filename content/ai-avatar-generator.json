@@ -14,7 +14,7 @@
     {
       "id": "generator",
       "title": "The avatar generator",
-      "body": "This is the same on-device generator that powers our [AI face generator](/), preset here for portrait avatars: a single face, head and shoulders, on a plain background. The gender, age and emotion controls are already set to defaults that work with no adjusting — a young-adult, friendly expression — so you can press generate and get a usable avatar on your first try. Move any slider and the next result follows it. Everything runs on your own device, and the sample below shows exactly the kind of output this preset produces: a fully synthetic portrait you could drop straight into a profile circle."
+      "body": "The same on-device generator as our [AI face generator](/), preset here for portrait avatars: a single face, head and shoulders, on a plain background. Gender, age and emotion ship at working defaults — a young-adult, friendly expression — so your first press already returns a usable avatar. Move any slider and the next result follows it. Everything runs on your own device; the sample below shows the output: a fully synthetic portrait, ready for a profile circle."
     },
     {
       "id": "the-offer",
@@ -24,7 +24,7 @@
     {
       "id": "download",
       "title": "Downloading your avatar",
-      "body": "When you like a result, download it directly as a PNG file. The free download is low-resolution — 256×256 — which is plenty for profile circles, comment avatars and small team badges. If you need the same avatar large enough for print or a hero image, the paid plans on the [pricing page](/pricing/) add high-resolution exports with a commercial use license."
+      "body": "When you like a result, download it directly as a PNG file. The free download is low-resolution — 256×256 — which is plenty for profile circles, comment avatars and name badges. If you need the same avatar large enough for print or a hero image, the paid plans on the [pricing page](/pricing/) add high-resolution exports with a commercial use license."
     },
     {
       "id": "use-cases",

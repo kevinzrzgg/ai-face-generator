@@ -1,5 +1,6 @@
 {
   "title": "Contact — AI Face Generator",
+  "lastUpdated": "2026-12-16",
   "description": "Write to the person who runs AI Face Generator: a wrong result, a missing feature, a billing question or a privacy request. The form on this page reaches the owner.",
   "h1": "Contact",
   "heroText": "",
@@ -43,6 +44,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Contact",
+    "dateModified": "2026-12-16",
     "publisher": {
       "@type": "Organization",
       "name": "AI Face Generator"

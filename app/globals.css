@@ -67,20 +67,34 @@ a {
 a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 
 /* ---- skip link ------------------------------------------------------- */
+/* Visually hidden inside the viewport box (never parked off-screen at
+   -9999px), fully visible with its padding back when it takes focus. */
 .ss-skip {
   position: absolute;
-  left: -9999px;
+  left: 0;
   top: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   z-index: 60;
   background: var(--accent);
   color: var(--on-accent);
-  padding: 12px 22px;
   border-radius: 0 0 var(--radius-small) 0;
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
 }
-.ss-skip:focus { left: 0; }
+.ss-skip:focus {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 12px 22px;
+  overflow: visible;
+  clip-path: none;
+}
 
 /* ---- header ---------------------------------------------------------- */
 .ss-header { background: var(--background); }
@@ -247,7 +261,6 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
   color: var(--text-faint);
   font-size: 14.5px;
   margin: 0;
-  text-align: center;
   max-width: 230px;
 }
 .ss-result-card {
@@ -299,7 +312,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 }
 .ss-plate-seed { font-variant-numeric: tabular-nums; color: var(--text); }
 .ss-result-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
-.ss-hd-line { font-size: 13.5px; color: var(--text-faint); margin: 0; text-align: center; }
+.ss-hd-line { font-size: 13.5px; color: var(--text-faint); margin: 0; }
 .ss-result-data { width: 100%; max-width: 280px; font-size: 12.5px; color: var(--text-faint); }
 .ss-result-data summary { cursor: pointer; color: var(--text-quiet); padding: 4px 0; }
 .ss-result-data summary:hover { color: var(--text); }
@@ -698,8 +711,17 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 20px 32px;
 }
-.ss-plainlist .ss-point-title { margin-bottom: 6px; }
+.ss-plainlist .ss-point-title { margin-bottom: 2px; }
+.ss-plainlist .ss-point-title + .ss-plainlist-text { margin-top: 0; }
 .ss-plainlist-text { display: block; color: var(--text-body); font-size: 15.5px; line-height: 1.6; }
+
+/* ---- shared reading rhythm ------------------------------------------- */
+/* Balanced headings and leads: no orphan last line under a wide first one. */
+h1, h2, h3, h4, .ss-page-lead, .ss-hero-lead, .ss-hero-hint, .ss-lead { text-wrap: balance; }
+p, li, figcaption, dd { text-wrap: pretty; }
+/* The comparison table's label column keeps its words on one line even on
+   a 390px phone, where the row otherwise squeezes to ~100px and wraps. */
+.ss-table :is(th, td):first-child { min-width: 12em; }
 @media (max-width: 640px) {
   .ss-plainlist { grid-template-columns: 1fr; }
 }
