@@ -1,6 +1,6 @@
 {
   "title": "AI Face Generator — Free, Online, No Sign-Up",
-  "description": "Generate a unique synthetic face in your browser, free and without sign-up. Pick gender, age and emotion or go random, then download a watermark-free PNG.",
+  "description": "This free face ai generator makes an ai generated face in your browser — no sign-up. Pick gender, age and emotion or go random, then download a watermark-free PNG.",
   "h1": "AI Face Generator",
   "heroText": "A new, unique synthetic face, made right in your browser. Use it as a random face generator: one press rolls a seed and draws a stranger, and the same seed brings the same face back — or set gender, age and emotion yourself, then download the PNG. No sign-up, no upload, no visible watermark on the download.",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "tool-explainer",
       "title": "What this face generator does",
-      "body": "This AI face generator makes a 256x256 face of a person who does not exist. You set gender, age range and emotion, or press for a random seed and let the tool decide. Every face is drawn on your own device, and the download is a standard PNG file.",
+      "body": "This face ai generator makes a 256x256 ai generated face of a person who does not exist. You set gender, age range and emotion, or press for a random seed and let the tool decide. Every face is drawn on your own device, and the download is a standard PNG file.",
       "items": [
         {
           "title": "Parameter control",
@@ -27,7 +27,7 @@
         },
         {
           "title": "Random mode",
-          "body": "One press gives a completely random face: gender, age and expression all chance. Useful when you just want inspiration fast."
+          "body": "One press gives a completely random face: gender, age and expression all chance. Useful when you want ai generated faces for inspiration fast."
         },
         {
           "title": "Instant download",
@@ -46,7 +46,7 @@
         },
         {
           "title": "Generate",
-          "body": "The tool draws a fresh face from pure noise on your device. If it is not the one, generate again — every run is a different person."
+          "body": "The tool draws a fresh ai generated face from pure noise on your device. If it is not the one, generate again — every run is a different person."
         },
         {
           "title": "Download the PNG",
