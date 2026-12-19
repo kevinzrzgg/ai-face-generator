@@ -157,7 +157,7 @@
     {
       "id": "gan-face-generator",
       "title": "Under the hood",
-      "body": "A GAN face generator works by pitting two model networks against each other: one invents faces, the other judges whether they look real, and the inventions improve round after round. The free model trades resolution for speed, so it fits in a browser tab and answers in seconds. An open-source project shows the same noise-to-portrait pipeline, running on the browser's own graphics chip [the project's package page](https://www.npmjs.com/package/onnxruntime-web)."
+      "body": "The free model trades resolution for speed, so it fits in a browser tab and answers in seconds, and nothing leaves the device while it runs. An open-source project shows the same noise-to-portrait pipeline, running on the browser's own graphics chip [the project's package page](https://www.npmjs.com/package/onnxruntime-web)."
     },
     {
       "id": "comparison",
