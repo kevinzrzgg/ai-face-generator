@@ -3,7 +3,7 @@ import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, lo
 import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
-import { mergeJsonLdGraph } from "../lib/json-ld-graph";
+import { jsonLdTopNodes, mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
@@ -372,7 +372,20 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       : synchronizedSchema.value,
     origin,
   ), jsonLdCtx);
-  const pageGraph = mergeJsonLdGraph(ownSchema, [faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
+  const pageGraph = mergeJsonLdGraph(ownSchema, [
+    // The plan commits a last-updated date on content pages (prd.md:
+    // 内容页显示最近更新日期): when the copy's own schema has no WebPage of
+    // its own (the pricing page's SoftwareApplication), the graph still
+    // carries one page-level WebPage stamped with the last-checked date, so
+    // the dateModified the visible marker implies is published too.
+    !jsonLdTopNodes(ownSchema).some((node) => {
+      const type = node["@type"];
+      return type === "WebPage" || (Array.isArray(type) && type.includes("WebPage"));
+    }) && lastChecked
+      ? { "@type": "WebPage", "@id": canonical, url: canonical, name: content.h1, dateModified: lastChecked }
+      : null,
+    faqSchema, organizationSchema, websiteSchema, breadcrumbSchema,
+  ]
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
   return (

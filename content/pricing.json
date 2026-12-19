@@ -47,6 +47,7 @@
       "body": "The rows below are the only differences between the plans.",
       "table": {
         "caption": "Plan differences",
+        "lastCheckedAt": "2026-12-19",
         "columns": [
           "Free",
           "Pro",
