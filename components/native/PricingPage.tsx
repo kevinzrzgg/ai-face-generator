@@ -31,16 +31,38 @@ const TIER_FIGURES: Record<
   "pack-50": { amount: "$9", period: "once" },
 };
 
-/** The size row each paid column lists: the HD-export count the tier buys,
- * its price and what one export costs, derived from the approved pricing
- * contract's tiers[] (100/mo at $9, 500/mo at $19, the yearly tiers bill the
- * same monthly quota once a year, the pack sells 50 total for $9 once). */
-const PLAN_ROWS: Record<string, { size: string; price: string; unit: string }> = {
-  pro: { size: "100 HD exports a month", price: "$2 first month, then $9/mo", unit: "$0.09 an HD export" },
-  "pro-annual": { size: "100 HD exports a month", price: "$89 a year", unit: "$0.07 an HD export" },
-  studio: { size: "500 HD exports a month", price: "$19/mo", unit: "$0.04 an HD export" },
-  "studio-annual": { size: "500 HD exports a month", price: "$189 a year", unit: "$0.03 an HD export" },
-  "pack-50": { size: "50 HD exports", price: "$9 once", unit: "$0.18 an HD export" },
+/** The row each paid card leads with: the felt value the approved pricing
+ * contract's conversion_design.felt_value sells, then the HD-export count the
+ * tier buys and its price from the contract's tiers[] (100/mo at $9,
+ * 500/mo at $19, the yearly tiers bill the same monthly quota once a year,
+ * the pack sells 50 total for $9 once). No per-export price: the contract
+ * prices no tier by the export, so the page sells none. */
+const PLAN_ROWS: Record<string, { lead: string; size: string; price: string }> = {
+  pro: {
+    lead: "Sharp 1024x1024 faces in seconds, ready for anything you publish",
+    size: "100 HD exports a month",
+    price: "$2 first month, then $9/mo",
+  },
+  "pro-annual": {
+    lead: "Everything in Pro, billed yearly — two months free versus paying monthly",
+    size: "100 HD exports a month",
+    price: "$89 a year",
+  },
+  studio: {
+    lead: "Five times the faces your campaign needs, exported in batches",
+    size: "500 HD exports a month",
+    price: "$19/mo",
+  },
+  "studio-annual": {
+    lead: "Everything in Studio, billed yearly — two months free versus paying monthly",
+    size: "500 HD exports a month",
+    price: "$189 a year",
+  },
+  "pack-50": {
+    lead: "A batch of HD faces, bought once, yours forever",
+    size: "50 HD exports",
+    price: "$9 once",
+  },
 };
 
 // Sales are on (owner request 2026-12-15 — "要收费，要接登录和支付"): every paid
@@ -72,12 +94,12 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <ul className="ss-plan-options">
             <li>
               <div className="ss-plan-option" data-shipsite-plan-option data-product={id}>
+                <span className="ss-plan-option-lead">{PLAN_ROWS[id]?.lead}</span>
                 <span className="ss-plan-option-size">{PLAN_ROWS[id]?.size}</span>
                 <span className="ss-plan-option-price">
                   {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
                   {fig?.amount} {fig?.period}
                 </span>
-                <span className="ss-plan-option-unit">{PLAN_ROWS[id]?.unit}</span>
               </div>
             </li>
           </ul>
@@ -134,18 +156,16 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <ul className="ss-plan-options">
           <li>
             <label className="ss-plan-option" htmlFor={`billing-${id}-month`} data-billing="month" data-shipsite-plan-option data-product={id}>
+              <span className="ss-plan-option-lead">{PLAN_ROWS[id]?.lead}</span>
               <span className="ss-plan-option-size">{PLAN_ROWS[id]?.size}</span>
-              <span className="ss-plan-option-price">
-                {PLAN_ROWS[id]?.price}
-              </span>
-              <span className="ss-plan-option-unit">{PLAN_ROWS[id]?.unit}</span>
+              <span className="ss-plan-option-price">{PLAN_ROWS[id]?.price}</span>
             </label>
           </li>
           <li>
             <label className="ss-plan-option" htmlFor={`billing-${id}-year`} data-billing="year" data-shipsite-plan-option data-product={`${id}-annual`}>
+              <span className="ss-plan-option-lead">{PLAN_ROWS[`${id}-annual`]?.lead}</span>
               <span className="ss-plan-option-size">{PLAN_ROWS[`${id}-annual`]?.size}</span>
               <span className="ss-plan-option-price">{PLAN_ROWS[`${id}-annual`]?.price}</span>
-              <span className="ss-plan-option-unit">{PLAN_ROWS[`${id}-annual`]?.unit}</span>
             </label>
           </li>
         </ul>
