@@ -35,33 +35,39 @@ const TIER_FIGURES: Record<
  * contract's conversion_design.felt_value sells, then the HD-export count the
  * tier buys and its price from the contract's tiers[] (100/mo at $9,
  * 500/mo at $19, the yearly tiers bill the same monthly quota once a year,
- * the pack sells 50 total for $9 once). No per-export price: the contract
- * prices no tier by the export, so the page sells none. */
-const PLAN_ROWS: Record<string, { lead: string; size: string; price: string }> = {
+ * the pack sells 50 total for $9 once). Each row also states its price per
+ * HD export (the row's price divided by its HD exports) so a buyer can see
+ * the bigger commitment buys each face for less. */
+const PLAN_ROWS: Record<string, { lead: string; size: string; price: string; unit: string }> = {
   pro: {
     lead: "Sharp 1024x1024 faces in seconds, ready for anything you publish",
     size: "100 HD exports a month",
     price: "$2 first month, then $9/mo",
+    unit: "$0.09/HD export",
   },
   "pro-annual": {
     lead: "Everything in Pro, billed yearly — two months free versus paying monthly",
     size: "100 HD exports a month",
     price: "$89 a year",
+    unit: "$0.074/HD export",
   },
   studio: {
     lead: "Five times the faces your campaign needs, exported in batches",
     size: "500 HD exports a month",
     price: "$19/mo",
+    unit: "$0.038/HD export",
   },
   "studio-annual": {
     lead: "Everything in Studio, billed yearly — two months free versus paying monthly",
     size: "500 HD exports a month",
     price: "$189 a year",
+    unit: "$0.032/HD export",
   },
   "pack-50": {
     lead: "A batch of HD faces, bought once, yours forever",
     size: "50 HD exports",
     price: "$9 once",
+    unit: "$0.18/HD export",
   },
 };
 
@@ -100,6 +106,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
                   {fig?.amount} {fig?.period}
                 </span>
+                {PLAN_ROWS[id]?.unit ? <span className="ss-plan-option-unit">{PLAN_ROWS[id].unit}</span> : null}
               </div>
             </li>
           </ul>
@@ -159,6 +166,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               <span className="ss-plan-option-lead">{PLAN_ROWS[id]?.lead}</span>
               <span className="ss-plan-option-size">{PLAN_ROWS[id]?.size}</span>
               <span className="ss-plan-option-price">{PLAN_ROWS[id]?.price}</span>
+              {PLAN_ROWS[id]?.unit ? <span className="ss-plan-option-unit">{PLAN_ROWS[id].unit}</span> : null}
             </label>
           </li>
           <li>
@@ -166,6 +174,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               <span className="ss-plan-option-lead">{PLAN_ROWS[`${id}-annual`]?.lead}</span>
               <span className="ss-plan-option-size">{PLAN_ROWS[`${id}-annual`]?.size}</span>
               <span className="ss-plan-option-price">{PLAN_ROWS[`${id}-annual`]?.price}</span>
+              {PLAN_ROWS[`${id}-annual`]?.unit ? <span className="ss-plan-option-unit">{PLAN_ROWS[`${id}-annual`].unit}</span> : null}
             </label>
           </li>
         </ul>

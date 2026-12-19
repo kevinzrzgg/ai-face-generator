@@ -467,22 +467,26 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 }
 .ss-plan-action { margin-top: auto; }
 .ss-plan-periods { display: flex; gap: 8px; border: none; padding: 0; margin: 0 0 18px; flex-wrap: wrap; }
+/* The billing switch shares the site's control recipe: the unchecked state is
+   the secondary outline, the checked one the primary fill — the same radius
+   and tokens as .ss-primary and the kit's secondary, no pill look of its own. */
 .ss-plan-periods label {
   border: 1px solid var(--line);
-  border-radius: 99px;
+  border-radius: var(--radius-control, var(--radius, 8px));
   padding: 9px 18px;
   font-size: 14.5px;
   color: var(--text-quiet);
   cursor: pointer;
-  background: var(--surface);
+  background: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 .ss-plan-periods label:has(input:checked) {
   border-color: var(--accent);
-  color: var(--text);
-  background: var(--surface-alt);
+  color: var(--on-accent);
+  background: var(--accent);
+  font-weight: 700;
 }
 .ss-plan-periods label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ss-plan-periods input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
@@ -526,6 +530,10 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 .ss-plan-option-size { font-size: 14px; color: var(--text-body); }
 .ss-plan-option-price { font-size: 16px; font-weight: 700; color: var(--text); }
 .ss-plan-option-price s { font-weight: 400; color: var(--text-faint); margin-right: 6px; }
+.ss-plan-option-unit {
+  font-size: 13px;
+  color: var(--text-faint);
+}
 .ss-plan-option-lead { font-size: 14px; font-weight: 600; color: var(--text); }
 .ss-plan-option:not(label) { cursor: default; }
 .ss-plan-billing:has(.ss-card-billing input[value="month"]:checked) .ss-plan-option[data-billing="month"],
