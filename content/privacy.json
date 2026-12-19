@@ -1,48 +1,43 @@
 {
-  "title": "Privacy — AI Face Generator",
-  "description": "What AI Face Generator stores: nothing from the free in-browser tool, your input when you buy a cloud export, and messages you send through the contact form.",
-  "h1": "Privacy",
+  "title": "Privacy Policy – AI Face Generator",
+  "description": "How AI Face Generator handles data: the free tool runs on your device, cloud prompts reach the site's server, payments go through Stripe.",
+  "h1": "Privacy Policy",
   "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "free-tool",
-      "title": "The free tool",
-      "body": "The free tool builds each synthetic face entirely on your device. Your parameters and the finished PNG never leave your browser, and nothing about a free use is recorded. There is no account to create for free use."
+      "id": "collection",
+      "title": "What we collect",
+      "body": "The free face tool runs entirely on your device: your parameters never leave your browser and no image is uploaded. When a paid cloud minute renders a face, the text prompt for that render is sent to this site's server to generate it.",
+      "items": [
+        {
+          "title": "Account data",
+          "body": "If you create an account, we store the email address and password hash needed to sign you in, and your remaining cloud minutes."
+        },
+        {
+          "title": "Payments",
+          "body": "Card details are handled by Stripe and never reach this site's servers."
+        },
+        {
+          "title": "Messages",
+          "body": "What you send through the contact form is kept so it can be answered."
+        }
+      ]
     },
     {
-      "id": "cloud-exports",
-      "title": "Cloud exports",
-      "body": "A cloud HD export is different: to render at 1024×1024, your input is sent to the site's server and to the rendering service. The server keeps a record of the export so your plan's monthly allowance can be counted. Files are not published anywhere."
+      "id": "retention",
+      "title": "How long we keep things",
+      "body": "Account data lasts as long as the account does. Contact messages are kept only as long as needed to handle them. Deletion requests through the contact page are honoured on the data this site actually holds."
     },
     {
-      "id": "contact-messages",
-      "title": "Messages you send",
-      "body": "Messages written through the contact form are kept so the owner can answer them, and for nothing else. They are not added to any mailing list. To have a message deleted, say so in a message through the [contact page](/contact/)."
-    },
-    {
-      "id": "cookies-tracking",
-      "title": "Cookies and tracking",
-      "body": "The site runs no advertising cookies and sells no data. What is stored in your browser, and why, is on the [cookies page](/cookies/)."
-    },
-    {
-      "id": "changes",
-      "title": "Changes",
-      "body": "If this policy changes in a way that matters, the change is dated on this page. The page was last updated on 14 December 2026."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "contact-privacy",
+      "title": "Questions",
+      "body": "Write through the [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Face Generator"
-    }
+    "name": "Privacy Policy – AI Face Generator"
   }
 }

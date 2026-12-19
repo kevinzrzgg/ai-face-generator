@@ -1,25 +1,29 @@
 {
-  "title": "Refund Policy — AI Face Generator",
-  "description": "Refund Policy for AI Face Generator: data practices, commitments, and how to reach the operator.",
+  "title": "Refund Policy – AI Face Generator",
+  "description": "When AI Face Generator refunds: cancel a subscription for the future, or get an unused credit pack refunded within 14 days.",
   "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for AI Face Generator. Practices change only after this page is updated.",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "You can cancel Pro at any time from your account settings, and the plan stays active until the end of the period you paid for. A billing period that has already started is not refunded, because its cloud minutes are available to you from day one. If a charge was made in error, write within 14 days through the [contact page](/contact/) and it will be put right."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "packs",
+      "title": "Credit packs",
+      "body": "A one-time credit pack can be refunded within 14 days of purchase if none of its minutes have been used. Once minutes are used, the pack is not refundable. Pack minutes never expire, so there is no rush to spend them."
+    },
+    {
+      "id": "how",
+      "title": "How a refund is paid",
+      "body": "Refunds go back through Stripe to the card you paid with. It usually shows up within a few business days, depending on your bank."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-14"
+    "name": "Refund Policy – AI Face Generator"
   }
 }

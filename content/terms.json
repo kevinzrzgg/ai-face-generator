@@ -1,53 +1,39 @@
 {
-  "title": "Terms — AI Face Generator",
-  "description": "Terms of use for AI Face Generator: what the faces may be used for, the commercial use license, and what is not permitted.",
-  "h1": "Terms of use",
+  "title": "Terms of Service – AI Face Generator",
+  "description": "The terms of using AI Face Generator: what the tool gives you, what you may do with generated faces, and what is not allowed.",
+  "h1": "Terms of Service",
   "heroText": "",
   "ctas": [],
   "sections": [
     {
       "id": "service",
-      "title": "What the service is",
-      "body": "AI Face Generator makes synthetic faces: images of people who do not exist. The free tool renders on your device; paid plans render higher-resolution images in the cloud. Every face is generated from parameters or a seed and resembles no specific real person."
+      "title": "The service",
+      "body": "AI Face Generator makes synthetic faces that do not depict any real person: a free 256×256 generator running in your browser, and paid cloud minutes that render high-resolution faces from text prompts on the site's server."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "This is a fake face generator, not an identity tool. You may not use its output to misrepresent a real person, to impersonate anyone, or in anything unlawful. You may not resell the output as a dataset or train other systems on it without a separate arrangement."
+      "id": "your-use",
+      "title": "What you may do",
+      "body": "Faces you generate are yours to use, including commercial use, under these terms. You are responsible for how you use them."
     },
     {
-      "id": "commercial-license",
-      "title": "Commercial use license",
-      "body": "Faces you download are yours to use, including in commercial projects — ads, games, publications, design mockups. A commercial use license for cloud exports is part of every paid plan; the free tool's output is for personal and testing use. No attribution is required, and no rights in a real person are transferred because none exists."
+      "id": "not-allowed",
+      "title": "What is not allowed",
+      "body": "Presenting a generated face as an identifiable real person, using outputs to deceive or harass, scraping or reselling the service, and attempting to reproduce a specific real individual's likeness. Accounts used this way can be closed."
     },
     {
-      "id": "ownership",
-      "title": "Your images",
-      "body": "The images you generate are yours. The site keeps no claim over them and does not republish them."
+      "id": "billing-terms",
+      "title": "Plans and billing",
+      "body": "Paid plans are billed through Stripe at the prices shown on the [pricing](/pricing/) page. Subscriptions renew until cancelled; cancellations take effect at the end of the paid period. Refunds follow the [refund policy](/refund/)."
     },
     {
-      "id": "warranty",
-      "title": "No warranty",
-      "body": "The service is provided as is, without a warranty of any particular result. Faces are generated automatically and can look imperfect; that is a property of the tool, not a defect to be claimed."
-    },
-    {
-      "id": "billing",
-      "title": "Billing, cancelling and refunds",
-      "body": "Subscriptions renew automatically at the interval you chose until you cancel. You can cancel at any time in the site's billing portal: the “Manage your plan” button on the [pricing page](/pricing/), which opens the site's billing portal and lists what you are subscribed to. Cancelling stops the next charge; you keep the plan until the end of the period you paid for. Refunds of a mistaken or duplicate charge go through the billing portal or [contact](/contact/); a charge you do not recognise should be raised with the site first, so the owner can resolve and reverse it without a bank dispute."
-    },
-    {
-      "id": "changes",
-      "title": "Changes",
-      "body": "Terms are dated and may change; the version on this page applies. Last updated 14 December 2026. Questions go through the [contact page](/contact/), plan questions to the [pricing page](/pricing/)."
+      "id": "liability",
+      "title": "The service as it is",
+      "body": "The tool is provided without warranty of any particular result. To the extent the law allows, the owner is not liable for losses arising from your use of generated faces."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Face Generator"
-    }
+    "name": "Terms of Service – AI Face Generator"
   }
 }

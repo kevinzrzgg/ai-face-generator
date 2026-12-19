@@ -1,25 +1,34 @@
 {
-  "title": "Cookie Policy — AI Face Generator",
-  "description": "Cookie Policy for AI Face Generator: data practices, commitments, and how to reach the operator.",
+  "title": "Cookie Policy – AI Face Generator",
+  "description": "AI Face Generator uses only the cookies it needs: keeping you signed in and remembering your billing view. No advertising cookies.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for AI Face Generator. Practices change only after this page is updated.",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "which-cookies",
+      "title": "Which cookies this site uses",
+      "body": "Only what the site needs to work:",
+      "items": [
+        {
+          "title": "Session cookies",
+          "body": "Keep you signed in if you have an account, and remember the plan you were checking out."
+        },
+        {
+          "title": "Preference cookies",
+          "body": "Remember the monthly or yearly billing view you last chose on the pricing page."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "no-tracking",
+      "title": "What this site does not use",
+      "body": "No advertising cookies and no cross-site tracking cookies."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-14"
+    "name": "Cookie Policy – AI Face Generator"
   }
 }

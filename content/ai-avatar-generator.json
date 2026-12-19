@@ -1,147 +1,131 @@
 {
-  "title": "AI Avatar Generator — Free, Online, No Watermark",
-  "description": "Create free AI portrait avatars in your browser with gender, age and emotion controls. No sign-up, no watermark — your images never leave your device.",
+  "title": "AI Avatar Generator – Create an Avatar Face Online Free",
+  "description": "Make an avatar face from the AI face generator, set to avatar duty: pick gender, age and expression, get a 256×256 PNG, no sign-up, nothing uploaded.",
   "h1": "AI Avatar Generator",
-  "faqTitle": "Avatar questions, answered",
-  "heroText": "The same on-device face engine, preset for portraits: pick gender, age and expression, generate on your device, and download a free 256×256 PNG with no watermark.",
-  "ctas": [
-    {
-      "label": "See HD plans",
-      "href": "/pricing/"
-    }
-  ],
+  "heroText": "This is the AI face generator preset for avatars: a synthetic face you can use as a profile picture, a game character or a persona, generated on your own device in seconds. Choose gender, age and expression or roll a random seed, then download a PNG. It runs free with no sign-up, and nothing you do here is uploaded anywhere.",
+  "ctas": [],
   "sections": [
     {
-      "id": "generator",
-      "title": "The avatar generator",
-      "body": "This is the same on-device generator that powers our [AI face generator](/), preset here for portrait avatars: a single face, head and shoulders, on a plain background. The gender, age and emotion controls are already set to defaults that work with no adjusting — a young-adult, friendly expression — so you can press generate and get a usable avatar on your first try. Move any slider and the next result follows it. Everything runs on your own device, and the sample below shows exactly the kind of output this preset produces: a fully synthetic portrait you could drop straight into a profile circle."
-    },
-    {
-      "id": "the-offer",
-      "title": "Free, private, yours",
-      "body": "The generator is free and needs no account — open the page and start. Your images are never uploaded: the whole model runs inside your browser, so nothing leaves your device, which you can confirm in your browser's network panel. Downloads carry no watermark."
-    },
-    {
-      "id": "download",
-      "title": "Downloading your avatar",
-      "body": "When you like a result, download it directly as a PNG file. The free download is low-resolution — 256×256 — which is plenty for profile circles, comment avatars and small team badges. If you need the same avatar large enough for print or a hero image, the paid plans on the [pricing page](/pricing/) add high-resolution exports with a commercial use license."
-    },
-    {
-      "id": "use-cases",
-      "title": "Where an AI avatar fits",
-      "body": "A generated portrait solves the same problem in many places. Social profiles: when you'd rather not put your own photo on a public account, an avatar gives you a consistent, presentable face instead of an empty silhouette. Forums and communities: many boards expect an avatar, and a synthetic one sidesteps using a celebrity image or a scraped photo that belongs to someone else. Gaming: use a generated portrait as a character sheet avatar, a forum tag for your guild, or a placeholder until you commission real art. Team and project pages: for internal wikis, beta signups, test accounts and design mockups, avatars fill profile slots without sourcing or licensing real photography. And because every face here is fully synthetic — generated from parameters, not sampled from any photograph — no avatar is a picture of a real, living person. You can tell a client or a platform that the image is machine-made with nothing to attribute or clear."
-    },
-    {
-      "id": "tips",
-      "title": "Choosing parameters that suit a profile photo",
-      "body": "The gender, age and emotion controls do the heavy lifting. A few habits make the result read better as an avatar:",
-      "items": [
+      "id": "how-to",
+      "title": "Make your avatar in three steps",
+      "body": "",
+      "steps": [
         {
-          "title": "Match gender and age to the account",
-          "body": "For a persona you'll keep, pick gender and age settings you can regenerate consistently — note them down, since the same parameters bring you back to a similar look."
+          "title": "Pick the look",
+          "body": "Set gender, age and expression. For an avatar that reads at small sizes, keep the expression neutral or lightly smiling; extreme settings render, but they read oddly at 40 pixels."
         },
         {
-          "title": "Choose a calm, positive emotion",
-          "body": "Slightly friendly or neutral expressions survive small crops best. Extreme emotions look dramatic at full size and unclear at 40 pixels."
+          "title": "Roll until it fits",
+          "body": "Every seed makes a different synthetic face. If the first one is not right, take another — each render takes a second and there is no count on the free tool."
         },
         {
-          "title": "Keep the background simple",
-          "body": "The portrait preset already uses a plain background — keep it that way. Busy backgrounds turn to noise once the image is cropped into a circle."
-        },
-        {
-          "title": "Generate several, then crop-test",
-          "body": "Download two or three candidates and view each at avatar size before committing. The one with the clearest silhouette around the head usually wins."
+          "title": "Download a PNG",
+          "body": "Save the face straight to your device as a PNG file, with no watermark on it. Use it wherever an image is asked for."
         }
       ]
     },
     {
-      "id": "avatar-scenes",
-      "title": "Avatar scenes: gaming, communities and stream covers",
-      "body": "An ai avatar generator earns its keep wherever a personal-looking face is wanted but no real photo fits.",
+      "id": "what-it-is",
+      "title": "What a synthetic avatar is",
+      "body": "The faces here are ai generated faces: nobody's photograph, nobody's likeness. The tool builds a face from parameters and a random seed, so two runs never produce the same person, and no render copies an identifiable real individual. That is what makes them safe as a persona: the avatar is a synthetic face that belongs to whoever generated it.",
       "items": [
         {
-          "title": "Gaming profiles",
-          "body": "Character sheet avatars, guild tags and alt-account portraits: generate until the face matches the character you imagine, then keep the seed so the persona stays consistent across platforms."
+          "title": "Not a real person",
+          "body": "No camera, no upload, no database of people. The output never reproduces an identifiable real individual's likeness."
         },
         {
-          "title": "Communities and forums",
-          "body": "Boards, group chats and beta signups expect a face, and an empty silhouette reads as a throwaway. A generated avatar gives the account a presentable face that belongs to nobody real."
+          "title": "Yours to use",
+          "body": "Per the terms of service, faces you generate may be used commercially — avatars for a channel, a product mascot, a cast of characters."
         },
         {
-          "title": "Stream covers and overlays",
-          "body": "For a stream title card, a thumbnail slot or a chat badge, place the 256×256 PNG in the corner — the portrait preset's plain background keeps the face readable over busy artwork."
+          "title": "Consistent at small sizes",
+          "body": "A 256×256 face stays sharp when a platform shows it at 40×40. That is why this preset exports at exactly that size."
         }
       ]
     },
     {
-      "id": "size-export",
-      "title": "Sizes and export: what 256×256 is for",
-      "body": "The download is a 256×256 PNG with no watermark, and that size is chosen for where avatars actually appear.",
+      "id": "uses",
+      "title": "Where an avatar like this fits",
+      "body": "People use these avatars where a personal picture is the wrong answer:",
       "items": [
         {
-          "title": "Sizes it fits as-is",
-          "body": "Profile circles, comment avatars, chat badges and forum rows: at those sizes a 256×256 source is sharper than it needs to be."
+          "title": "Forum and chat profiles",
+          "body": "A distinct face nobody can reverse-search back to you."
         },
         {
-          "title": "A word on enlarging",
-          "body": "Blowing 256×256 up with an upscaler softens skin and hair, and flat areas show it first. If a slot needs a larger file, prefer a purpose-made large image over a stretched avatar — a sharp small portrait beats a soft big one."
+          "title": "Game and story characters",
+          "body": "Generate a cast quickly and write the personalities around the faces."
         },
         {
-          "title": "Export habits",
-          "body": "Download at the full 256×256 and let the platform shrink it — platforms crop better than you do. Note the seed and settings so you can re-download the identical face later."
+          "title": "Test accounts and mockups",
+          "body": "Fill a design or a staging database with realistic-looking faces instead of grey placeholder circles."
+        },
+        {
+          "title": "Younger faces for characters",
+          "body": "Set the age parameter low for children and teen characters. People searching for an ai baby face generator are doing exactly this: same tool, age turned down."
         }
       ]
     },
     {
-      "id": "generation-example",
-      "title": "A real example: one generation, request and result",
-      "body": "One full pass of this page's tool, drawn by the same on-device engine for this section — the request on the left, the portrait it produced on the right."
-    },
-    {
-      "id": "vs-home",
-      "title": "This page or the main face generator?",
-      "body": "Both pages run the same engine on your device — they are two presets on one tool. This page is the avatar preset, the one tuned for a personal image; the [main generator](/) is the general-purpose preset.",
-      "items": [
-        {
-          "title": "Choose this page when…",
-          "body": "The image stands in for a person: profile circles, community accounts, gaming personas, stream covers. Portrait framing, head and shoulders, plain background, friendly default — a free ai avatar generator for exactly that slot."
-        },
-        {
-          "title": "Choose the main generator when…",
-          "body": "The face fills a generic slot: mockups, placeholder rows, concept frames. Same controls, same 256×256 on-device PNG, framed as a plain portrait rather than an avatar."
-        }
-      ]
-    },
-    {
-      "id": "next-step",
-      "title": "Make your avatar now",
-      "body": "Scroll back to the generator, set the gender, age and emotion you want, and generate your first avatar — it takes one click and the image never leaves your device. If you'd rather have a full-face image than a portrait crop, the [main generator](/) handles that; for high-resolution commercial downloads, see [pricing](/pricing/)."
+      "id": "beyond-256",
+      "title": "Need bigger, or built from words?",
+      "body": "The free tool works from parameters on your device and tops out at 256×256. If you want a high-resolution avatar you describe in words — a hooded ranger, a silver-haired professor — the paid plan renders one from a text prompt on the server, metered in cloud minutes. The [pricing](/pricing/) page lists what it costs; the [home page](/) covers the whole tool."
     }
   ],
   "faq": [
     {
-      "question": "Is it really free?",
-      "answer": "Yes. Generating and downloading avatars costs nothing, there is no account to create, and there is no cap on how many times you generate. Only the high-resolution commercial exports on the pricing page are paid."
+      "question": "Can I use the avatar as my profile picture?",
+      "answer": "Yes. It is a synthetic face with no watermark, generated on your device, and the terms of service allow commercial use. Nothing ties it to a real person."
     },
     {
-      "question": "Is the avatar a picture of a real person?",
-      "answer": "No. The ai avatar maker draws each portrait from parameters — gender, age, expression and seed — with no source photograph behind it, so the face it returns belongs to no real, living person."
+      "question": "Will the same face come back later?",
+      "answer": "Only if you keep the same seed. Each seed renders one specific face; change it and you get a new person. Save the PNG when you find one you like."
     },
     {
-      "question": "What resolution can I download?",
-      "answer": "The free download is a 256×256 PNG without a watermark — sized for profile pictures and small badges. Higher-resolution exports for print and commercial work come with the paid plans."
+      "question": "Do I need an account for the free avatars?",
+      "answer": "No sign up, no email, no count on the free tool. An account only comes into play if you buy a paid plan for high-resolution faces."
     },
     {
-      "question": "I lost an avatar I liked — can I get it back?",
-      "answer": "Yes, if you kept the seed. The download's file name carries it (face-seed-128731-256x256.png), and typing that seed back into the seed box with the same gender, age and emotion draws the identical portrait again. Without the seed, the parameters alone bring you back to a similar look, not the same face."
-    },
-    {
-      "question": "Does making an avatar upload anything from my device?",
-      "answer": "No. The avatar generator runs the model inside your browser; there is no photo to upload and nothing is sent anywhere. You can watch your network panel while you generate — no request leaves the page."
-    },
-    {
-      "question": "Can I use one avatar on several accounts?",
-      "answer": "You can — the face belongs to no one and the PNG is yours to reuse. Keep the seed and settings so every platform shows the same persona. Each platform's own account rules still apply on their side."
+      "question": "Why 256×256 instead of 1024?",
+      "answer": "Because the face is built on your own device in your browser, which keeps it free, instant and private. High-resolution output needs the server, and that is what the paid plan buys."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AI Avatar Generator",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "A free browser tool that generates a synthetic avatar face from gender, age and emotion parameters and downloads it as a PNG."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use the avatar as my profile picture?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is a synthetic face with no watermark, generated on your device, and the terms of service allow commercial use."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account for the free avatars?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No sign up, no email, no count on the free tool. An account only comes into play if you buy a paid plan for high-resolution faces."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

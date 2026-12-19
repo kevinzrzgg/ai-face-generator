@@ -1,15 +1,16 @@
 {
   "available": [
-    "/images/entities/generated-photos-pricing.svg",
-    "/images/entities/faceai-pricing.svg",
-    "/images/entities/tpdne-sale.svg",
-    "/images/entities/fotor-pricing.svg",
-    "/images/entities/cloud-hd-exports.svg",
-    "/images/entities/resolution.svg",
-    "/images/entities/where-the-face-is-made.svg",
-    "/images/entities/watermark.svg",
-    "/images/entities/commercial-use.svg",
-    "/images/entities/exports-expire.svg"
+    "/images/entities/lane-desc.svg",
+    "/images/entities/lane-size.svg",
+    "/images/entities/lane-where.svg",
+    "/images/entities/lane-signin.svg",
+    "/images/entities/lane-watermark.svg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-minutes.svg",
+    "/images/entities/cmp-where.svg",
+    "/images/entities/cmp-size.svg",
+    "/images/entities/cmp-prompt.svg",
+    "/images/entities/cmp-watermark.svg"
   ],
   "missing": []
 }

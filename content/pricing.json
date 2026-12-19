@@ -1,203 +1,149 @@
 {
-  "title": "Pricing — AI Face Generator",
-  "description": "Plans for the cloud side of AI Face Generator: high-resolution face exports with a commercial use license. The free browser tool stays free.",
-  "h1": "AI Face Generator pricing",
-  "heroText": "",
-  "ctas": [],
-  "sections": [
+  "title": "Pricing – AI Face Generator",
+  "description": "Free browser faces with no sign-up, or paid cloud minutes for high-resolution faces from a text prompt. Compare plans, prices and limits before you buy.",
+  "h1": "Pricing",
+  "heroText": "AI Face Generator is free in your browser for as long as you like. The plans below are for the second job: a high-resolution face made from a text description on the site's server. Pick a plan, buy it in a minute, and start describing faces.",
+  "ctas": [
     {
-      "id": "opening",
-      "title": "Plans for real projects",
-      "body": "This page is for anyone who has tried the free AI face generator online and now needs higher-resolution results for work: ads, game characters, mockups, storyboards. The free tool keeps running on your own device with no sign-up and no limit on how often you generate a face. These plans add the cloud side, where a stronger model renders each face at 1024×1024."
-    },
+      "label": "Generate a free face",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "One line per plan; every price below is what the plan renews at after any intro period.",
+      "body": "Every paid plan buys cloud minutes. A cloud minute covers one high-resolution face from a text prompt, rendered on the server and returned as a downloadable PNG.",
       "items": [
         {
           "title": "Free",
-          "body": "The in-browser tool: a face from gender, age and emotion parameters or a random seed, downloaded as a 256×256 PNG with no watermark. No account needed. Portrait presets for profile pictures run on the same engine at the [AI avatar generator](/ai-avatar-generator/)."
+          "body": "$0. As many 256×256 faces as you like, made on your own device, no sign-up, no count."
         },
         {
           "title": "Pro",
-          "body": "100 cloud HD exports a month at 1024×1024, no watermark, commercial use included. The first month runs at the intro price, for new customers, one per customer."
+          "body": "$10 a month. 490 cloud minutes a month, reset each month. The plan for steady, high-resolution work."
         },
         {
           "title": "Pro yearly",
-          "body": "The Pro plan billed once a year — about 18% less than paying monthly."
+          "body": "$8.33 a month, save 17%. Billed $100 yearly. The same 490 cloud minutes a month, twelve months for the price of ten."
         },
         {
-          "title": "Studio",
-          "body": "500 cloud HD exports a month — five times the Pro volume — for teams that publish more."
-        },
-        {
-          "title": "Studio yearly",
-          "body": "One charge covers all twelve months — nothing is due again until the same date next year."
-        },
-        {
-          "title": "50 HD Faces Pack",
-          "body": "50 cloud HD exports at 1024×1024 that never expire. No subscription, no renewal."
+          "title": "Credit pack",
+          "body": "$4.99 once. 120 cloud minutes that never expire. No subscription, for occasional projects."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The rows below are the only differences between the plans.",
+      "body": "One look at where each plan draws its line:",
       "table": {
-        "caption": "Plan differences",
+        "caption": "Free, Pro and the credit pack side by side",
         "columns": [
           "Free",
           "Pro",
-          "Studio",
-          "HD Faces Pack"
+          "Credit pack"
         ],
         "rows": [
           {
             "cells": [
-              "Cloud HD exports",
-              "—",
-              "100 a month",
-              "500 a month",
-              "50 total"
+              "Price",
+              "$0",
+              "$10 a month"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "cmp-price"
           },
           {
             "cells": [
-              "Resolution",
-              "256×256",
-              "1024×1024",
-              "1024×1024",
-              "1024×1024"
+              "Cloud minutes",
+              "none",
+              "490 a month, reset monthly"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "cmp-minutes"
           },
           {
             "cells": [
               "Where the face is made",
-              "Your device",
-              "Cloud",
-              "Cloud",
-              "Cloud"
+              "Your own device",
+              "The site's server"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "cmp-where"
           },
           {
             "cells": [
-              "Watermark",
-              "None",
-              "None",
+              "Face size",
+              "256×256",
+              "High resolution"
+            ],
+            "status": "working",
+            "recordKey": "cmp-size"
+          },
+          {
+            "cells": [
+              "Made from a text prompt",
+              "No",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-prompt"
+          },
+          {
+            "cells": [
+              "Watermark on output",
               "None",
               "None"
             ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Commercial use",
-              "Personal projects",
-              "Included",
-              "Included",
-              "Included"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Exports expire",
-              "Never (device file)",
-              "With the month's reset",
-              "With the month's reset",
-              "Never"
-            ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "cmp-watermark"
           }
         ],
-        "lastCheckedAt": "2026-12-14"
+        "lastCheckedAt": "2026-12-19"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "How billing, cancelling and refunds work."
-    },
-    {
-      "id": "trust",
-      "title": "Checkout you can trust",
-      "body": "Secure checkout · Cancel anytime · Full refund terms on the [refund page](/refund/)."
+      "body": "The short answers on paying, cancelling and refunds. Full terms sit in the [refund policy](/refund/) and [terms of service](/terms/)."
     }
   ],
   "faq": [
     {
-      "question": "How does the first-month intro price work?",
-      "answer": "Once the intro month is over, a monthly plan renews at its regular monthly price, shown on each plan card. Cancel before the renewal date and you pay nothing more."
+      "question": "What exactly is a cloud minute?",
+      "answer": "It is one high-resolution face generated on AI Face Generator's server from a text prompt you write, returned as a PNG. The free tool does not use them: it works on your own device and costs nothing, with no time limit."
     },
     {
-      "question": "Can I cancel my subscription?",
-      "answer": "Yes, any time, from the billing portal on this site: the “Manage your plan” button on this page (it opens the site's billing portal at /api/pay/portal, where you sign in with Google first if you are signed out). The plan stays active to the end of the period you paid for, then cloud exports stop. The free in-browser tool is not affected by a cancellation."
+      "question": "Can I cancel Pro?",
+      "answer": "Yes, anytime, from your account settings. Cancelling keeps your plan active until the end of the period you already paid for, then it stops renewing. No cancellation fee."
     },
     {
-      "question": "Do pack exports expire?",
-      "answer": "No. The 50 HD Faces Pack is a one-time purchase, and its 50 cloud exports never expire. Subscription exports work differently: they reset each month."
+      "question": "Do credit pack minutes expire?",
+      "answer": "No. A pack's 120 minutes stay on your account until you use them, with no monthly reset and no expiry date."
     },
     {
-      "question": "What is the refund policy?",
-      "answer": "Monthly and yearly plans can be cancelled at any time and run to the end of the paid period. A one-time pack is non-refundable once its exports are delivered. A duplicate charge is refunded on request — see the full [refund policy](/refund/)."
+      "question": "How do refunds work?",
+      "answer": "Subscriptions can be cancelled for the future but a period already started is not refunded; a credit pack can be refunded within 14 days if none of its minutes were used. The full rules are in the [refund policy](/refund/)."
     },
     {
-      "question": "Is my payment information safe?",
-      "answer": "Payments are processed by Waffo. Your card details go to Waffo, not to this site, and this site stores no card numbers."
-    },
-    {
-      "question": "Can I use the generated faces commercially?",
-      "answer": "Yes. A cloud export on a paid plan comes with a commercial use license: the image is yours to use in commercial work, as long as the use is lawful and does not misrepresent a real person. The [terms page](/terms/) states this in full."
+      "question": "Who handles the payment?",
+      "answer": "Payments run through Stripe, and your card details go to Stripe, not to this site. You can pay with the cards Stripe supports in your country."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        "name": "AI Face Generator",
-        "applicationCategory": "DesignApplication",
-        "operatingSystem": "Web",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "9.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "89.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "19.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio yearly",
-            "price": "189.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "50 HD Faces Pack",
-            "price": "9.00",
-            "priceCurrency": "USD"
-          }
-        ],
-        "publisher": {
-          "@type": "Organization",
-          "name": "AI Face Generator"
+        "@type": "Product",
+        "name": "AI Face Generator Pro",
+        "description": "Paid plan for AI Face Generator: high-resolution synthetic faces from a text prompt, metered in cloud minutes.",
+        "offers": {
+          "@type": "Offer",
+          "price": "10.00",
+          "priceCurrency": "USD",
+          "category": "subscription"
         }
       },
       {
@@ -205,50 +151,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the first-month intro price work?",
+            "name": "Can I cancel Pro?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Once the intro month is over, a monthly plan renews at its regular monthly price, shown on each plan card. Cancel before the renewal date and you pay nothing more."
+              "text": "Yes, anytime, from your account settings. Cancelling keeps your plan active until the end of the period you already paid for, then it stops renewing."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I cancel my subscription?",
+            "name": "Do credit pack minutes expire?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, any time, from the billing portal on this site: the “Manage your plan” button on this page (it opens the site's billing portal at /api/pay/portal, where you sign in with Google first if you are signed out). The plan stays active to the end of the period you paid for, then cloud exports stop. The free in-browser tool is not affected by a cancellation."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do pack exports expire?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The 50 HD Faces Pack is a one-time purchase, and its 50 cloud exports never expire. Subscription exports work differently: they reset each month."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the refund policy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Monthly and yearly plans can be cancelled at any time and run to the end of the paid period. A one-time pack is non-refundable once its exports are delivered. A duplicate charge is refunded on request."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my payment information safe?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Payments are processed by Waffo. Your card details go to Waffo, not to this site, and this site stores no card numbers."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use the generated faces commercially?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. A cloud export on a paid plan comes with a commercial use license: the image is yours to use in commercial work, as long as the use is lawful and does not misrepresent a real person. The terms page states this in full."
+              "text": "No. A pack's 120 minutes stay on your account until you use them, with no monthly reset and no expiry date."
             }
           }
         ]

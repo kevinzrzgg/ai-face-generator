@@ -1,11 +1,11 @@
 {
   "name": "AI Face Generator",
   "short_name": "AI Face Generator",
-  "description": "Generate a unique AI face in your browser. Set age, gender and emotion, then download a watermark-free PNG. Free, online, no sign-up.",
+  "description": "Generate realistic synthetic faces in your browser from attribute sliders and a random seed. Free, no sign-up, watermark-free PNG download.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#191412",
-  "theme_color": "#191412",
+  "background_color": "#68cdf1",
+  "theme_color": "#68cdf1",
   "icons": [
     {
       "src": "/favicon.svg",
