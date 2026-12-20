@@ -2,6 +2,7 @@
   "title": "AI Avatar Generator — Free, Online, No Watermark",
   "description": "Create free AI portrait avatars in your browser with gender, age and emotion controls. No sign-up, no watermark — your images never leave your device.",
   "h1": "AI Avatar Generator",
+  "lastUpdated": "2026-12-20",
   "faqTitle": "Avatar questions, answered",
   "heroText": "The same on-device face engine, preset for portraits: pick gender, age and expression, generate on your device, and download a free 256×256 PNG with no watermark.",
   "ctas": [
@@ -14,12 +15,12 @@
     {
       "id": "generator",
       "title": "The avatar generator",
-      "body": "The same on-device generator as our [AI face generator](/), preset here for portrait avatars: a single face, head and shoulders, on a plain background. Gender, age and emotion ship at working defaults — a young-adult, friendly expression — so your first press already returns a usable avatar. Move any slider and the next result follows it. Everything runs on your own device; the sample below shows the output: a fully synthetic portrait, ready for a profile circle."
+      "body": "The same on-device generator as our [AI face generator](/), preset here for portrait avatars: a single face, head and shoulders, on a plain background. Gender, age and emotion ship at working defaults — a young-adult, friendly expression — so your first press already returns a usable avatar. Move any slider and the next result follows it. Everything runs on your own device — the face model is compiled for the browser with [ONNX Runtime Web](https://onnxruntime.ai/); the sample below shows the output: a fully synthetic portrait, ready for a profile circle."
     },
     {
       "id": "the-offer",
       "title": "Free, private, yours",
-      "body": "The generator is free and needs no account — open the page and start. Your images are never uploaded: the whole model runs inside your browser, so nothing leaves your device, which you can confirm in your browser's network panel. Downloads carry no watermark."
+      "body": "The generator is free and needs no account — open the page and start. Your images are never uploaded: the whole model runs inside your browser, so nothing leaves your device, which you can confirm in your browser's [network panel](https://developer.mozilla.org/en-US/docs/Tools/Network_Monitor). Downloads carry no watermark."
     },
     {
       "id": "download",
@@ -29,7 +30,25 @@
     {
       "id": "use-cases",
       "title": "Where an AI avatar fits",
-      "body": "A generated portrait solves the same problem in many places. Social profiles: when you'd rather not put your own photo on a public account, an avatar gives you a consistent, presentable face instead of an empty silhouette. Forums and communities: many boards expect an avatar, and a synthetic one sidesteps using a celebrity image or a scraped photo that belongs to someone else. Gaming: use a generated portrait as a character sheet avatar, a forum tag for your guild, or a placeholder until you commission real art. Team and project pages: for internal wikis, beta signups, test accounts and design mockups, avatars fill profile slots without sourcing or licensing real photography. And because every face here is fully synthetic — generated from parameters, not sampled from any photograph — no avatar is a picture of a real, living person. You can tell a client or a platform that the image is machine-made with nothing to attribute or clear."
+      "body": "A generated portrait solves the same problem in many places — and because every face here is fully synthetic, generated from parameters rather than sampled from any photograph, no avatar is a picture of a real, living person. You can tell a client or a platform the image is machine-made with nothing to attribute or clear.",
+      "items": [
+        {
+          "title": "Social profiles",
+          "body": "When you'd rather not put your own photo on a public account, an avatar gives you a consistent, presentable face instead of an empty silhouette."
+        },
+        {
+          "title": "Forums and communities",
+          "body": "Many boards expect an avatar, and a synthetic one sidesteps using a celebrity image or a scraped photo that belongs to someone else."
+        },
+        {
+          "title": "Gaming",
+          "body": "Use a generated portrait as a character sheet avatar, a forum tag for your guild, or a placeholder until you commission real art."
+        },
+        {
+          "title": "Team and project pages",
+          "body": "For internal wikis, beta signups, test accounts and design mockups, avatars fill profile slots without sourcing or licensing real photography."
+        }
+      ]
     },
     {
       "id": "tips",

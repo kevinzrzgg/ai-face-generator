@@ -296,10 +296,20 @@ export default function FaceTool({
               role="img"
               aria-label={cardAria}
               data-empty={shown ? undefined : ""}
+              data-filled={shown ? "" : undefined}
             >
               {shown ? (
                 <img className="ss-result-face" src={shown.dataUrl} width={256} height={256} alt="" />
-              ) : null}
+              ) : (
+                <img
+                  className="ss-result-face ss-result-arrival"
+                  src="/images/faces-plate-motif.png"
+                  width={256}
+                  height={256}
+                  alt=""
+                  aria-hidden="true"
+                />
+              )}
             </div>
             {shown ? (
               <p className="ss-result-plate plate-caption">
