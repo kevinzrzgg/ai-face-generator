@@ -23,7 +23,7 @@
     {
       "id": "generate-free",
       "title": "One click, then regenerate as much as you like",
-      "body": "The model loads on first use — you'll see a progress bar and an estimate of the wait, and after that it stays loaded for the session. Not the face you pictured? Generate again: every run is a different invented person, and there is no limit on regenerating and no account needed at any step. The whole loop is free."
+      "body": "The model loads on first use — you'll see a progress bar and an estimate of the wait, and after that it stays loaded for the session. Not the face you pictured? Generate again: every run is a different invented person, and there is no limit on how many faces you regenerate. The whole loop is free."
     },
     {
       "id": "download",
