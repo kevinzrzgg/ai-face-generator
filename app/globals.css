@@ -35,6 +35,8 @@
   --accent-active: #e4564b;
   --radius-small: 10px;
   --font-body: var(--font);
+  /* the shared reading measure: 45–75 characters a line at every reading size */
+  --ss-measure-text: 680px;
 }
 
 /* ---- base ------------------------------------------------------------ */
@@ -381,11 +383,12 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 .ss-demo-label { font-size: 13px; color: var(--text-faint); }
 .ss-demo-face { display: block; inline-size: 128px; block-size: 128px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
 
-/* One reading measure site-wide: body copy and lists share one width (45–75
-   characters a line); the lead keeps its own (the rhythm rule below), and
-   headings keep the kit's wider head. */
-.ss-flow > p, .ss-flow > ul, .ss-flow > ol { max-inline-size: 52ch; }
-.ss-page-updated { max-inline-size: 52ch; }
+/* One reading measure site-wide: body copy, lists and leads share one width.
+   680px keeps every reading size on the site (15.5–22.5px) inside the 45–75
+   characters-a-line band, so text, leads and FAQ answers all end on one edge;
+   headings keep the kit's wider 880px head. */
+.ss-flow > p, .ss-flow > ul, .ss-flow > ol,
+.ss-lead, .ss-faq-answer, .ss-page-updated { max-inline-size: var(--ss-measure-text); }
 
 /* ---- sections --------------------------------------------------------- */
 .ss-band { background: var(--surface); }
@@ -521,7 +524,7 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 .ss-plan-body { font-size: 14px; line-height: 1.55; color: var(--text-body); margin: 12px 0 0; }
 .ss-plan-tag { font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 0 10px; }
 .ss-plan-column { display: flex; flex-direction: column; gap: 14px; }
-.ss-plan-column-name { font-family: var(--font-display); font-size: 19px; margin: 0; }
+.ss-plan-column-name { font-family: var(--font-display); font-size: 19px; margin: 0; max-inline-size: var(--ss-lead); }
 .ss-plan-set { display: flex; flex-direction: column; gap: 14px; }
 .ss-plan-set .ss-plan { padding: 24px; }
 .ss-plan-note { font-size: 13.5px; color: var(--text-faint); margin: 2px 0 0; grid-column: 1 / -1; }
@@ -678,8 +681,11 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
    head's edge sat 36px in (x=156) where every section's container starts
    at the feature edge (x=120). */
 .ss-page-head > .ss-container { inline-size: auto; margin-inline: 0; }
-.ss-page-title { font-size: clamp(34px, 4.5vw, 54px); line-height: 1.08; margin: 0; }
-.ss-page-lead { color: var(--text-quiet); max-width: 62ch; margin: 14px 0 0; font-size: 16px; line-height: 1.6; }
+/* The page title shares the one heading measure the sections' heads use
+   (the kit's 880px --ss-lead): uncapped, it spanned the whole feature line
+   and the page's headings ended at two different right edges. */
+.ss-page-title { font-size: clamp(34px, 4.5vw, 54px); line-height: 1.08; margin: 0; max-inline-size: var(--ss-lead); }
+.ss-page-lead { color: var(--text-quiet); max-inline-size: 52ch; margin: 14px 0 0; font-size: 16px; line-height: 1.6; }
 .ss-contact-row {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -742,8 +748,7 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 /* Balanced headings and leads: no orphan last line under a wide first one. */
 h1, h2, h3, h4, .ss-page-lead, .ss-hero-lead, .ss-hero-hint, .ss-lead { text-wrap: balance; }
 p, li, figcaption, dd { text-wrap: pretty; }
-/* A lead stays a readable measure (~60 characters), not the kit's 880px head. */
-.ss-lead { max-width: 56ch; }
+/* The lead joins the shared reading measure (see the block at the flow rules). */
 /* Titled points: the title sits on its text, so a list item reads as one
    paragraph instead of two loosely spaced lines. */
 .ss-point { gap: 6px; }
