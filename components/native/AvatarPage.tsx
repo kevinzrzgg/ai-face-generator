@@ -36,7 +36,13 @@ export default function AvatarPage({ content, config }: NativeRouteProps) {
             <p className="ss-hero-hint">Pick gender, age and expression, press Generate — the 256×256 PNG downloads straight from your browser.</p>
           </div>
           <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} variant="avatar" /></div>
-          <div className="ss-hero-intro"><p>{page.heroText}</p></div>
+          <div className="ss-hero-intro">
+            <p>{page.heroText}</p>
+            <p>
+              Want an infant's face instead? The{" "}
+              <a href="/ai-baby-face-generator/">AI baby face generator</a> runs this same engine preset for baby faces.
+            </p>
+          </div>
         </section>
         {sections.map((section) => {
           const items = (section.items ?? []) as ItemLike[];

@@ -1,0 +1,67 @@
+{
+  "title": "AI Baby Face Generator — Free, Online, No Sign-Up",
+  "description": "Generate a cute AI baby face in your browser — no upload, no sign-up. Pick gender, age and expression, then download a watermark-free 256x256 PNG.",
+  "h1": "AI Baby Face Generator",
+  "heroText": "The same on-device face engine as the rest of this site, preset for baby faces: pick gender, age and expression, press generate, and a fully invented baby face appears right in your browser — nothing to upload, no account to make.",
+  "ctas": [
+    {
+      "label": "See HD plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "The baby face generator",
+      "body": "This page is a preset on the same on-device generator that powers the whole site — not a separate tool. The trait controls come set for an infant face: young age, soft expression, so your first press already returns a plausible baby. Move any control and the next result follows it, exactly like on the [AI avatar generator](/ai-avatar-generator/). Everything runs inside your browser; the sample beside the tool shows real output so you know what to expect before you generate."
+    },
+    {
+      "id": "no-upload",
+      "title": "No parent photos, no uploads",
+      "body": "Nothing is ever uploaded here, and no parent photos are analyzed. The tool does not blend two faces or predict what your child will look like — it draws each baby face from random noise shaped by the gender, age and expression controls, the same way it builds every other face on this site. Because the whole model runs on your own device, there is no photo to send anywhere and nothing that could leak."
+    },
+    {
+      "id": "generate-free",
+      "title": "One click, then regenerate as much as you like",
+      "body": "Press generate and a baby face appears. On first use the model loads first — you'll see a progress bar and an estimate of the wait, and after that it stays loaded for the session. Not the face you pictured? Generate again: every run is a different invented person, and there is no limit on regenerating and no account needed at any step. The whole loop is free."
+    },
+    {
+      "id": "download",
+      "title": "Downloading your baby face",
+      "body": "When a result makes you smile, download it as a PNG at 256×256 with no watermark — the same download the main tool gives, verified before release. That size suits profile pictures, chat stickers, baby-shower invitations and game character slots. It is a low-resolution file for personal fun and prototypes; if you need the same face large and licensed for commercial work, the paid plans on the [pricing page](/pricing/) add high-resolution commercial downloads."
+    },
+    {
+      "id": "what-it-is",
+      "title": "What the face is — and isn't",
+      "body": "Honesty first, because this page invites a hopeful question. The face you generate is a synthetic image of an invented person: it is not a prediction of your real future child, and it is not any existing person. Every output carries the site's synthetic disclosure, plus an invisible watermark as a guardrail against misuse. Enjoy the cute result for what it is — a made-up face shaped by your settings."
+    },
+    {
+      "id": "this-or-avatar",
+      "title": "Baby face or avatar generator?",
+      "body": "Both pages run the same engine on your device — they are two presets on one tool. Use this page when you want an infant's face for a fun reveal, a card, a game character or a mockup. Use the [avatar generator](/ai-avatar-generator/) when you want an adult or teen portrait for a profile picture. Same controls, same free download, different starting point."
+    },
+    {
+      "id": "next-step",
+      "title": "Generate your baby face now",
+      "body": "Scroll back to the generator at the top of the page, adjust gender, age and expression if the preset isn't quite what you imagine, and press generate. Keep regenerating until one wins you over — each face is free, private and belongs to nobody real."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the baby face generator free?",
+      "answer": "Yes. Generating in your browser and downloading the result cost nothing, with no cap on how many faces you generate. Only the high-resolution commercial exports on the pricing page are paid."
+    },
+    {
+      "question": "Do I need an account or sign-up?",
+      "answer": "No. There is no account, no email and no sign-up anywhere in the flow — open the page, generate, download."
+    },
+    {
+      "question": "How realistic are the baby faces?",
+      "answer": "Realistic enough to read as a photo of a baby at a glance, but they are parameter-shaped synthetic faces — invented people drawn from noise and your settings, not photographs and not anyone real."
+    },
+    {
+      "question": "Can I use the image commercially?",
+      "answer": "The free download is low-resolution and meant for personal use — fun, gifts, prototypes. For commercial work you want the paid tier on the [pricing page](/pricing/), which adds high-resolution downloads with a commercial use license."
+    }
+  ]
+}

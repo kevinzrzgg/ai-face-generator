@@ -218,6 +218,17 @@
       "navLabel": "AI Avatar Generator",
       "lastModified": "2026-12-15",
       "canonical": "/ai-avatar-generator/"
+    },
+    {
+      "path": "/ai-baby-face-generator/",
+      "contentKey": "ai-baby-face-generator",
+      "role": "tool_variant",
+      "title": "AI Baby Face Generator — Free, Online, No Sign-Up",
+      "description": "Generate a cute AI baby face in your browser — no upload, no sign-up. Pick gender, age and expression, then download a watermark-free 256x256 PNG.",
+      "index": true,
+      "navLabel": "Baby face generator",
+      "lastModified": "2026-12-20",
+      "canonical": "/ai-baby-face-generator/"
     }
   ],
   "nav": [
@@ -228,6 +239,10 @@
     {
       "label": "AI Avatar Generator",
       "href": "/ai-avatar-generator/"
+    },
+    {
+      "label": "Baby face generator",
+      "href": "/ai-baby-face-generator/"
     },
     {
       "label": "Pricing",
