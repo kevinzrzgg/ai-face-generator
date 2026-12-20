@@ -52,16 +52,20 @@ export async function planResponse(request, env) {
       batch_max: t.batch_max ?? 0,
     };
   }
-  return jsonResponse({
+  const body = {
     tier,
     paid: tier !== "free",
     hd_allowance_monthly: allowance,
     hd_remaining: hdRemaining,
     batch_max: def.batch_max ?? 0,
     limits: { hd_export_monthly: allowance, batch_max: def.batch_max ?? 0 },
-    used: { hd_export_month: used, period },
     plans,
-  });
+  };
+  // A cookie-free visitor gets only the free plan and the public limits; the
+  // per-user usage row (buyer identity's private grants) waits for a verified
+  // session and never appears in an anonymous response.
+  if (user) body.used = { hd_export_month: used, period };
+  return jsonResponse(body);
 }
 
 // Shipsite reads this on the live site to count the owner's revenue by the

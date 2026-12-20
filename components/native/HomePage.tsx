@@ -240,12 +240,17 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           const steps = (section.steps ?? []) as StepLike[];
           const items = (section.items ?? []) as ItemLike[];
           const table = section.table as unknown as TableLike | undefined;
+          // The plainlist sections read as a bare half-width prose column
+          // otherwise; their own figure sits beside the text in the kit's
+          // aside half instead of trailing under it.
+          const aside = PLAINLIST_SECTIONS.has(section.id) ? (FIGURES[section.id] ?? null) : null;
           return (
             <Section
               key={section.id}
               id={section.id}
               title={section.title}
               lead={section.body}
+              aside={aside}
               band={BANDED_SECTIONS.has(section.id)}
             >
               {section.steps ? (
@@ -280,7 +285,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 )
               ) : null}
               {table ? <HomeTable table={table} t={t} /> : null}
-              {FIGURES[section.id] ?? null}
+              {aside ? null : (FIGURES[section.id] ?? null)}
             </Section>
           );
         })}
