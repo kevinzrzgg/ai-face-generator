@@ -19,7 +19,7 @@
     {
       "id": "tool-explainer",
       "title": "What this face generator does",
-      "body": "This face ai generator makes a 256x256 ai generated face of a person who does not exist. You set gender, age range and emotion, or press for a random seed and let the tool decide. Every face is drawn on your own device, and the download is a standard PNG file.",
+      "body": "This AI face generator makes a 256x256 ai generated face of a person who does not exist. You set gender, age range and emotion, or press for a random seed and let the tool decide. Every face is drawn on your own device, and the download is a standard PNG file.",
       "items": [
         {
           "title": "Parameter control",
@@ -38,7 +38,7 @@
     {
       "id": "how-it-works",
       "title": "How to make a face",
-      "body": "Three steps, no account, nothing to install.",
+      "body": "Three steps, no account, nothing to install — this AI face generator runs entirely in your browser.",
       "steps": [
         {
           "title": "Choose the parameters",
@@ -57,7 +57,7 @@
     {
       "id": "samples",
       "title": "What the faces look like",
-      "body": "Every face is invented from scratch, so no two generations share a person.",
+      "body": "Every face this AI face generator invents comes from scratch, so no two generations share a person.",
       "items": [
         {
           "title": "A full range of ages",
@@ -99,7 +99,7 @@
     {
       "id": "random-mode",
       "title": "One press, one stranger",
-      "body": "The random face generator is this tool with the decisions left to chance, and it sits at the top of this page. Press Random and the tool rolls a seed for you, stamps it into the seed box and draws a complete stranger in seconds — no settings to work out first, and the 256×256 PNG still downloads straight from your own device."
+      "body": "The random face generator is this AI face generator with the decisions left to chance, and it sits at the top of this page. Press Random and the tool rolls a seed for you, stamps it into the seed box and draws a complete stranger in seconds — no settings to work out first, and the 256×256 PNG still downloads straight from your own device."
     },
     {
       "id": "random-seed",
@@ -137,12 +137,12 @@
     {
       "id": "vs-library",
       "title": "A library ships photos; we invent on the spot",
-      "body": "A static face library serves pre-rendered photos from a fixed catalog: you pick from what the vendor shot, thousands of other customers pick from the same shelf, and the catalog only grows when the vendor re-releases it. This generator invents each face the moment you land on its seed — the seed space is the catalog, every press is a person nobody has browsed before, and the face is drawn on your own device rather than fetched from someone's server."
+      "body": "A static face library serves pre-rendered photos from a fixed catalog: you pick from what the vendor shot, thousands of other customers pick from the same shelf, and the catalog only grows when the vendor re-releases it. This AI face generator invents each face the moment you land on its seed — the seed space is the catalog, every press is a person nobody has browsed before, and the face is drawn on your own device rather than fetched from someone's server."
     },
     {
       "id": "privacy",
       "title": "Your device does the work",
-      "body": "The free face runs entirely on your own device, and the file it makes never leaves your browser — nothing is uploaded. The optional HD download in the paid plans runs on a stronger cloud model instead, and that one does send your input to our server. The [privacy policy](/privacy/) lists every category of data the site handles and how long each one is kept.",
+      "body": "The free face this AI face generator draws runs entirely on your own device, and the file it makes never leaves your browser — nothing is uploaded. The optional HD download in the paid plans runs on a stronger cloud model instead, and that one does send your input to our server. The [privacy policy](/privacy/) lists every category of data the site handles and how long each one is kept.",
       "items": [
         {
           "title": "No account needed",
@@ -274,7 +274,7 @@
     {
       "id": "hd-plans",
       "title": "When you need HD",
-      "body": "The free generator stays at 256x256, drawn on your device. When a project needs higher resolution, the paid plans add a stronger cloud model that produces 1024x1024 faces with commercial-use licensing. Prices, plan sizes and the first-month offer are all listed on the [pricing page](/pricing/).",
+      "body": "The free AI face generator stays at 256x256, drawn on your device. When a project needs higher resolution, the paid plans add a stronger cloud model that produces 1024x1024 faces with commercial-use licensing. Prices, plan sizes and the first-month offer are all listed on the [pricing page](/pricing/).",
       "items": [
         {
           "title": "Monthly and yearly plans",

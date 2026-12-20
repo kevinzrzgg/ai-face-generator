@@ -3,7 +3,12 @@ import { Section, Closing } from "../Layout";
 import { renderInline } from "@/lib/rich-text";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-export type LegalSection = { id: string; title: string; body?: string };
+export type LegalSection = {
+  id: string;
+  title: string;
+  body?: string;
+  items?: { title?: string; body?: string }[];
+};
 
 /** The reading body the four legal pages share: one compact heading line,
  * the policy's sections in copy order, then the page's one closing action
@@ -32,7 +37,17 @@ export function LegalBody({
       </section>
       {sections.map((section, index) => (
         <Section key={section.id} id={section.id} title={section.title}>
-          <p>{renderInline(section.body ?? "", `${section.id}-${index}`)}</p>
+          {section.body ? <p>{renderInline(section.body ?? "", `${section.id}-${index}`)}</p> : null}
+          {section.items?.length ? (
+            <ul className="ss-doc-items">
+              {section.items.map((item, i) => (
+                <li key={i}>
+                  {item.title ? <strong>{item.title}: </strong> : null}
+                  {renderInline(item.body ?? "", `${section.id}-item-${i}`)}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </Section>
       ))}
       <Closing

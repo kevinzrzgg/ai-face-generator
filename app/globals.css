@@ -285,6 +285,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
   background: #c9a189;
 }
 .ss-result-card[data-filled]::after { content: none; }
+.ss-result-card[data-empty]::after { content: none; }
 .ss-result-face {
   position: absolute;
   inset: 0;
@@ -380,14 +381,16 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 .ss-demo-label { font-size: 13px; color: var(--text-faint); }
 .ss-demo-face { display: block; inline-size: 128px; block-size: 128px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
 
-/* One reading measure: body copy edges align with the headings above them. */
-.ss-flow > p, .ss-flow > ul, .ss-flow > ol { max-inline-size: var(--ss-lead); }
+/* One reading measure site-wide: body copy and lists share one width (45–75
+   characters a line); the lead keeps its own (the rhythm rule below), and
+   headings keep the kit's wider head. */
+.ss-flow > p, .ss-flow > ul, .ss-flow > ol { max-inline-size: 52ch; }
+.ss-page-updated { max-inline-size: 52ch; }
 
 /* ---- sections --------------------------------------------------------- */
 .ss-band { background: var(--surface); }
 .ss-head h2 { margin: 0; }
-.ss-lead { color: var(--text-quiet); max-inline-size: var(--ss-measure, 72ch); }
-.ss-flow > p { max-inline-size: min(80ch, 45rem); }
+.ss-lead { color: var(--text-quiet); }
 .ss-flow { display: flex; flex-direction: column; gap: 14px; }
 .ss-flow p { color: var(--text-body); margin: 0; }
 .ss-flow a { color: var(--accent); }
@@ -740,7 +743,7 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 h1, h2, h3, h4, .ss-page-lead, .ss-hero-lead, .ss-hero-hint, .ss-lead { text-wrap: balance; }
 p, li, figcaption, dd { text-wrap: pretty; }
 /* A lead stays a readable measure (~60 characters), not the kit's 880px head. */
-.ss-lead { max-width: 62ch; }
+.ss-lead { max-width: 56ch; }
 /* Titled points: the title sits on its text, so a list item reads as one
    paragraph instead of two loosely spaced lines. */
 .ss-point { gap: 6px; }

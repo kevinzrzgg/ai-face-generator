@@ -1,1 +1,18 @@
-{}
+{
+  "/images/faces-plate-motif.png": {
+    "width": 512,
+    "height": 512,
+    "variants": [
+      {
+        "src": "/images/derived/faces-plate-motif.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/faces-plate-motif.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}
