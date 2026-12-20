@@ -740,9 +740,13 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 20px 32px;
 }
-.ss-plainlist .ss-point-title { margin-bottom: 2px; }
+.ss-plainlist .ss-point-title { margin-bottom: 2px; line-height: 1.3; }
 .ss-plainlist .ss-point-title + .ss-plainlist-text { margin-top: 0; }
-.ss-plainlist-text { display: block; color: var(--text-body); font-size: 15.5px; line-height: 1.6; }
+.ss-plainlist li { line-height: 1.45; }
+.ss-plainlist-text { display: block; color: var(--text-body); font-size: 15.5px; line-height: 1.5; }
+/* Legal-page item lists: each long point is its own argument, so consecutive
+   items get a spacing-scale gap instead of sitting flush at 0px. */
+.ss-doc-items li + li { margin-block-start: 0.5em; }
 
 /* ---- shared reading rhythm ------------------------------------------- */
 /* Balanced headings and leads: no orphan last line under a wide first one. */

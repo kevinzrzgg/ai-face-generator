@@ -19,6 +19,18 @@ export default function BabyFacePage({ content, config }: NativeRouteProps) {
   const page = sanitizePageContent(content);
   const t = uiStringsFor(config.language);
   const hdHref = page.ctas.find((cta) => cta.href.includes("pricing"))?.href ?? "/pricing/";
+  // The strategy commits this page to showing when its content was last
+  // checked; the date comes from the page's own content, not the build day.
+  const raw = content as Record<string, unknown>;
+  const lastUpdated = typeof raw.lastUpdated === "string" ? raw.lastUpdated : null;
+  const lastUpdatedLabel = lastUpdated
+    ? new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : null;
   // The closing back to the tool renders last, after the FAQ, so the page ends
   // with the way back to the generator rather than with the question list.
   const closing = page.sections.find((section) => section.id === "next-step");
@@ -31,6 +43,11 @@ export default function BabyFacePage({ content, config }: NativeRouteProps) {
         <section className="ss-hero" id="baby-tool">
           <div className="ss-hero-head">
             <h1>{page.h1}</h1>
+            {lastUpdatedLabel ? (
+              <p className="ss-table-note ss-page-updated">
+                Last updated: <time dateTime={lastUpdated ?? undefined}>{lastUpdatedLabel}</time>
+              </p>
+            ) : null}
             <p className="ss-hero-hint">Pick gender, age and expression, press Generate — a 256×256 PNG downloads straight from your browser.</p>
           </div>
           <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} variant="baby" /></div>
