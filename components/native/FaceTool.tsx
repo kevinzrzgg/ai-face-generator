@@ -231,10 +231,13 @@ export default function FaceTool({
                 aria-describedby={seedError ? "face-seed-error" : "face-seed-hint"}
               />
             </div>
-            <button type="button" className="ss-primary" data-tool-primary data-jtbd-action onClick={onGenerate} disabled={state === "working"}>
+            {/* A press during the staged working window must never be a dead
+                click: run() already clearTimers() and resets stage/progress,
+                and the engine is deterministic, so the press restarts the run. */}
+            <button type="button" className="ss-primary" data-tool-primary data-jtbd-action onClick={onGenerate}>
               {state === "success" ? t.toolGenerateAgain : t.toolGenerate}
             </button>
-            <button type="button" className="ss-secondary" onClick={onRandom} disabled={state === "working"}>
+            <button type="button" className="ss-secondary" onClick={onRandom}>
               {t.toolRandomSeed}
             </button>
           </div>

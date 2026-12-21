@@ -112,7 +112,7 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 }
 .ss-brand:hover { color: var(--text); }
 .ss-brand-mark { display: inline-flex; }
-.ss-header-nav { display: flex; align-items: center; gap: 26px; }
+.ss-header-nav { gap: 26px; }
 .ss-header-nav a {
   color: var(--text-quiet);
   text-decoration: none;
