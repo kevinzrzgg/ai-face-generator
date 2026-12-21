@@ -113,8 +113,8 @@
     },
     {
       "id": "generation-example",
-      "title": "A real example: one generation, request and result",
-      "body": "One full pass of this page's tool, drawn by the same on-device engine for this section — the request on the left, the portrait it produced on the right."
+      "title": "A real example: one generation, from square to profile circle",
+      "body": "One full pass of this page's tool, drawn by the same on-device engine for this section — the square portrait it produced, the parts a profile-picture circle keeps, and the circular avatar the crop leaves behind."
     },
     {
       "id": "vs-home",
