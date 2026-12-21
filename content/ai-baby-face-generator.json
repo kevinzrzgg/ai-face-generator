@@ -1,7 +1,7 @@
 {
   "title": "AI Baby Face Generator — Free, Online, No Sign-Up",
-  "description": "Generate a cute AI baby face in your browser — no upload, no sign-up. Pick gender, age and expression, then download a watermark-free 256x256 PNG.",
-  "lastUpdated": "2026-12-20",
+  "description": "A baby preset on the same on-device face engine as the rest of this site: pick gender, age and expression, generate a 256×256 PNG instantly in your browser, regenerate endlessly and download it directly.",
+  "lastUpdated": "2026-12-21",
   "h1": "AI Baby Face Generator",
   "heroText": "The same on-device face engine as the rest of this site, preset for baby faces: pick gender, age and expression, press generate, and a fully invented baby face appears right in your browser — nothing to upload, no account to make.",
   "ctas": [
@@ -42,6 +42,101 @@
       "body": "Both pages run the same engine on your device — they are two presets on one tool. Use this page when you want an infant's face for a fun reveal, a card, a game character or a mockup. Use the [avatar generator](/ai-avatar-generator/) when you want an adult or teen portrait for a profile picture. Same controls, same free download, different starting point."
     },
     {
+      "id": "baby-params",
+      "title": "Dial the parameters toward a more baby-like face: gender, age, expression, seed",
+      "body": "The preset starts young and soft, but every control moves the next face further toward — or away from — a newborn look. Age is the strongest one: the youngest setting rounds the proportions out, with fuller cheeks, bigger-looking eyes and a smaller chin. Gender reshapes hair, jawline and features without touching the age. Expression sets the mood the face reads as, and a soft smile sits most naturally on an infant face. The seed is the face's identity: the same seed with the same settings always rebuilds the exact same face, so it is worth noting the number of a keeper.",
+      "items": [
+        {
+          "title": "Gender",
+          "body": "Reshapes hair, jawline and features while the age stays put. Switch it freely to compare; each switch invents a new person."
+        },
+        {
+          "title": "Age",
+          "body": "The strongest control. The youngest setting gives the roundest proportions; slide up a notch or two for a toddler look."
+        },
+        {
+          "title": "Expression",
+          "body": "Chooses the mood the face reads as. A soft smile, sleep and mild surprise all sit naturally on an infant face."
+        },
+        {
+          "title": "Seed",
+          "body": "The face's identity. Same seed, same settings, same face — note the number so you can rebuild a keeper or spawn its close cousins."
+        }
+      ]
+    },
+    {
+      "id": "mobile-browser",
+      "title": "Use it in your phone browser — no app to install",
+      "body": "There is no AI baby face generator app to download: the whole tool runs on this page, in the browser you already have. The engine loads once — with a progress bar and an honest wait estimate — and after that every face is drawn on your own device, so nothing is sent anywhere and the loop stays instant. It works in iOS Safari and Android Chrome alike; the controls sit within thumb's reach and the result appears beside them, and the download saves a PNG straight to your phone. If you want it handy, add the page to your home screen — that's a bookmark, not an app: it takes no storage space and always opens the current version."
+    },
+    {
+      "id": "couple",
+      "title": "How couples can play with it — honest note first",
+      "body": "An AI baby face generator couple game is a favourite party idea, so let's be honest about what any tool can and cannot do here: no generator can predict what your child will look like, and this one does not try. What it gives a couple is a fast, free way to invent a family of made-up faces together and argue happily about the winner. Each face is a synthetic character drawn from the settings — a prop for the conversation, never a forecast.",
+      "items": [
+        {
+          "title": "Same settings, two players",
+          "body": "Both of you dial the same gender, age and expression, then take turns pressing generate. Agree the rules — most cheeks, best hair — and let the seeds decide."
+        },
+        {
+          "title": "Guess the seed",
+          "body": "One partner finds a face they love and keeps only the seed secret; the other dials the settings and regenerates until they land close. Hints allowed."
+        },
+        {
+          "title": "Announce the winner",
+          "body": "Download the champion as a PNG and drop it into a group chat, a game night slide or a mock baby-shower card — with the honest caption that the guest of honour doesn't exist."
+        }
+      ]
+    },
+    {
+      "id": "from-parents",
+      "title": "About “predict a baby from the parents' photos”: what it can and can't do",
+      "body": "A lot of AI baby face generator from parents searches land on tools that ask you to upload two photos and promise a picture of your future child. What those tools actually do is morph two faces into a plausible average — a fun mash-up, not genetics. Such a blend cannot know which of your genes combine, what the eye colour does, or which grandparent the nose comes from, so the honest framing is: it can make a cute picture, it cannot make a prediction. This page takes a different road and asks for no photos at all. Each face is drawn from parameters on your own device, so there is nothing to upload, nothing to leak, and no likeness of you, your partner or your family anywhere in the result. If what you want is the fun of a “your baby” reveal, generate here and treat the output as a made-up character — which is exactly what it is."
+    },
+    {
+      "id": "use-cases",
+      "title": "What people make with the faces: invitations, stickers, avatars, game characters",
+      "body": "A free 256×256 PNG covers more than one joke. These are the four uses the page is built around — each one is a straight download from the tool, no editing needed, and every face belongs to nobody real, so nothing you publish borrows a living person's likeness.",
+      "items": [
+        {
+          "title": "Party invitations",
+          "body": "Drop the PNG into a digital baby-shower-style invite or an e-card — the running gag being that the guest of honour doesn't exist yet. Square images paste cleanly into invitation makers."
+        },
+        {
+          "title": "Stickers",
+          "body": "Chat sticker makers ask for a square PNG; the download already is one. Trim nothing, resize nothing — generate, download, upload to your sticker set."
+        },
+        {
+          "title": "Avatars",
+          "body": "A profile picture for a forum, a throwaway account or a game handle: a friendly face nobody real owns, regenerated until it fits the vibe."
+        },
+        {
+          "title": "Game characters",
+          "body": "NPCs, heirs in a dynasty save, tokens for a tabletop campaign. Because the seed rebuilds the same face on demand, you can note a character's seed in your notes and re-summon them next session."
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "Size: where 256×256 is enough — and what to do when it isn't",
+      "body": "The download is a square PNG at 256×256, and for screens that is a working size: profile slots, chat stickers, embeds in cards and messaging apps all display it crisp, because that is roughly the pixel size they render at. What upscaling can't fix: enlarging the file only interpolates — it spreads the same pixels over more space, and the face goes soft. If you need the face large, don't stretch the free file; generate it fresh at high resolution instead. The paid HD route on the [pricing page](/pricing/) renders from the same engine at 1024×1024 and more, with a commercial license — the honest way to get the same face onto a poster.",
+      "items": [
+        {
+          "title": "256×256 fits",
+          "body": "Profile pictures, chat stickers, invitation inserts, board-game tokens, thumbnails — anything displayed at a few hundred pixels on a screen."
+        },
+        {
+          "title": "Needs more pixels",
+          "body": "Print, posters, full-width page heroes. Use the HD route rather than upscaling, so the detail is generated instead of interpolated."
+        }
+      ]
+    },
+    {
+      "id": "vs-photo-blend",
+      "title": "How this differs from photo-blend baby apps",
+      "body": "The app-store category this page gets compared with is the photo-blend baby app: you upload both parents' photos, it morphs them and shows the result behind a watermark, an ad or a paid plan before you can save it. The differences run deeper than the price of a save. A photo-blend app needs your camera roll — two real people's biometric images — and sends them to its servers to process; this tool asks for no photos at all, and its engine never leaves your device, so there is nothing of yours anywhere but your own browser. A photo-blend result is marketed as a prediction of your child; this page states plainly that every face is an invented person, and each download carries the site's synthetic disclosure. And the loop here stays free: generate, regenerate and download the watermark-free PNG as many times as you like — the paid tier exists only for high-resolution commercial work on the [pricing page](/pricing/), not for the fun itself."
+    },
+    {
       "id": "next-step",
       "title": "Generate your baby face now",
       "body": "Scroll back to the generator at the top of the page, adjust gender, age and expression if the preset isn't quite what you imagine, and press generate. Keep regenerating until one wins you over — each face is free, private and belongs to nobody real."
@@ -63,6 +158,26 @@
     {
       "question": "Can I use the image commercially?",
       "answer": "The free download is low-resolution and meant for personal use — fun, gifts, prototypes. For commercial work you want the paid tier on the [pricing page](/pricing/), which adds high-resolution downloads with a commercial use license."
+    },
+    {
+      "question": "Is there an AI baby face generator app I can install?",
+      "answer": "No, and you don't need one: the tool runs entirely on this page in your phone or desktop browser, on your own device. Add the page to your home screen if you want it one tap away — that's a bookmark, not an app, and it always opens the current version with nothing stored on your phone."
+    },
+    {
+      "question": "Can couples play with it together?",
+      "answer": "Yes — it makes a good two-player game. Both of you dial the same gender, age and expression and take turns generating, or one keeps a favourite face's seed secret and the other tries to land close to it. The honest part to agree on first: every face is invented from settings, so it's a fun prop for the conversation, never a prediction of your future child."
+    },
+    {
+      "question": "Can it predict my baby from two parents' photos?",
+      "answer": "No. This tool takes no photos and makes no predictions — it draws each face from parameters so there is nothing of yours to upload or leak. Tools that blend two parent photos produce a plausible-looking morph of two faces, not a genetic forecast; enjoy those for what they are, or enjoy this page's invented faces without sending anyone's photo anywhere."
+    },
+    {
+      "question": "What size is the download, and can I get it bigger?",
+      "answer": "The free download is a 256×256 PNG, which is the natural size for avatars, chat stickers and card inserts on a screen. Upscaling only softens it, so for print or large formats generate the same face fresh at high resolution — the paid HD route on the [pricing page](/pricing/) renders at 1024×1024 and above with a commercial license."
+    },
+    {
+      "question": "Do the same settings always give the same face?",
+      "answer": "Yes, when the seed matches. The seed is the face's identity: the same seed with the same gender, age and expression rebuilds the exact same face every time, which is how you can reproduce a keeper, share its recipe with a partner in the couple game, or re-summon a game character next session."
     }
   ]
 }

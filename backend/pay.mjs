@@ -15,12 +15,12 @@ import {
 } from "./waffo.mjs";
 
 export const TIERS = {
-  free: { label: "Free", hd_allowance_monthly: 0, batch_max: 0 },
-  pro: { label: "Pro", hd_allowance_monthly: 100, batch_max: 1 },
-  "pro-annual": { label: "Pro yearly", hd_allowance_monthly: 100, batch_max: 1 },
-  studio: { label: "Studio", hd_allowance_monthly: 500, batch_max: 1 },
-  "studio-annual": { label: "Studio yearly", hd_allowance_monthly: 500, batch_max: 1 },
-  "pack-50": { label: "50 HD Faces Pack", hd_allowance_monthly: 0, hd_credits: 50, batch_max: 1 },
+  free: { label: "Free", hd_allowance_monthly: 0, batch_max: 0, commercial_license: false, priority_lane: false },
+  pro: { label: "Pro", hd_allowance_monthly: 100, batch_max: 1, commercial_license: true, priority_lane: true, includes_free: true },
+  "pro-annual": { label: "Pro yearly", hd_allowance_monthly: 100, batch_max: 1, commercial_license: true, priority_lane: true, includes_free: true, includes_plan: "pro", billing_period: "annual", months_free: 2 },
+  studio: { label: "Studio", hd_allowance_monthly: 500, batch_max: 1, commercial_license: true, priority_lane: true, includes_plan: "pro", includes_free: true },
+  "studio-annual": { label: "Studio yearly", hd_allowance_monthly: 500, batch_max: 1, commercial_license: true, priority_lane: true, includes_plan: "studio", includes_free: true, billing_period: "annual", months_free: 2 },
+  "pack-50": { label: "50 HD Faces Pack", hd_allowance_monthly: 0, hd_credits: 50, batch_max: 1, commercial_license: true, priority_lane: true, one_time: true, subscription: false },
 };
 
 export async function usageCount(env, userId, period, metric = "hd_export") {
@@ -50,6 +50,14 @@ export async function planResponse(request, env) {
       hd_export_monthly: t.hd_allowance_monthly ?? 0,
       hd_credits: t.hd_credits ?? 0,
       batch_max: t.batch_max ?? 0,
+      commercial_license: t.commercial_license ?? false,
+      priority_lane: t.priority_lane ?? false,
+      includes_free: t.includes_free ?? false,
+      ...(t.includes_plan ? { includes_plan: t.includes_plan } : {}),
+      ...(t.billing_period ? { billing_period: t.billing_period } : {}),
+      ...(t.months_free != null ? { months_free: t.months_free } : {}),
+      ...(t.one_time != null ? { one_time: t.one_time } : {}),
+      ...(t.subscription != null ? { subscription: t.subscription } : {}),
     };
   }
   const body = {

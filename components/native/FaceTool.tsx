@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
+import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 import {
   fileNameFor,
   parseSeed,
@@ -137,6 +138,9 @@ export default function FaceTool({
       try {
         const face = renderFace({ gender: params?.gender ?? gender, age: params?.age ?? age, emotion: params?.emotion ?? emotion, seed });
         setResult(face);
+        // The offer card below appears with this result at the export moment;
+        // report it here with the where the funnel's mark cannot carry.
+        track("paywall_shown", { where: "download", moment: "export", offer_id: "pro-intro" });
         setProgress(100);
         setState("success");
       } catch {
@@ -352,6 +356,21 @@ export default function FaceTool({
                 {t.toolHdLineText}{" "}
                 <a href={hdHref}>{t.toolHdLink}</a>
               </p>
+            ) : null}
+            {result ? (
+              <OfferCard
+                moment="export"
+                offer={{
+                  id: "pro-intro",
+                  tierId: "pro",
+                  button: t.paywallExportButton,
+                  terms: t.paywallExportTerms,
+                  href: "/api/pay/checkout?plan=pro",
+                }}
+                title={t.paywallExportTitle}
+                bullets={[t.paywallExportBulletHd, t.paywallExportBulletLicense, t.paywallExportBulletPriority]}
+                workaround={t.paywallExportWorkaround}
+              />
             ) : null}
             {result ? (
               <p className="ss-result-data-line" data-tool-output>{resultJson}</p>

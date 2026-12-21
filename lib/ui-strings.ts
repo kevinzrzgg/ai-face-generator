@@ -74,6 +74,18 @@ const primary = {
   toolHdLink: "See the HD export plans",
   toolDataSummary: "Result data",
 
+  // ---- Export-moment paywall (conversion_design.paywall.moment = "export"):
+  // the offer sits beside the download button, where the visitor just felt the
+  // result, and the free path it names still works. Prices match the pricing
+  // page's Pro card ($2 first month, then $9/month) — never a different amount.
+  paywallExportTitle: "Want a bigger face for print or ads?",
+  paywallExportBulletHd: "1024×1024 HD download, no watermark",
+  paywallExportBulletLicense: "Commercial license for every face you download",
+  paywallExportBulletPriority: "Priority lane over the free on-device route",
+  paywallExportButton: "Get HD faces — $2 first month",
+  paywallExportTerms: "then $9/month",
+  paywallExportWorkaround: "The 256×256 PNG above stays free and watermark-free.",
+
   // ---- Working state ----
   toolWorkingLabel: "Drawing your face…",
   toolProgressLabel: "Generating face",
