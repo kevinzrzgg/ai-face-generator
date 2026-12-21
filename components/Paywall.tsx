@@ -200,6 +200,19 @@ const look = {
   dismiss: { boxSizing: "border-box", width: "100%", minHeight: "44px", padding: "10px 16px", border: "1px solid var(--line, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", fontWeight: 600, cursor: "pointer" },
 } satisfies Record<string, CSSProperties>;
 
+/** The tool foot's tighter card: same look, smaller paddings and type, so the
+    whole tool loop (inputs, start, result, its controls, download, offer)
+    keeps inside one 1440x900 screen after a run (P4). */
+const compactLook = {
+  ...look,
+  card: { ...look.card, gap: "8px", padding: "14px 16px" },
+  title: { ...look.title, fontSize: "1rem" },
+  list: { ...look.list, gap: "2px" },
+  button: { ...look.button, minHeight: "46px", padding: "10px 14px", fontSize: "1rem" },
+  terms: { ...look.terms, fontSize: "0.75rem" },
+  aside: { ...look.aside, fontSize: "0.75rem" },
+} satisfies Record<string, CSSProperties>;
+
 const fill = (share: number): CSSProperties => ({ display: "block", height: "100%", width: `${Math.max(4, Math.min(100, Math.round(share * 100)))}%`, background: "var(--accent, currentColor)", borderRadius: "999px" });
 
 /** The heading id a card inside a BottomSheet uses, so the sheet is named by the card's own title. */
@@ -212,16 +225,16 @@ function useTitleId(): string {
 
 type HeadingLevel = 2 | 3 | 4;
 
-function Title({ level, id, children }: { level: HeadingLevel; id: string; children: ReactNode }) {
+function Title({ level, id, children, styles = look.title }: { level: HeadingLevel; id: string; children: ReactNode; styles?: CSSProperties }) {
   const Tag = (`h${level}` as "h2" | "h3" | "h4");
-  return <Tag id={id} style={look.title}>{children}</Tag>;
+  return <Tag id={id} style={styles}>{children}</Tag>;
 }
 
-function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+function Checkout({ moment, offer, marks, styles = look }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; styles?: typeof look }) {
   return (
     <>
-      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
-      {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={styles.button}>{offer.button}</a>
+      {offer.terms ? <p style={styles.terms}>{offer.terms}</p> : null}
     </>
   );
 }
@@ -239,20 +252,23 @@ export type OfferCardProps = Marks & {
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
   headingLevel?: HeadingLevel;
+  /** The tool foot's tighter card (smaller paddings and type), so the loop fits one desktop screen. */
+  compact?: boolean;
 };
 
-export function OfferCard({ moment = "result", offer: source, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer: source, title, bullets, workaround, headingLevel = 3, compact = false, ...marks }: OfferCardProps) {
   const offer = checkoutOffer(source);
   const mine = useMomentSlot(moment, marks.experiment, !!offer && !!title?.trim());
   const titleId = useTitleId();
   if (!mine || !offer) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
+  const s = compact ? compactLook : look;
   return (
-    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
-      <Title level={headingLevel} id={titleId}>{title}</Title>
-      {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
-      <Checkout moment={moment} offer={offer} marks={marks} />
-      {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
+    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={s.card}>
+      <Title level={headingLevel} id={titleId} styles={s.title}>{title}</Title>
+      {shown.length ? <ul style={s.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
+      <Checkout moment={moment} offer={offer} marks={marks} styles={s} />
+      {workaround?.trim() ? <p style={s.aside}>{workaround}</p> : null}
     </section>
   );
 }

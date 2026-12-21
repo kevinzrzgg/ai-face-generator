@@ -161,15 +161,20 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 /* the tool: one left alignment for everything inside it */
 .ss-tool {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-areas: "body result foot";
   gap: 26px;
   padding: 24px;
   border: 1px solid var(--line);
   text-align: left;
 }
-.ss-tool-body { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.ss-tool-body { display: flex; flex-direction: column; gap: 18px; min-width: 0; grid-area: body; }
+.ss-tool-foot { display: flex; flex-direction: column; gap: 12px; min-width: 0; grid-area: foot; }
+.ss-result { grid-area: result; }
 .ss-tool-part { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.ss-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+/* stacked in the tool's narrow input column; the contact form's own
+   .ss-form-grid rule (later in this file) re-grids its fields in two */
+.ss-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .ss-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .ss-field-label { font-size: 13.5px; color: var(--text-quiet); }
 .ss-field-control {
@@ -604,7 +609,11 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 
 /* ---- responsive -------------------------------------------------------- */
 @media (max-width: 900px) {
-  .ss-tool { grid-template-columns: 1fr; gap: 22px; }
+  .ss-tool {
+    grid-template-columns: 1fr;
+    grid-template-areas: "body" "result" "foot";
+    gap: 22px;
+  }
   .ss-fields { grid-template-columns: 1fr; }
   .ss-hero-head h1 { font-size: 34px; }
   .ss-result { min-height: 280px; }

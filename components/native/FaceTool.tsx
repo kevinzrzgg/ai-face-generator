@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
+import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 import {
   fileNameFor,
   parseSeed,
@@ -137,6 +138,9 @@ export default function FaceTool({
       try {
         const face = renderFace({ gender: params?.gender ?? gender, age: params?.age ?? age, emotion: params?.emotion ?? emotion, seed });
         setResult(face);
+        // The offer card below appears with this result at the export moment;
+        // report it here with the where the funnel's mark cannot carry.
+        track("paywall_shown", { where: "download", moment: "export", offer_id: "pro-intro" });
         setProgress(100);
         setState("success");
       } catch {
@@ -353,18 +357,36 @@ export default function FaceTool({
                 <a href={hdHref}>{t.toolHdLink}</a>
               </p>
             ) : null}
-            {result ? (
-              <p className="ss-result-data-line" data-tool-output>{resultJson}</p>
-            ) : null}
-            {result ? (
-              <details className="ss-result-data">
-                <summary>{t.toolDataSummary}</summary>
-                <pre>{JSON.stringify({ image: fileNameFor(result.seed), seed: result.seed, width: result.width, height: result.height }, null, 2)}</pre>
-              </details>
-            ) : null}
           </>
         ) : null}
       </div>
+      {/* P4: the intro offer and the result data sit in the tool's own foot
+          column (the empty half of the left column after a run), so the loop
+          — inputs, start, result, its controls, download/share — stays inside
+          one 1440x900 screen; on a phone the foot reads last, in use order. */}
+      {result && state !== "working" && state !== "error" ? (
+        <div className="ss-tool-foot">
+          <OfferCard
+            moment="export"
+            compact
+            offer={{
+              id: "pro-intro",
+              tierId: "pro",
+              button: t.paywallExportButton,
+              terms: t.paywallExportTerms,
+              href: "/api/pay/checkout?plan=pro",
+            }}
+            title={t.paywallExportTitle}
+            bullets={[t.paywallExportBulletHd, t.paywallExportBulletLicense, t.paywallExportBulletPriority]}
+            workaround={t.paywallExportWorkaround}
+          />
+          <p className="ss-result-data-line" data-tool-output>{resultJson}</p>
+          <details className="ss-result-data">
+            <summary>{t.toolDataSummary}</summary>
+            <pre>{JSON.stringify({ image: fileNameFor(result.seed), seed: result.seed, width: result.width, height: result.height }, null, 2)}</pre>
+          </details>
+        </div>
+      ) : null}
     </section>
   );
 }
