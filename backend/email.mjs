@@ -2,11 +2,12 @@
 // mail, receipts) goes through the owner's approved email service, reached
 // at the contract-declared EMAIL_API_URL (owner request orq_r1mfekat1p:
 // https://api.resend.com). The credential is the contract-declared
-// RESEND_API_KEY (EMAIL_API_KEY stays accepted as the generic alternative),
-// sent as Bearer auth; the sender address is the contract-declared
-// EMAIL_FROM_ADDRESS. The module names no provider host itself: the endpoint
-// is whatever EMAIL_API_URL value the owner binds, and when it carries no
-// path (a bare host like https://api.resend.com) the send path "/emails"
+// RESEND_API_KEY, sent as Bearer auth; the sender address is the
+// contract-declared EMAIL_FROM_ADDRESS (hello@aifacegenerator.org). Only
+// these three contract-approved secret names are read — no other name is
+// accepted. The endpoint is whatever EMAIL_API_URL value is bound (its
+// approved value is https://api.resend.com), and when it carries no path
+// (a bare host like https://api.resend.com) the send path "/emails"
 // (the path the contract's external_hosts entry registers) is added.
 //
 // Until EMAIL_API_URL, the send key and EMAIL_FROM_ADDRESS are all bound on
@@ -30,12 +31,9 @@ export function emailReady(env) {
   return Boolean(env && env.EMAIL_API_URL && emailKey(env) && env.EMAIL_FROM_ADDRESS);
 }
 
-// The contract-declared name wins; EMAIL_API_KEY remains the generic
-// alternative for a different provider value the owner may bind later.
+// Only the contract-declared credential name is accepted.
 function emailKey(env) {
-  const resend = String(env?.RESEND_API_KEY ?? "").trim();
-  if (resend) return resend;
-  return String(env?.EMAIL_API_KEY ?? "").trim();
+  return String(env?.RESEND_API_KEY ?? "").trim();
 }
 
 // One endpoint from the owner's EMAIL_API_URL: a full URL is used as bound;
@@ -49,7 +47,7 @@ function emailEndpoint(rawUrl) {
 
 /**
  * Send one message: POST the endpoint derived from env.EMAIL_API_URL with
- * Authorization: Bearer (env.RESEND_API_KEY or env.EMAIL_API_KEY) and a JSON
+ * Authorization: Bearer (env.RESEND_API_KEY) and a JSON
  * body of { from: env.EMAIL_FROM_ADDRESS, to, subject, text, html?, reply_to? }.
  * Answers { ok: true, status } on the provider's 2xx and the 400/502/503
  * shapes below on everything else; never throws to the caller.
