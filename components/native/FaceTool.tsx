@@ -357,13 +357,28 @@ export default function FaceTool({
                 <a href={hdHref}>{t.toolHdLink}</a>
               </p>
             ) : null}
+            {/* The result data (and its expandable detail) belongs with the
+                result, directly after its download control: on a phone the
+                tool then reads inputs → start → result → controls → download
+                → data, with nothing long between. */}
+            {result ? (
+              <>
+                <p className="ss-result-data-line" data-tool-output>{resultJson}</p>
+                <details className="ss-result-data">
+                  <summary>{t.toolDataSummary}</summary>
+                  <pre>{JSON.stringify({ image: fileNameFor(result.seed), seed: result.seed, width: result.width, height: result.height }, null, 2)}</pre>
+                </details>
+              </>
+            ) : null}
           </>
         ) : null}
       </div>
-      {/* P4: the intro offer and the result data sit in the tool's own foot
-          column (the empty half of the left column after a run), so the loop
-          — inputs, start, result, its controls, download/share — stays inside
-          one 1440x900 screen; on a phone the foot reads last, in use order. */}
+      {/* P4: the intro offer sits in the tool's own foot column (the empty
+          half of the left column after a run), so the loop — inputs, start,
+          result, its controls, download/share — stays inside one 1440x900
+          screen; the result data lives in the result part above, so on a
+          phone the order reads start → result → controls → download → data,
+          with only the offer card after it. */}
       {result && state !== "working" && state !== "error" ? (
         <div className="ss-tool-foot">
           <OfferCard
@@ -380,11 +395,6 @@ export default function FaceTool({
             bullets={[t.paywallExportBulletHd, t.paywallExportBulletLicense, t.paywallExportBulletPriority]}
             workaround={t.paywallExportWorkaround}
           />
-          <p className="ss-result-data-line" data-tool-output>{resultJson}</p>
-          <details className="ss-result-data">
-            <summary>{t.toolDataSummary}</summary>
-            <pre>{JSON.stringify({ image: fileNameFor(result.seed), seed: result.seed, width: result.width, height: result.height }, null, 2)}</pre>
-          </details>
         </div>
       ) : null}
     </section>
