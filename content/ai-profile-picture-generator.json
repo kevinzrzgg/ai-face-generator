@@ -1,0 +1,83 @@
+{
+  "title": "AI Profile Picture Generator — Free, Online, No Sign-Up",
+  "description": "Generate a profile-ready AI face in your browser: pick gender, age and expression, then download a watermark-free PNG. No photo upload, no sign-up.",
+  "h1": "AI Profile Picture Generator",
+  "heroText": "Generate a realistic face for your profile slot: pick gender, age and expression — or leave them random — and the generator produces a portrait of a person who does not exist, ready to download. It runs entirely in your browser; there is nothing to install.",
+  "ctas": [
+    {
+      "label": "See HD plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "The profile picture generator",
+      "body": "This is the same on-device generator as our [AI face generator](/), preset here for profile pictures: a realistic head-and-shoulders face that reads well in a profile circle. Gender, age and expression ship at working defaults, so your first press already returns a usable picture. Every face is fully synthetic — generated from parameters, not sampled from any photograph — and the sample below is real output from this page's tool: a profile-ready portrait of somebody who isn't real."
+    },
+    {
+      "id": "profiles-not-avatars",
+      "title": "Profile pictures, not avatars",
+      "body": "This page and the [AI avatar generator](/ai-avatar-generator/) run on the same engine with different defaults. That page is tuned for stylized avatars — a designed look for accounts and communities. This page keeps the output realistic: a synthetic face that could pass as a photograph, for the slot where a real headshot would otherwise go — work profiles, team pages, test accounts, placeholders. If you need a stylized avatar instead, the avatar preset is the better door; if you need a believable face, generate it right here."
+    },
+    {
+      "id": "controls",
+      "title": "What the controls change",
+      "body": "Three controls shape the output, and each one demonstrably changes the next face: gender sets the presentation, age moves the face along the years, expression sets the mood. Leaving all three on random draws a new combination every time. Whatever the settings, each generated picture carries a small synthetic disclosure and an invisible watermark marking it as machine-made — that marking is part of the generator, not an option."
+    },
+    {
+      "id": "examples",
+      "title": "Profile-ready examples",
+      "body": "Real output from this preset, across the range the controls cover — each one framed as it would sit in a profile slot:",
+      "items": [
+        {
+          "title": "Young adult, smiling",
+          "body": "The friendly default: a warm, approachable face for social accounts and team pages where a little warmth helps."
+        },
+        {
+          "title": "Older adult, neutral",
+          "body": "A composed, senior face for professional-looking slots — advisory bios, executive placeholders, credible test accounts."
+        },
+        {
+          "title": "Random draw",
+          "body": "No parameters chosen: whatever the generator draws next. Useful when you want to browse faces rather than steer them."
+        }
+      ]
+    },
+    {
+      "id": "download",
+      "title": "Downloading your picture",
+      "body": "When a face fits the slot, download it as a PNG with no watermark on the image — free, no account needed. The free download is 256×256, which is what profile circles, comment rows and most avatars display anyway. If the slot needs a larger file or a commercial license, the paid tiers on the [pricing page](/pricing/) add high-resolution exports — this page's free download doesn't promise HD, so if that's the requirement, pricing is where it lives."
+    },
+    {
+      "id": "limits",
+      "title": "What to expect, honestly",
+      "body": "Three things worth knowing before you start:",
+      "items": [
+        {
+          "title": "The first load fetches the model",
+          "body": "Nothing is installed, but the first generation waits while your browser downloads the face model. That happens once; after it's cached, the generator starts immediately."
+        },
+        {
+          "title": "Generation shows progress, not a stopwatch",
+          "body": "The free tier runs on your own device, and the page shows progress while it works. We don't promise a speed — the wait is part of the free tool, and the page stays usable while you wait."
+        },
+        {
+          "title": "Synthetic means synthetic",
+          "body": "Every face here belongs to nobody real. Don't present one as a photograph of an actual person, and don't use these pictures to impersonate anyone."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "Generate your profile picture now",
+      "body": "Scroll back to the generator, set gender, age and expression — or leave them random — and press generate. Your first profile picture is one click away, and it never leaves your device."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get the same face again later?",
+      "answer": "Every press of generate produces a new face, but if you find one you want to keep as a consistent persona, note the parameter settings — regenerating with the same settings brings you back to a similar look."
+    }
+  ]
+}
