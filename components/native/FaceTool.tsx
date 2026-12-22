@@ -85,8 +85,8 @@ export default function FaceTool({
 }: {
   strings: UiStrings;
   hdHref: string;
-  /** A preset of the same engine: "avatar" starts at a young-adult, friendly portrait; "baby" at the youngest face with a soft expression. */
-  variant?: "avatar" | "baby";
+  /** A preset of the same engine: "avatar" and "profile" start at a young-adult, friendly portrait (the profile preset is the realistic face for a profile slot); "baby" at the youngest face with a soft expression. */
+  variant?: "avatar" | "baby" | "profile";
 }) {
   const presetEmotion: Emotion = variant ? "happy" : "neutral";
   const [gender, setGender] = useState<Gender>("female");

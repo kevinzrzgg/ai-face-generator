@@ -119,7 +119,7 @@
     {
       "id": "vs-home",
       "title": "This page or the main face generator?",
-      "body": "Both pages run the same engine on your device — they are two presets on one tool. This page is the avatar preset, the one tuned for a personal image; the [main generator](/) is the general-purpose preset. For an infant's or toddler's face, the [AI baby face generator](/ai-baby-face-generator/) is the preset tuned to the youngest ages.",
+      "body": "Both pages run the same engine on your device — they are two presets on one tool. This page is the avatar preset, the one tuned for a personal image; the [main generator](/) is the general-purpose preset. For an infant's or toddler's face, the [AI baby face generator](/ai-baby-face-generator/) is the preset tuned to the youngest ages. For a realistic profile photo, try the [AI profile picture generator](/ai-profile-picture-generator/).",
       "items": [
         {
           "title": "Choose this page when…",

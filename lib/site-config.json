@@ -229,6 +229,17 @@
       "navLabel": "Baby face generator",
       "lastModified": "2026-12-20",
       "canonical": "/ai-baby-face-generator/"
+    },
+    {
+      "path": "/ai-profile-picture-generator/",
+      "contentKey": "ai-profile-picture-generator",
+      "role": "tool_variant",
+      "title": "AI Profile Picture Generator — Free, Online, No Sign-Up",
+      "description": "Generate a profile-ready AI face in your browser: pick gender, age and expression, then download a watermark-free PNG. No photo upload, no sign-up.",
+      "index": true,
+      "navLabel": "Profile Pic Generator",
+      "lastModified": "2026-12-22",
+      "canonical": "/ai-profile-picture-generator/"
     }
   ],
   "nav": [
@@ -243,6 +254,10 @@
     {
       "label": "Baby face generator",
       "href": "/ai-baby-face-generator/"
+    },
+    {
+      "label": "Profile Pic Generator",
+      "href": "/ai-profile-picture-generator/"
     },
     {
       "label": "Pricing",
