@@ -134,7 +134,21 @@
     {
       "id": "vs-photo-blend",
       "title": "How this differs from photo-blend baby apps",
-      "body": "The app-store category this page gets compared with is the photo-blend baby app: you upload both parents' photos, it morphs them and shows the result behind a watermark, an ad or a paid plan before you can save it. The differences run deeper than the price of a save. A photo-blend app needs your camera roll — two real people's biometric images — and sends them to its servers to process; this tool asks for no photos at all, and its engine never leaves your device, so there is nothing of yours anywhere but your own browser. A photo-blend result is marketed as a prediction of your child; this page states plainly that every face is an invented person, and each download carries the site's synthetic disclosure. And the loop here stays free: generate, regenerate and download the watermark-free PNG as many times as you like — the paid tier exists only for high-resolution commercial work on the [pricing page](/pricing/), not for the fun itself."
+      "body": "The app-store category this page gets compared with is the photo-blend baby app: you upload both parents' photos, it morphs them and shows the result behind a watermark, an ad or a paid plan before you can save it. The differences run deeper than the price of a save.",
+      "items": [
+        {
+          "title": "Photos vs. no photos",
+          "body": "A photo-blend app needs your camera roll — two real people's biometric images — and sends them to its servers to process; this tool asks for no photos at all, and its engine never leaves your device, so there is nothing of yours anywhere but your own browser."
+        },
+        {
+          "title": "Prediction vs. invention",
+          "body": "A photo-blend result is marketed as a prediction of your child; this page states plainly that every face is an invented person, and each download carries the site's synthetic disclosure."
+        },
+        {
+          "title": "Paywalled saves vs. a free loop",
+          "body": "And the loop here stays free: generate, regenerate and download the watermark-free PNG as many times as you like — the paid tier exists only for high-resolution commercial work on the [pricing page](/pricing/), not for the fun itself."
+        }
+      ]
     },
     {
       "id": "next-step",
