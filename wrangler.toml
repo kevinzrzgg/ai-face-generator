@@ -34,9 +34,9 @@ SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 # 2026-12-18: secret_names gain RESEND_API_KEY, EMAIL_API_URL and
 # EMAIL_FROM_ADDRESS; external_hosts gains api.resend.com, the email send
 # path only): EMAIL_API_URL is the owner's own send endpoint value (their
-# chosen Resend URL), the send key is RESEND_API_KEY (the contract-declared
-# name) or EMAIL_API_KEY (the generic alternative emailReady() also accepts);
-# until both are set emailReady() is false, so
+# chosen Resend URL, https://api.resend.com), the send key is RESEND_API_KEY
+# (the contract-declared name — the only key name emailReady() accepts);
+# until all three are set emailReady() is false, so
 # backend/email.mjs answers 503 email_provider_not_configured and contacts no
 # external service. api.waffo.ai stays checkout/portal only — it is never a
 # mail sender.
