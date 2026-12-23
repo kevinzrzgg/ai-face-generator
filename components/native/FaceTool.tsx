@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
-import { OfferCard, type PaywallOffer } from "@/components/Paywall";
+import { OfferCard } from "@/components/Paywall";
 import {
   fileNameFor,
   parseSeed,
@@ -98,6 +98,7 @@ export default function FaceTool({
   const [stage, setStage] = useState(0);
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<FaceResult | null>(null);
+  const [offerMoment, setOfferMoment] = useState<"result" | "export">("result");
   const [sample, setSample] = useState<FaceResult | null>(null);
   const [renderError, setRenderError] = useState<string | null>(null);
   const [useTag, setUseTag] = useState<string | null>(null);
@@ -138,9 +139,7 @@ export default function FaceTool({
       try {
         const face = renderFace({ gender: params?.gender ?? gender, age: params?.age ?? age, emotion: params?.emotion ?? emotion, seed });
         setResult(face);
-        // The offer card below appears with this result at the export moment;
-        // report it here with the where the funnel's mark cannot carry.
-        track("paywall_shown", { where: "download", moment: "export", offer_id: "pro-intro" });
+        setOfferMoment("result");
         setProgress(100);
         setState("success");
       } catch {
@@ -346,7 +345,10 @@ export default function FaceTool({
                 {/* The kit's a[download] watcher reports "export" only after a
                     deferred window, which a visitor who leaves right after the
                     click loses; report it the moment the press happens. */}
-                <a className="ss-secondary" href={result.dataUrl} download={fileNameFor(result.seed)} aria-label={t.toolDownloadAria} onClick={() => track("export", { format: "png" })}>
+                <a className="ss-secondary" href={result.dataUrl} download={fileNameFor(result.seed)} aria-label={t.toolDownloadAria} onClick={() => {
+                  setOfferMoment("export");
+                  track("export", { format: "png" });
+                }}>
                   {t.toolDownload}
                 </a>
               </div>
@@ -382,8 +384,9 @@ export default function FaceTool({
       {result && state !== "working" && state !== "error" ? (
         <div className="ss-tool-foot">
           <OfferCard
-            moment="export"
-            compact
+            key={offerMoment}
+            moment={offerMoment}
+            compact={offerMoment === "export"}
             offer={{
               id: "pro-intro",
               tierId: "pro",
