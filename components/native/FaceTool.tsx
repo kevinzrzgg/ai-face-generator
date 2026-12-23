@@ -99,6 +99,17 @@ export default function FaceTool({
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<FaceResult | null>(null);
   const [offerMoment, setOfferMoment] = useState<"result" | "export">("result");
+  // The result-moment offer card is a once-per-browser-session ask (inspection
+  // chg_ux_cc84689cab13667a: two JP users hit the paywall after every
+  // generation): it shows on the first result of the session only. The
+  // export-moment card (the download press) is unchanged and always shows.
+  const [offerCardShown, setOfferCardShown] = useState<boolean>(() => {
+    try {
+      return window.sessionStorage.getItem("aiface_result_offer_seen") === "1";
+    } catch {
+      return false;
+    }
+  });
   const [sample, setSample] = useState<FaceResult | null>(null);
   const [renderError, setRenderError] = useState<string | null>(null);
   const [useTag, setUseTag] = useState<string | null>(null);
@@ -183,6 +194,36 @@ export default function FaceTool({
     setSeedText(String(seed));
     run(seed);
   }, [run]);
+
+  // chg_ux_cc84689cab13667a: the result plate is a dead click today; when a
+  // real result is showing (never the labelled sample), pressing it downloads
+  // that face exactly like the Download PNG link beside it.
+  const downloadResult = useCallback(() => {
+    if (!result) return;
+    const anchor = document.createElement("a");
+    anchor.href = result.dataUrl;
+    anchor.download = fileNameFor(result.seed);
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setOfferMoment("export");
+    track("export", { format: "png" });
+  }, [result]);
+
+  // The result-moment offer card shows once per browser session: the moment it
+  // renders on a result, remember it (sessionStorage, best-effort) so later
+  // generations in the same session stay offer-free. The export-moment card
+  // (the download press) always shows and is untouched.
+  useEffect(() => {
+    if (offerMoment === "result" && !offerCardShown && result && state !== "working" && state !== "error") {
+      setOfferCardShown(true);
+      try {
+        window.sessionStorage.setItem("aiface_result_offer_seen", "1");
+      } catch {
+        // Storage unavailable (private mode): the flag holds for this session only.
+      }
+    }
+  }, [offerMoment, offerCardShown, result, state]);
 
   const shown = result ?? sample;
   const isSample = !result && shown !== null;
@@ -300,7 +341,10 @@ export default function FaceTool({
             <div
               className="ss-result-card plate-card"
               role="img"
-              aria-label={cardAria}
+              aria-label={result ? `${cardAria} ${t.toolDownloadAria}.` : cardAria}
+              title={result ? `${t.toolDownloadAria}.` : undefined}
+              onClick={result ? downloadResult : undefined}
+              style={result ? { cursor: "pointer" } : undefined}
               data-empty={shown ? undefined : ""}
               data-filled={shown ? "" : undefined}
             >
@@ -381,7 +425,10 @@ export default function FaceTool({
           screen; the result data lives in the result part above, so on a
           phone the order reads start → result → controls → download → data,
           with only the offer card after it. */}
-      {result && state !== "working" && state !== "error" ? (
+      {result &&
+      state !== "working" &&
+      state !== "error" &&
+      (offerMoment === "export" || (offerMoment === "result" && !offerCardShown)) ? (
         <div className="ss-tool-foot">
           <OfferCard
             key={offerMoment}
