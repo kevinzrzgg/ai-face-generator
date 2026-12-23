@@ -1,0 +1,35 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "authEnabled": true,
+  "authMethods": ["google"],
+  "payments": {
+    "provider": "waffo",
+    "plans": [
+      { "tier": "pro", "period": "monthly" },
+      { "tier": "pro", "period": "yearly" },
+      { "tier": "studio", "period": "monthly" },
+      { "tier": "studio", "period": "yearly" }
+    ]
+  },
+  "secrets": [
+    "OPENAI_API_KEY",
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
+    "PAYMENT_PROVIDER",
+    "PAYMENT_MERCHANT_ID",
+    "PAYMENT_PRIVATE_KEY",
+    "PAYMENT_TEST_MERCHANT_ID",
+    "PAYMENT_TEST_PRIVATE_KEY",
+    "RESEND_API_KEY",
+    "EMAIL_API_URL",
+    "EMAIL_FROM_ADDRESS"
+  ],
+  "routes": [
+    { "method": "GET", "path": "/api/health", "implementation": "handler" },
+    { "method": "GET", "path": "/api/auth/me", "auth": "session", "implementation": "handler", "responseKeys": ["signed_in", "email", "tier"] },
+    { "method": "GET", "path": "/api/auth/config", "implementation": "handler", "responseKeys": ["sign_in_ready", "client_id"] },
+    { "method": "GET", "path": "/api/pay/plan", "implementation": "handler", "responseKeys": ["plan", "paid", "signedIn", "limits", "plans"] },
+    { "method": "GET", "path": "/api/pay/status", "implementation": "handler", "responseKeys": ["keysBound", "mode", "provider", "merchantKeyName", "privateKeyKeyName", "storeIdSet", "project", "products", "sales_paused"] }
+  ]
+}

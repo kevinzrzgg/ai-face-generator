@@ -60,19 +60,28 @@ export async function planResponse(request, env) {
       ...(t.subscription != null ? { subscription: t.subscription } : {}),
     };
   }
-  const body = {
-    tier,
-    paid: tier !== "free",
-    hd_allowance_monthly: allowance,
-    hd_remaining: hdRemaining,
-    batch_max: def.batch_max ?? 0,
-    limits: { hd_export_monthly: allowance, batch_max: def.batch_max ?? 0 },
-    plans,
-  };
-  // A cookie-free visitor gets only the free plan and the public limits; the
-  // per-user usage row (buyer identity's private grants) waits for a verified
-  // session and never appears in an anonymous response.
-  if (user) body.used = { hd_export_month: used, period };
+  // A cookie-free visitor gets only the public free plan and the public
+  // limits: no private account or purchase fields leave here unverified.
+  const body = user
+    ? {
+        tier,
+        paid: tier !== "free",
+        hd_allowance_monthly: allowance,
+        hd_remaining: hdRemaining,
+        batch_max: def.batch_max ?? 0,
+        limits: { hd_export_monthly: allowance, batch_max: def.batch_max ?? 0 },
+        plans,
+        // The per-user usage row (the buyer identity's private grants) waits
+        // for the verified session above and never appears anonymously.
+        used: { hd_export_month: used, period },
+      }
+    : {
+        plan: "free",
+        paid: false,
+        signedIn: false,
+        limits: { hd_export_monthly: allowance, batch_max: def.batch_max ?? 0 },
+        plans,
+      };
   return jsonResponse(body);
 }
 
