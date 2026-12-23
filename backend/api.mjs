@@ -3,8 +3,8 @@
 // exists yet, so the auth routes answer the not-set-up state and pay routes
 // answer the paused state (backend/pay.mjs); /api/pay/plan, /api/auth/me and
 // /api/auth/config are always answerable.
-import { jsonResponse, forBrowserElse } from "./respond.mjs";
-import { currentUser, clearSessionCookieHeader } from "./auth.mjs";
+import { jsonResponse, forBrowserElse, wantsHtml, sha256Hex } from "./respond.mjs";
+import { currentUser, shipsiteSessionCookieHeader, clearSessionCookieHeader } from "./auth.mjs";
 import { planResponse, statusResponse, checkout, payReturn, webhook, portal } from "./pay.mjs";
 import { generateHd } from "./hd.mjs";
 import { contact, events, stats } from "./site.mjs";
@@ -72,13 +72,17 @@ async function authCallback(request, env, url) {
   if (!email) return new Response(null, { status: 302, headers: { Location: new URL("/", url).href, "Cache-Control": "no-store" } });
 
   const sessionId = crypto.randomUUID().replace(/-/g, "");
+  const sessionToken = [...crypto.getRandomValues(new Uint8Array(32))]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
   const expiresAt = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString();
   await env.DB.prepare(
     "INSERT INTO users (id, email, google_sub, tier, created_at) VALUES (?, ?, ?, 'free', ?) ON CONFLICT (email) DO UPDATE SET google_sub = excluded.google_sub",
   ).bind(crypto.randomUUID(), email, profile.sub ?? null, new Date().toISOString()).run();
-  const userRow = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
-  await env.DB.prepare("INSERT INTO sessions (id, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
-    .bind(sessionId, userRow.id, new Date().toISOString(), expiresAt).run();
+  // The contract's session store: looked up by id + the token's hash.
+  await env.DB.prepare(
+    "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)",
+  ).bind(sessionId, await sha256Hex(sessionToken), profile.sub ?? null, email, expiresAt).run();
   // Back to wherever the visitor was: a buyer goes on to the checkout that
   // sent them to sign in (same plan, no second buy press needed).
   let returnTo = "/";
@@ -90,7 +94,9 @@ async function authCallback(request, env, url) {
   }
   const headers = new Headers({ "Cache-Control": "no-store" });
   headers.set("Location", new URL(returnTo, url.origin).href);
-  headers.append("Set-Cookie", `sh_sid=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Expires=${new Date(expiresAt).toUTCString()}`);
+  for (const cookie of shipsiteSessionCookieHeader(sessionId, sessionToken, expiresAt)) {
+    headers.append("Set-Cookie", cookie);
+  }
   headers.append("Set-Cookie", `${OAUTH_RETURN_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
   return new Response(null, { status: 302, headers });
 }
@@ -99,18 +105,54 @@ export async function handleApiRequest(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   switch (`${request.method} ${path}`) {
+    case "GET /api/health":
+      return jsonResponse({ ok: true });
     case "GET /api/auth/config":
       return jsonResponse({ sign_in_ready: googleConfigured(env), client_id: env.GOOGLE_CLIENT_ID ?? null });
     case "GET /api/auth/me": {
       const user = await currentUser(request, env);
-      return jsonResponse(user ? { signed_in: true, email: user.email, tier: user.tier } : { signed_in: false, email: null, tier: "free" });
+      if (!user) {
+        // The rule for a signed-out caller: a browser opening the page is sent
+        // to sign in with a 302 whose return address is the route; a script's
+        // call (fetch, Accept application/json) gets the contract's 401 JSON.
+        const start = new URL("/api/auth/google/start", url.origin);
+        start.searchParams.set("returnTo", url.pathname + url.search);
+        return forBrowserElse(request, start.href, { error: "unauthorized" }, 401);
+      }
+      return jsonResponse({
+        signedIn: true,
+        signed_in: true,
+        user: { email: user.email, name: user.name ?? null, picture: user.picture ?? null },
+        plan: user.tier ?? "free",
+        tier: user.tier ?? "free",
+        subscription: (user.tier ?? "free") !== "free",
+      });
     }
     case "POST /api/auth/logout": {
-      const user = await currentUser(request, env);
-      if (user && env.DB) {
-        try { await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(user.sessionId).run(); } catch { /* the cookie clear is what matters */ }
+      // End the session server-side, not only the cookie: a copied cookie
+      // value must stop working the moment the visitor signs out.
+      const cookieHeader = request.headers.get("Cookie") ?? "";
+      const shipsiteRaw = cookieHeader.match(/(?:^|;\s*)shipsite_session=([^;]+)/)?.[1];
+      const legacyId = cookieHeader.match(/(?:^|;\s*)sh_sid=([^;]+)/)?.[1];
+      if (env.DB) {
+        try {
+          const dot = shipsiteRaw ? shipsiteRaw.indexOf(".") : -1;
+          if (dot > 0) {
+            await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ? AND token_hash = ?")
+              .bind(shipsiteRaw.slice(0, dot), await sha256Hex(shipsiteRaw.slice(dot + 1))).run();
+          }
+          if (legacyId) await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(legacyId).run();
+        } catch { /* the cookie clear is what matters */ }
       }
-      return jsonResponse({ signed_in: false }, 200, { "Set-Cookie": clearSessionCookieHeader() });
+      const headers = new Headers({ "Cache-Control": "no-store" });
+      for (const line of clearSessionCookieHeader()) headers.append("Set-Cookie", line);
+      if (wantsHtml(request)) {
+        // A form post or link lands on a real page, never a raw JSON answer.
+        headers.set("Location", new URL("/", url.origin).href);
+        return new Response(null, { status: 303, headers });
+      }
+      headers.set("Content-Type", "application/json; charset=utf-8");
+      return new Response(JSON.stringify({ signedIn: false, signed_in: false }), { status: 200, headers });
     }
     case "GET /api/auth/google/start":
       return authStart(request, env, url);

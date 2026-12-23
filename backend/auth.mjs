@@ -33,7 +33,7 @@ async function shipsiteSession(request, env) {
   if (!SESSION_ID_PATTERN.test(id) || !TOKEN_PATTERN.test(token)) return null;
   try {
     const row = await env.DB.prepare(
-      "SELECT s.expires_at, s.user_sub, s.user_email, u.tier, u.credits FROM shipsite_sessions s LEFT JOIN users u ON u.email = s.user_email WHERE s.id = ? AND s.token_hash = ?",
+      "SELECT s.expires_at, s.user_sub, s.user_email, u.tier, u.credits, u.name, u.picture FROM shipsite_sessions s LEFT JOIN users u ON u.email = s.user_email WHERE s.id = ? AND s.token_hash = ?",
     ).bind(id, await sha256Hex(token)).first();
     if (!row) return null;
     if (row.expires_at && row.expires_at < new Date().toISOString()) return null;
@@ -43,6 +43,8 @@ async function shipsiteSession(request, env) {
       userId: row.user_sub ?? row.user_email,
       email: row.user_email,
       sub: row.user_sub ?? null,
+      name: row.name ?? null,
+      picture: row.picture ?? null,
       tier: row.tier ?? "free",
       credits: Number(row.credits ?? 0),
     };
