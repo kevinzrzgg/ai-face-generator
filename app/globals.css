@@ -240,7 +240,6 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 [data-state="working"] .ss-result-card,
 [data-state="working"] .ss-result-note,
 [data-state="working"] .ss-result-plate,
-[data-state="working"] .ss-actions,
 [data-state="working"] .ss-result-links,
 [data-state="working"] .ss-result-data { display: none; }
 [data-state="success"] .ss-result-note { display: none; }
