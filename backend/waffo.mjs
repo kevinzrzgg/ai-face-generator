@@ -17,7 +17,7 @@ import {
 export const PAYMENT_TIERS = {
   pro: { kind: "subscription", billingPeriod: "MONTHLY", amount: "9.00", name: "AI Face Generator Pro" },
   "pro-annual": { kind: "subscription", billingPeriod: "YEARLY", amount: "89.00", name: "AI Face Generator Pro (Annual)" },
-  studio: { kind: "subscription", billingPeriod: "MONTHLY", amount: "19.00", name: "AI Face Generator Studio" },
+  studio: { kind: "subscription", billingPeriod: "MONTHLY", amount: "17.00", name: "AI Face Generator Studio" },
   "studio-annual": { kind: "subscription", billingPeriod: "YEARLY", amount: "189.00", name: "AI Face Generator Studio (Annual)" },
   "pack-50": { kind: "onetime", amount: "9.00", name: "50 HD Faces Pack" },
 };

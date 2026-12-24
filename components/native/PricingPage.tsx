@@ -21,12 +21,12 @@ const TIER_IDS: Record<string, string> = {
 
 const TIER_FIGURES: Record<
   string,
-  { amount: string; period: string; strikethrough?: string; featured?: boolean }
+  { amount: string; period: string; featured?: boolean }
 > = {
   free: { amount: "$0", period: "forever" },
-  pro: { amount: "$2", period: "first month, then $9/mo", strikethrough: "$9", featured: true },
+  pro: { amount: "$2", period: "first month, then $9/mo", featured: true },
   "pro-annual": { amount: "$7.42", period: "/mo · billed $89 yearly", featured: true },
-  studio: { amount: "$19", period: "/mo" },
+  studio: { amount: "$17", period: "/mo" },
   "studio-annual": { amount: "$15.75", period: "/mo · billed $189 yearly" },
   "pack-50": { amount: "$9", period: "once" },
 };
@@ -38,12 +38,12 @@ const TIER_FIGURES: Record<
  * Monthly/Annual radio. Prices come from the same contract as TIER_FIGURES. */
 const CARD_FIGURES: Record<
   string,
-  { amount: string; period: string; strikethrough?: string; terms: string; badge?: string }
+  { amount: string; period: string; terms: string; badge?: string }
 > = {
   pro: {
     amount: "$2",
     period: "first month",
-    strikethrough: "$9/mo",
+    
     terms: "Then $9/mo. Cancel before renewal.",
     badge: "First month $2",
   },
@@ -53,21 +53,21 @@ const CARD_FIGURES: Record<
     terms: "Two months free vs paying monthly. Cancel before renewal.",
   },
   studio: {
-    amount: "$19",
+    amount: "$17",
     period: "/mo",
     terms: "Billed monthly. Cancel before renewal.",
   },
   "studio-annual": {
     amount: "$189",
     period: "a year",
-    terms: "Saves $39 a year against paying monthly. Cancel before renewal.",
+    terms: "Saves $15 a year against paying monthly. Cancel before renewal.",
   },
 };
 
 /** The row each paid card leads with: the felt value the approved pricing
  * contract's conversion_design.felt_value sells, then the HD-export count the
  * tier buys and its price from the contract's tiers[] (100/mo at $9,
- * 500/mo at $19, the yearly tiers bill the same monthly quota once a year,
+ * 500/mo at $17, the yearly tiers bill the same monthly quota once a year,
  * the pack sells 50 total for $9 once). Each row also states its price per
  * HD export (the row's price divided by its HD exports) so a buyer can see
  * the bigger commitment buys each face for less. */
@@ -87,8 +87,8 @@ const PLAN_ROWS: Record<string, { lead: string; size: string; price: string; uni
   studio: {
     lead: "Five times the faces your campaign needs, exported in batches",
     size: "500 HD exports a month",
-    price: "$19/mo",
-    unit: "$0.038/HD export",
+    price: "$17/mo",
+    unit: "$0.034/HD export",
   },
   "studio-annual": {
     lead: "Everything in Studio, billed yearly — two months free versus paying monthly",
@@ -133,7 +133,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <>
             <div className="ss-plan-figure" data-product={id}>
               <p className="ss-plan-price">
-                {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
                 <span className="ss-plan-amount">{fig?.amount}</span>
                 <span className="ss-plan-period">{fig?.period}</span>
               </p>
@@ -144,7 +143,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   <span className="ss-plan-option-lead">{PLAN_ROWS[id]?.lead}</span>
                   <span className="ss-plan-option-size">{PLAN_ROWS[id]?.size}</span>
                   <span className="ss-plan-option-price">
-                    {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
                     {fig?.amount} {fig?.period}
                   </span>
                   {PLAN_ROWS[id]?.unit ? <span className="ss-plan-option-unit">{PLAN_ROWS[id].unit}</span> : null}
@@ -154,7 +152,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </>
         ) : (
           <p className="ss-plan-price">
-            {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
             <span className="ss-plan-amount">{fig?.amount}</span>
             <span className="ss-plan-period">{fig?.period}</span>
           </p>
@@ -213,7 +210,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <p className="ss-plan-price">
               <span className="ss-plan-amount">{monthFig.amount}</span>
               <span className="ss-plan-period">{monthFig.period}</span>
-              {monthFig.strikethrough ? <s>{monthFig.strikethrough}</s> : null}
             </p>
             <p className="ss-plan-terms">{monthFig.terms}</p>
           </div>
@@ -275,6 +271,11 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     {paidCard("Studio")}
                   </div>
                 </div>
+                <p className="ss-portal-line">
+                  <a className="ss-plan-cta" href="/api/pay/portal" data-shipsite-billing-portal>
+                    {t.pricingManagePlan}
+                  </a>
+                </p>
               </Section>
             );
           }
@@ -349,11 +350,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             return (
               <Section key={section.id} id={section.id} title={section.title}>
                 <p>{renderInline(section.body ?? "", `pricing-${section.id}`)}</p>
-                <p className="ss-portal-line">
-                  <a className="ss-plan-cta" href="/api/pay/portal" data-shipsite-billing-portal>
-                    {t.pricingManagePlan}
-                  </a>
-                </p>
               </Section>
             );
           }
