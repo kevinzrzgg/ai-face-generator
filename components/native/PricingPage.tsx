@@ -31,6 +31,39 @@ const TIER_FIGURES: Record<
   "pack-50": { amount: "$9", period: "once" },
 };
 
+/** The big figure block each card leads with (owner request orq_r1cbsq05ck —
+ * price and offer visible at a glance, like the reference design and the Free
+ * card's own figure): one entry per billing state, rendered directly under the
+ * card header before the plan options, and switched with that card's
+ * Monthly/Annual radio. Prices come from the same contract as TIER_FIGURES. */
+const CARD_FIGURES: Record<
+  string,
+  { amount: string; period: string; strikethrough?: string; terms: string; badge?: string }
+> = {
+  pro: {
+    amount: "$2",
+    period: "first month",
+    strikethrough: "$9/mo",
+    terms: "Then $9/mo. Cancel before renewal.",
+    badge: "First month $2",
+  },
+  "pro-annual": {
+    amount: "$89",
+    period: "a year",
+    terms: "Two months free vs paying monthly. Cancel before renewal.",
+  },
+  studio: {
+    amount: "$19",
+    period: "/mo",
+    terms: "Billed monthly. Cancel before renewal.",
+  },
+  "studio-annual": {
+    amount: "$189",
+    period: "a year",
+    terms: "Two months free vs paying monthly. Cancel before renewal.",
+  },
+};
+
 /** The row each paid card leads with: the felt value the approved pricing
  * contract's conversion_design.felt_value sells, then the HD-export count the
  * tier buys and its price from the contract's tiers[] (100/mo at $9,
@@ -97,19 +130,28 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       <article className="ss-plan" key={title} data-product={id || undefined} data-featured={fig?.featured || undefined}>
         <h3 className="ss-plan-name">{item.title}{fig?.featured ? <span className="ss-plan-tag">{t.pricingPopularTag}</span> : null}</h3>
         {paid && id ? (
-          <ul className="ss-plan-options">
-            <li>
-              <div className="ss-plan-option" data-shipsite-plan-option data-product={id}>
-                <span className="ss-plan-option-lead">{PLAN_ROWS[id]?.lead}</span>
-                <span className="ss-plan-option-size">{PLAN_ROWS[id]?.size}</span>
-                <span className="ss-plan-option-price">
-                  {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
-                  {fig?.amount} {fig?.period}
-                </span>
-                {PLAN_ROWS[id]?.unit ? <span className="ss-plan-option-unit">{PLAN_ROWS[id].unit}</span> : null}
-              </div>
+          <>
+            <div className="ss-plan-figure" data-product={id}>
+              <p className="ss-plan-price">
+                {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
+                <span className="ss-plan-amount">{fig?.amount}</span>
+                <span className="ss-plan-period">{fig?.period}</span>
+              </p>
+            </div>
+            <ul className="ss-plan-options">
+              <li>
+                <div className="ss-plan-option" data-shipsite-plan-option data-product={id}>
+                  <span className="ss-plan-option-lead">{PLAN_ROWS[id]?.lead}</span>
+                  <span className="ss-plan-option-size">{PLAN_ROWS[id]?.size}</span>
+                  <span className="ss-plan-option-price">
+                    {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
+                    {fig?.amount} {fig?.period}
+                  </span>
+                  {PLAN_ROWS[id]?.unit ? <span className="ss-plan-option-unit">{PLAN_ROWS[id].unit}</span> : null}
+                </div>
             </li>
           </ul>
+          </>
         ) : (
           <p className="ss-plan-price">
             {fig?.strikethrough ? <s>{fig.strikethrough}</s> : null}
@@ -137,6 +179,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     const id = TIER_IDS[title] ?? "";
     const fig = TIER_FIGURES[id];
     const yearly = byTitle.get(`${title} yearly`);
+    const monthFig = CARD_FIGURES[id];
+    const yearFig = CARD_FIGURES[`${id}-annual`];
     const state = (billing: "month" | "year", tierItem: PlanItem | undefined, tierId: string) => (
       <div className="ss-plan-billing-set" data-billing={billing} data-product={tierId}>
         <p className="ss-plan-body">{renderInline(tierItem?.body ?? "", `plan-${tierId}`)}</p>
@@ -160,6 +204,29 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             </label>
           </fieldset>
         </header>
+        {/* Price and offer at a glance (owner request orq_r1cbsq05ck): a big
+            figure per billing state under the header, before the option rows,
+            switched by the same Monthly/Annual radio as the body and CTA. */}
+        {monthFig ? (
+          <div className="ss-plan-figure" data-billing="month" data-product={id}>
+            {monthFig.badge ? <span className="ss-plan-tag ss-plan-offer-badge">{monthFig.badge}</span> : null}
+            <p className="ss-plan-price">
+              <span className="ss-plan-amount">{monthFig.amount}</span>
+              <span className="ss-plan-period">{monthFig.period}</span>
+              {monthFig.strikethrough ? <s>{monthFig.strikethrough}</s> : null}
+            </p>
+            <p className="ss-plan-terms">{monthFig.terms}</p>
+          </div>
+        ) : null}
+        {yearFig ? (
+          <div className="ss-plan-figure" data-billing="year" data-product={`${id}-annual`}>
+            <p className="ss-plan-price">
+              <span className="ss-plan-amount">{yearFig.amount}</span>
+              <span className="ss-plan-period">{yearFig.period}</span>
+            </p>
+            <p className="ss-plan-terms">{yearFig.terms}</p>
+          </div>
+        ) : null}
         <ul className="ss-plan-options">
           <li>
             <label className="ss-plan-option" htmlFor={`billing-${id}-month`} data-billing="month" data-shipsite-plan-option data-product={id}>
