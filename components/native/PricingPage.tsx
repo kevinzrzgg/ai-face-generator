@@ -60,7 +60,7 @@ const CARD_FIGURES: Record<
   "studio-annual": {
     amount: "$189",
     period: "a year",
-    terms: "Two months free vs paying monthly. Cancel before renewal.",
+    terms: "Saves $39 a year against paying monthly. Cancel before renewal.",
   },
 };
 
