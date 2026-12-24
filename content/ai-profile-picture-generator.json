@@ -1,134 +1,136 @@
 {
-  "title": "AI Profile Picture Generator — Free, Online, No Sign-Up",
-  "description": "Generate a profile-ready AI face in your browser: pick gender, age and expression, then download a watermark-free PNG. No photo upload, no sign-up.",
+  "title": "AI Profile Picture Generator – Free, No Sign-Up",
+  "description": "Generate a profile picture face free in your browser. Set gender, age and expression or roll a seed, download a watermark-free PNG. No upload.",
   "h1": "AI Profile Picture Generator",
-  "lastUpdated": "2026-12-23",
-  "heroHint": "Pick gender, age and expression, press Generate — the 256×256 PNG downloads straight from your browser.",
+  "heroText": "This profile picture generator creates a synthetic face you can use anywhere an account needs a photo, free and without sign-up. Choose the gender, age and facial expression, or spin a random seed, then download the result as a clean PNG. Because the face is generated rather than taken from a photo, nothing of yours is uploaded and nobody real is depicted.",
   "ctas": [
-    { "label": "See larger downloads", "href": "/pricing/" }
+    {
+      "label": "Generate my profile picture",
+      "href": "/ai-profile-picture-generator/",
+      "primary": true
+    },
+    {
+      "label": "HD renders are on the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
   ],
   "sections": [
     {
-      "id": "generator",
-      "title": "A worked example: gender, age, expression, download",
-      "body": "The worked example below selects female, young adult and smiling, presses generate once, and shows one result three ways: the square PNG you download, the same square with a profile site's circle crop marked on it, and the finished avatar — so you can judge the face before you commit it to a profile.",
-      "paras": [
-        "Each control demonstrably changes the next face: gender sets the presentation, age moves the face along the years, expression sets the mood. Leave all three on random and every press draws a new combination. The engine runs entirely in your browser, so nothing is uploaded and no account is needed; the first load takes a moment while the code arrives, and every press after that is instant.",
-        "Not sold on a face? Press Random for a different draw, or press Generate again with the same settings — the same parameters and seed bring the same face back, so a portrait you liked yesterday can be reproduced tomorrow and kept as a consistent persona. This page is the profile preset of the site's [AI avatar generator](/ai-avatar-generator/): same on-device engine, with its output tuned to what a profile slot asks for."
-      ]
-    },
-    {
-      "id": "where-allowed",
-      "title": "Where AI profile pictures are allowed",
-      "body": "Wherever a photograph is allowed, an AI generated profile picture is generally allowed too — platforms police who you claim to be, not how the face was made. The line to respect: use the face for yourself or a plainly fictional persona, never to pass as a specific real person.",
-      "paras": [
-        "This page separates its two kinds of statement. Requirements are a platform's or a law's own published rules, and they win; advice is our reading of how those rules are applied in practice, and the platform's own terms are the place to confirm it when the stakes are high."
-      ],
-      "items": [
+      "id": "no-upload",
+      "title": "A profile picture with no photo behind it",
+      "body": "Most profile picture tools start from your photo and restyle it. This one starts from nothing: settings and a random seed produce a face that belongs to nobody, so there is no picture of you to upload, store or leak.",
+      "steps": [
         {
-          "title": "Personal and community accounts — advice",
-          "body": "A generated portrait works like any other image you would upload: a face that does not exist cannot misrepresent a real one, which is why AI profile pictures are a normal choice for social feeds, gaming handles and community accounts."
+          "title": "Set the look",
+          "body": "Pick gender and age, and the expression the picture should carry."
         },
         {
-          "title": "Professional and workplace profiles — advice",
-          "body": "A profile here asserts something about a real employee, so these services can be stricter than a social network; check the terms before you swap a real photo for a generated one."
+          "title": "Generate and pick",
+          "body": "Render faces until one fits the account, then download png output straight to your device."
         },
         {
-          "title": "Brand and organisation accounts — requirement territory",
-          "body": "An organisation's profile stands for real people, so use the logo or a real photo — an invented face belongs to personal profiles and to fiction."
+          "title": "Use it anywhere",
+          "body": "The 256x256 watermark-free PNG suits chat apps, forums, games and test accounts."
         }
       ]
     },
     {
-      "id": "sizes",
-      "title": "Sizes that survive each platform's crop",
-      "body": "One square file with the face centred. This generator downloads a 256×256 px PNG free, which sits above the display size of common profile slots — and because a circle crop only ever shows the middle of the square, a centred face survives it everywhere.",
-      "table": {
-        "caption": "Profile-picture sizes, with the kind of claim each row is",
-        "columns": ["Where the picture goes", "What the crop needs", "Size", "Type of claim"],
-        "rows": [
-          [
-            "This generator's free download",
-            "A square PNG with the face inside the centre circle — the worked example above marks exactly which parts of the face a profile's crop keeps",
-            "256×256 px",
-            "Product fact"
-          ],
-          [
-            "Slack profile photos",
-            "Upload at least 512×512 px, at most 1024×1024 — [Slack's own help page](https://slack.com/help/articles/115005506003-Upload-a-profile-photo)",
-            "512×512 px minimum",
-            "Requirement"
-          ],
-          [
-            "Other platforms' profile slots",
-            "Each help centre publishes its own recommended size; because circle crops discard the corners, a centred face matters more than the exact pixel count",
-            "Check before upload",
-            "Advice"
-          ]
-        ]
-      },
-      "paras": [
-        "Where a platform publishes no minimum at all, the practical floor is set by how small avatars are displayed — usually well under 200 px — which is why a 256 px square has never needed upscaling for a profile circle. The numbers above are only the ones this page could verify against an official source, and the source is linked in the row; if a service rejects the file, its help centre's profile-photo article states the size it wants."
-      ]
-    },
-    {
-      "id": "disclosure",
-      "title": "Saying it is AI: when disclosure is expected",
-      "body": "When the picture could pass for a photograph of a real person in a context where it matters — and always where a platform or the law asks. Under the EU AI Act, generated images that resemble real people (deepfakes) must be disclosed, and those transparency obligations apply from 2 August 2026; several large platforms run their own labelling rules on top.",
-      "paras": [
-        "Two different things trigger a duty to say so. Requirements come from law and platform policy: [Article 50 of the EU AI Act](https://artificialintelligenceact.eu/article/50/) obliges whoever deploys generated media that looks like real people to disclose it, and individual platforms ask for an AI label on content that could mislead — their help centres state where. Advice is what costs nothing and buys trust: a short note in a bio or alt text, such as 'profile picture generated with AI'.",
-        "The face this generator draws is honest material to begin with: it is built from parameters by code, not taken from anyone's photograph, so there is no real person's likeness in it. The disclosure questions above are about the picture being synthetic — about not passing an invented face off as a photo of a real one — not about whose face it is."
-      ]
-    },
-    {
-      "id": "vs-stock",
-      "title": "AI-generated versus a stock photo headshot",
-      "body": "A stock photo headshot is a real person's face that ships to every other buyer of the same image; an AI generated headshot is drawn from parameters and belongs to no one — no model release to track, no licence invoice, no likeness rights, and no stranger wearing your face.",
+      "id": "why-synthetic",
+      "title": "Why a synthetic face beats a photo",
+      "body": "A real photo of you travels wherever an account does. A synthetic face gives the account a human look without attaching your identity to it.",
       "items": [
         {
-          "title": "A young professional, smiling",
-          "body": "Female, young adult, smiling, seed 771203 — the same settings reproduce this exact face, because the whole portrait is parameters plus a seed."
+          "title": "Privacy on new accounts",
+          "body": "Sign up for a service without handing over your face. The profile looks human; it is not you."
         },
         {
-          "title": "Experienced and neutral",
-          "body": "Male, older, neutral — the register most professional contexts ask for. Change one control and one feature changes; nothing else moves."
+          "title": "Work accounts and samples",
+          "body": "Demos, training environments and placeholder profiles need believable faces that do not belong to employees or friends."
         },
         {
-          "title": "Whatever the next press draws",
-          "body": "A random seed, any gender, any age — drawn live in your browser by the engine on this page. None of the faces on this page is a photograph."
+          "title": "A consistent character",
+          "body": "Keep the same seed to reuse one exact face across accounts, so a character or persona stays recognizable."
         }
-      ],
-      "paras": [
-        "The trade is control against a real human's lived-in detail. A stock headshot is a real person lit and shot well, and its licence is what you pay for; a generated headshot is code's rendering of a face, adjustable until it fits — any gender, age or expression, redrawn to order, never recognisable as somebody else's purchase. Judge the worked example above on your own screen before deciding which trade you are making."
       ]
     },
     {
-      "id": "next-step",
-      "title": "Your next profile picture is two presses away",
-      "body": "The worked example runs at the top of this page — pick your controls, check the crop, download the PNG."
+      "id": "hd",
+      "title": "When you need it bigger",
+      "body": "The free tool's output is a 256x256 PNG made on your device, and it stays free because of that. A high-resolution render made in the cloud from a text prompt is what the paid plans on the [pricing page](/pricing/) add, and the [homepage tool](/) is the place to start for any other kind of face."
     }
   ],
-  "faqTitle": "FAQ: policy and size questions",
   "faq": [
     {
-      "question": "Is an AI profile picture free on this page?",
-      "answer": "Yes. Generating an AI profile picture here is free: the 256×256 PNG is drawn and downloaded entirely in your browser, with no sign-up and no watermark on the image. The paid plans on the [pricing page](/pricing/) only add larger downloads — the face engine is the same one."
+      "question": "Is this profile picture generator free?",
+      "answer": "Yes. The browser tool costs the site nothing to run, so it is free with no sign-up, no usage count and no watermark on the PNG you download."
     },
     {
-      "question": "What size should I download?",
-      "answer": "The free 256×256 px PNG is right for social and community profile circles. Where a platform publishes a bigger minimum — Slack asks for at least 512×512 px — the sizes table above links its official page."
+      "question": "Can I upload a photo to restyle?",
+      "answer": "No, and that is the point: the tool generates a face from parameters instead, so no photo of you ever leaves your device. It cannot turn a picture into an avatar."
     },
     {
-      "question": "Does anything get uploaded when I generate a face?",
-      "answer": "No. There is no photo to upload: the portrait is drawn from parameters — gender, age, expression and a seed — by code running in your browser, and the PNG never leaves your device unless you choose to share it."
+      "question": "Will the face be mistaken for a real person?",
+      "answer": "It should not be. Each face is synthesized from settings and a random seed and does not reproduce any identifiable individual, so the picture reads as a plausible stranger."
     },
     {
-      "question": "Can I get the same face again later?",
-      "answer": "Yes. The same gender, age, expression and seed render the same face again on any machine, so note the settings the worked example shows and a persona stays consistent across your accounts."
+      "question": "Can I keep the same face across accounts?",
+      "answer": "Yes. Generate with the same seed and settings and you get the identical face again, wherever you need the persona to match."
     },
     {
-      "question": "Where are the rules this page cites written down?",
-      "answer": "In the pages it links: Slack's profile-photo requirements sit on Slack's own help centre, and the disclosure duty for deepfake-style images is in Article 50 of the EU AI Act. Requirements beat this page's advice wherever the two differ."
+      "question": "What if I need a larger image?",
+      "answer": "The free download is a 256x256 PNG. The paid plans sell high-resolution cloud renders from a text prompt, which hold up in bigger layouts."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Profile Picture Generator",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "url": "https://aifacegenerator.org/ai-profile-picture-generator/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Face Generator",
+          "url": "https://aifacegenerator.org/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this profile picture generator free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The browser tool is free with no sign-up, no usage count and no watermark on the PNG you download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I upload a photo to restyle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool generates a face from parameters instead, so no photo of you ever leaves your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the face be mistaken for a real person?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It should not be. Each face is synthesized from settings and a random seed and does not reproduce any identifiable individual."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

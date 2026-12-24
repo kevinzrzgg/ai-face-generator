@@ -1,53 +1,45 @@
 {
-  "title": "Terms — AI Face Generator",
-  "description": "Terms of use for AI Face Generator: what the faces may be used for, the commercial use license, what is not permitted, and how content is reviewed.",
-  "h1": "Terms of use",
-  "heroText": "",
+  "title": "Terms of Service — AI Face Generator",
+  "description": "Terms of Service for AI Face Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for AI Face Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "service",
-      "title": "What the service is",
-      "body": "AI Face Generator makes synthetic faces: images of people who do not exist. The free tool renders on your device; paid plans render higher-resolution images in the cloud. Every face is generated from parameters or a seed and resembles no specific real person."
-    },
-    {
       "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "This is a fake face generator, not an identity tool. You may not use its output to misrepresent a real person, to impersonate anyone, or in anything unlawful. You may not resell the output as a dataset or train other systems on it without a separate arrangement.\n\nProhibited content. You may not use the service to create, request or distribute content that is sexual or Not Safe For Work (NSFW); violent or gory; hateful or harassing, including attacks on people for their race, ethnicity, religion, gender, sexuality or disability; sexual or otherwise unsafe content involving minors, including any depiction that sexualises a child; non-consensual intimate imagery (NCII) or any imagery intended to degrade, shame or expose a real person sexually; content that infringes copyright, trademark or other rights of others; deepfakes of real public or private figures intended to deceive; or content that breaks any applicable law.\n\nReview and enforcement. Prompts and outputs are screened automatically, and reported content is reviewed by a human moderator. Content that breaks these rules is removed, and the responsible account is warned, limited or permanently banned depending on how serious or repeated the violation is. We aim to act on reports within 48 hours; illegal content, especially anything involving minors, is actioned immediately and reported to the relevant authorities where required.\n\nHow to report. If you see output from this tool used in a way that breaks these rules, report it through the [contact page](/contact/) or by email to hello@aifacegenerator.org. Include the image or a link and a short description; reports are treated confidentially and we do not publish reporter identities."
+      "title": "Acceptable Use",
+      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe the rights of others, and do not create images in the prohibited categories below. Prohibited: images presented as a real, identifiable person (impersonation, deepfakes, defamation, harassment, or sexual content involving a real person); any sexual content involving minors, which is banned outright and reported to the authorities; fraudulent material such as forged identity documents, fake credentials or deceptive political or news material; incitement to violence or hate; and any attempt to break, overload, scrape or resell the service itself. Reports of violating content are reviewed within 48 hours; violating accounts are suspended, illegal material is removed and, where the law requires, reported to law enforcement. Report suspected misuse through the [contact form](/contact/) or the email in the footer. Moderation combines automated screening of paid render prompts with human review of every report."
     },
     {
-      "id": "commercial-license",
-      "title": "Commercial use license",
-      "body": "Faces you download are yours to use, including in commercial projects — ads, games, publications, design mockups. A commercial use license for cloud exports is part of every paid plan; the free tool's output is for personal and testing use. No attribution is required, and no rights in a real person are transferred because none exists."
+      "id": "synthetic-faces",
+      "title": "What the tool makes",
+      "body": "You may use the tool to create synthetic human faces for your own projects. Each face the tool generates is drawn from parameters by code and is not a picture of a real, identifiable person; the people in the images do not exist."
     },
     {
-      "id": "ownership",
+      "id": "plans-and-payments",
+      "title": "Plans and payments",
+      "body": "Paid plans are billed in advance and renew until cancelled, as described on the [pricing page](/pricing/). Your first Pro month may be offered at an introductory rate for new customers and renews at the regular rate. Cancel any time from your account; access runs to the end of the period already paid for. Refunds follow the [refund policy](/refund/). Features and allowances may change, and material changes are reflected on the pricing page."
+    },
+    {
+      "id": "intellectual-property",
       "title": "Your images",
-      "body": "The images you generate are yours. The site keeps no claim over them and does not republish them."
+      "body": "Images you generate are yours to use in your own projects. Because the faces are synthetic and drawn from parameters, the site makes no claim of exclusivity over them, and you may not present a generated face as a real person's likeness or as an endorsed image of anyone."
     },
     {
-      "id": "warranty",
+      "id": "disclaimer",
       "title": "No warranty",
-      "body": "The service is provided as is, without a warranty of any particular result. Faces are generated automatically and can look imperfect; that is a property of the tool, not a defect to be claimed."
-    },
-    {
-      "id": "billing",
-      "title": "Billing, cancelling and refunds",
-      "body": "Subscriptions renew automatically at the interval you chose until you cancel. You can cancel at any time in the site's billing portal: the “Manage your plan” button on the [pricing page](/pricing/), which opens the site's billing portal and lists what you are subscribed to. Cancelling stops the next charge; you keep the plan until the end of the period you paid for. Refunds of a mistaken or duplicate charge go through the billing portal or [contact](/contact/); a charge you do not recognise should be raised with the site first, so the owner can resolve and reverse it without a bank dispute."
+      "body": "The service is provided as is. The faces are machine-generated; the site does not guarantee a particular look, and the owner is not liable for how you use the images you download."
     },
     {
       "id": "changes",
-      "title": "Changes",
-      "body": "Terms are dated and may change; the version on this page applies. Last updated 14 December 2026. Questions go through the [contact page](/contact/), plan questions to the [pricing page](/pricing/)."
+      "title": "Changes to these terms",
+      "body": "These terms change only when this page is updated, and the date on the page reflects the current version. Continued use after an update means you accept the updated terms."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Face Generator"
-    }
+    "name": "Terms of Service",
+    "dateModified": "2026-12-24"
   }
 }

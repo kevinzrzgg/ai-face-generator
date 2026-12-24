@@ -1,48 +1,55 @@
 {
-  "title": "Privacy — AI Face Generator",
-  "description": "What AI Face Generator stores: nothing from the free in-browser tool, your input when you buy a cloud export, and messages you send through the contact form.",
-  "h1": "Privacy",
-  "heroText": "",
+  "title": "Privacy Policy — AI Face Generator",
+  "description": "Privacy Policy for AI Face Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for AI Face Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "free-tool",
-      "title": "The free tool",
-      "body": "The free tool builds each synthetic face entirely on your device. Your parameters and the finished PNG never leave your browser, and nothing about a free use is recorded. There is no account to create for free use."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings such as gender, age and expression) — processed in the visitor's own browser and never uploaded by the free tool; account data (the email address and sign-in identifiers of a visitor who creates an account); billing records (plan, invoices and payment status), where card details are handled entirely by the payment provider; paid HD render requests (the text prompt sent to the server and the image produced from it); messages sent through the contact form; and short-lived server logs (request time, IP address, status code) kept for security and abuse prevention."
     },
     {
-      "id": "cloud-exports",
-      "title": "Cloud exports",
-      "body": "A cloud HD export is different: to render at 1024×1024, your input is sent to the site's server and to the rendering service. The server keeps a record of the export so your plan's monthly allowance can be counted. Files are not published anywhere."
+      "id": "browser-processing",
+      "title": "Free use stays on your device",
+      "body": "When you generate a face with the free in-browser tool, the face is created by code running on your own device. The site does not receive, store or see the images you make this way, and no account is needed."
     },
     {
-      "id": "contact-messages",
-      "title": "Messages you send",
-      "body": "Messages written through the contact form are kept so the owner can answer them, and for nothing else. They are not added to any mailing list. To have a message deleted, say so in a message through the [contact page](/contact/)."
+      "id": "cloud-renders",
+      "title": "Paid HD renders",
+      "body": "When a paid plan renders a high-resolution face, the text prompt is sent to the site's server and passed to a third-party image model to produce the picture. The prompt and the rendered image are kept only long enough to deliver the result, to keep the render allowance accurate and to investigate abuse, and are deleted on request. Card details never reach the site; the payment provider holds them."
     },
     {
-      "id": "cookies-tracking",
-      "title": "Cookies and tracking",
-      "body": "The site runs no advertising cookies and sells no data. What is stored in your browser, and why, is on the [cookies page](/cookies/)."
+      "id": "retention",
+      "title": "How long data is kept",
+      "body": "Server logs are kept for up to 30 days. Contact messages are kept until the request is answered and resolved. Account and billing records are kept for as long as the account is active and for the period tax and accounting rules require. Paid render requests are kept no longer than 30 days, or until deletion is requested."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You may ask what data is stored about you, ask for a correction, ask for deletion, or ask for a portable copy, regardless of where you live. To ask, write through the [contact form](/contact/) and include the email on the account; requests are answered within 30 days. Deleting an account removes the account record; invoices are kept where law requires."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The site uses session and preference cookies only and runs no advertising trackers. What is set, why, and how to control it in your browser is described on the [cookie policy](/cookies/) page."
+    },
+    {
+      "id": "children",
+      "title": "Children",
+      "body": "The site is not directed at children under 13, and accounts are not knowingly created for them. If you believe a child has created an account, write to us and it will be removed."
     },
     {
       "id": "changes",
-      "title": "Changes",
-      "body": "If this policy changes in a way that matters, the change is dated on this page. The page was last updated on 14 December 2026."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Changes to this policy",
+      "body": "Practices change only after this page is updated, and the date at the top of the page reflects the current version. Material changes are described on this page, not in separate notices."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Face Generator"
-    }
+    "dateModified": "2026-12-24"
   }
 }

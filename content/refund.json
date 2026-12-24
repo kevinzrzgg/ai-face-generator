@@ -1,47 +1,90 @@
 {
   "title": "Refund Policy — AI Face Generator",
-  "description": "Refund Policy for AI Face Generator: data practices, commitments, and how to reach the operator.",
+  "description": "Refund and cancellation terms for AI Face Generator plans: cancel anytime, keep access to the end of the paid period, and how to request a refund.",
   "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for AI Face Generator. Practices change only after this page is updated.",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel.",
-      "items": [
-        {
-          "title": "Cancelling",
-          "body": "You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid."
-        },
-        {
-          "title": "Refunds",
-          "body": "Within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund."
-        },
-        {
-          "title": "Used allowances",
-          "body": "A period or allowance already used is not refunded, except where the law requires it."
-        },
-        {
-          "title": "Faults",
-          "body": "If a fault of ours keeps a paid feature from working, ask for a refund in proportion."
-        },
-        {
-          "title": "Your rights",
-          "body": "Nothing here limits the rights you have under the consumer law of where you live."
-        }
-      ]
+      "id": "plans-covered",
+      "title": "Plans and billing",
+      "body": "Paid plans are recurring subscriptions, billed monthly or yearly, as listed on the [pricing page](/pricing/). Pro is $7 a month for 25 hd renders (new customers pay $1.99 for their first month, then $7/mo), or $70 a year. Studio is $17 a month for 160 hd renders, or $179 a year. Every price renews automatically until you cancel.",
+      "table": {
+        "caption": "Current plans and billing periods",
+        "columns": [
+          "Plan",
+          "Monthly",
+          "Yearly",
+          "Included each month"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro",
+              "$7/mo ($1.99 first month)",
+              "$70/yr",
+              "25 hd renders"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://aifacegenerator.org/pricing/"
+          },
+          {
+            "cells": [
+              "Studio",
+              "$17/mo",
+              "$179/yr",
+              "160 hd renders"
+            ],
+            "status": "working",
+            "recordKey": "plan-studio",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://aifacegenerator.org/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "cancelling",
+      "title": "Cancelling your subscription",
+      "body": "You can cancel at any time from your account settings, and cancellation stops all future charges immediately. Your plan and its monthly hd renders stay active until the end of the period you already paid for; after that the free in-browser generator remains yours with no account and no limit on how many faces you make."
+    },
+    {
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "If a charge went out in error, or a technical fault on our side stopped your renders from working, write to us through the [contact form](/contact/) within 14 days of the charge and we will refund it in full. Tell us the email on the account and what went wrong, so we can act on the message the same day. Cancellation and subscription questions are also covered in our [terms of service](/terms/)."
+    },
+    {
+      "id": "what-we-cannot-refund",
+      "title": "What we cannot refund",
+      "body": "We do not refund periods you simply chose not to use, or a month consumed before you cancelled. That is why the free generator exists: you can make and download watermark-free faces, set gender, age and expression as you like, at no cost, before deciding whether any paid plan — or commercial use of its high-resolution renders — is worth it to you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I stop the next charge?",
+      "answer": "Cancel in your account settings. Cancellation takes effect right away: no further charge is made, and your plan stays active until the end of the period you already paid for."
+    },
+    {
+      "question": "What happens to unused hd renders if I cancel?",
+      "answer": "They remain available until the paid period ends, then expire with the plan. They do not carry over or pay out."
+    },
+    {
+      "question": "Can I get the first month's $1.99 refunded?",
+      "answer": "Yes, on the same terms as any charge: within 14 days, through the contact form, if the renders did not work or the charge was made in error."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Refund Policy",
-    "dateModified": "2026-12-14"
+    "url": "https://aifacegenerator.org/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Generator",
+      "url": "https://aifacegenerator.org/"
+    }
   }
 }

@@ -1,25 +1,59 @@
 {
   "title": "Cookie Policy — AI Face Generator",
-  "description": "Cookie Policy for AI Face Generator: data practices, commitments, and how to reach the operator.",
+  "description": "How AI Face Generator uses cookies: session and preference cookies only, no advertising trackers, and how to control them in your browser.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for AI Face Generator. Practices change only after this page is updated.",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-store",
+      "title": "Cookies this site sets",
+      "body": "AI Face Generator sets a small number of cookies so the site can keep you signed in and remember your choices. The free face tool itself needs none of them: it runs on your own device, and the synthetic human face it draws never touches our server.",
+      "items": [
+        {
+          "title": "Session cookie",
+          "body": "Keeps a signed-in customer logged in while they use their plan. It is deleted when you sign out or close your browser."
+        },
+        {
+          "title": "Preference cookie",
+          "body": "Remembers the gender, age and expression settings you chose last time, so the tool opens the way you left it."
+        },
+        {
+          "title": "Payment provider cookies",
+          "body": "During checkout, our payment processor may set its own cookies to process the payment securely. We do not control those cookies and never see your card details."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "no-ads-trackers",
+      "title": "No advertising or tracking cookies",
+      "body": "We do not run advertising networks, social pixels or cross-site trackers, so there is no consent banner to click through. No cookie on this site follows you to other websites or builds a profile of you."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "How to control cookies",
+      "body": "Every browser lets you block or delete cookies from its privacy settings. Blocking the session cookie means you cannot stay signed in to a paid plan, but the free generator and its watermark-free PNG download keep working exactly as before. To ask us to confirm or delete what we hold about your account, write to us through the [contact form](/contact/) or see [our privacy policy](/privacy/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to accept cookies to generate a face?",
+      "answer": "No. The generator works with cookies blocked, because it runs entirely in your browser. Cookies only matter when you sign in to a paid plan or want your settings remembered."
+    },
+    {
+      "question": "Do you share cookie data with anyone?",
+      "answer": "No. We do not sell or share cookie data. The only third-party cookies you may meet are the payment provider's during checkout, governed by that provider's own policy."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-14"
+    "url": "https://aifacegenerator.org/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Generator",
+      "url": "https://aifacegenerator.org/"
+    }
   }
 }

@@ -1,15 +1,26 @@
 {
   "available": [
-    "/images/entities/generated-photos-pricing.svg",
-    "/images/entities/faceai-pricing.svg",
-    "/images/entities/tpdne-sale.svg",
-    "/images/entities/fotor-pricing.svg",
-    "/images/entities/cloud-hd-exports.svg",
-    "/images/entities/resolution.svg",
-    "/images/entities/where-the-face-is-made.svg",
-    "/images/entities/watermark.svg",
-    "/images/entities/commercial-use.svg",
-    "/images/entities/exports-expire.svg"
+    "/images/entities/age-child-neutral.svg",
+    "/images/entities/age-teen-smiling.svg",
+    "/images/entities/age-twenties-neutral.svg",
+    "/images/entities/age-thirties-serious.svg",
+    "/images/entities/age-forties-smiling.svg",
+    "/images/entities/age-fifties-neutral.svg",
+    "/images/entities/age-random.svg",
+    "/images/entities/plan-price.svg",
+    "/images/entities/plan-quota.svg",
+    "/images/entities/plan-input.svg",
+    "/images/entities/plan-resolution.svg",
+    "/images/entities/plan-runtime.svg",
+    "/images/entities/plan-intro.svg",
+    "/images/entities/plan-renders.svg",
+    "/images/entities/plan-price-today.svg",
+    "/images/entities/plan-renewal.svg",
+    "/images/entities/plan-cost-per-render.svg",
+    "/images/entities/plan-free-tool.svg",
+    "/images/entities/plan-watermark.svg",
+    "/images/entities/plan-pro.svg",
+    "/images/entities/plan-studio.svg"
   ],
   "missing": []
 }
