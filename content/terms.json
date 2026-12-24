@@ -1,6 +1,6 @@
 {
   "title": "Terms — AI Face Generator",
-  "description": "Terms of use for AI Face Generator: what the faces may be used for, the commercial use license, and what is not permitted.",
+  "description": "Terms of use for AI Face Generator: what the faces may be used for, the commercial use license, what is not permitted, and how content is reviewed.",
   "h1": "Terms of use",
   "heroText": "",
   "ctas": [],
@@ -13,7 +13,7 @@
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "This is a fake face generator, not an identity tool. You may not use its output to misrepresent a real person, to impersonate anyone, or in anything unlawful. You may not resell the output as a dataset or train other systems on it without a separate arrangement."
+      "body": "This is a fake face generator, not an identity tool. You may not use its output to misrepresent a real person, to impersonate anyone, or in anything unlawful. You may not resell the output as a dataset or train other systems on it without a separate arrangement.\n\nProhibited content. You may not use the service to create, request or distribute content that is sexual or Not Safe For Work (NSFW); violent or gory; hateful or harassing, including attacks on people for their race, ethnicity, religion, gender, sexuality or disability; sexual or otherwise unsafe content involving minors, including any depiction that sexualises a child; non-consensual intimate imagery (NCII) or any imagery intended to degrade, shame or expose a real person sexually; content that infringes copyright, trademark or other rights of others; deepfakes of real public or private figures intended to deceive; or content that breaks any applicable law.\n\nReview and enforcement. Prompts and outputs are screened automatically, and reported content is reviewed by a human moderator. Content that breaks these rules is removed, and the responsible account is warned, limited or permanently banned depending on how serious or repeated the violation is. We aim to act on reports within 48 hours; illegal content, especially anything involving minors, is actioned immediately and reported to the relevant authorities where required.\n\nHow to report. If you see output from this tool used in a way that breaks these rules, report it through the [contact page](/contact/) or by email to hello@aifacegenerator.org. Include the image or a link and a short description; reports are treated confidentially and we do not publish reporter identities."
     },
     {
       "id": "commercial-license",
