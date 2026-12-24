@@ -20,7 +20,6 @@ type ItemLike = { title?: string; body?: string };
 export default function AvatarPage({ content, config }: NativeRouteProps) {
   const page = sanitizePageContent(content);
   const t = uiStringsFor(config.language);
-  const hdHref = page.ctas.find((cta) => cta.href.includes("pricing"))?.href ?? "/pricing/";
   // The closing back to the tool renders last, after the FAQ, so the page ends
   // with the way back to the generator rather than with the question list.
   const closing = page.sections.find((section) => section.id === "next-step");
@@ -52,7 +51,7 @@ export default function AvatarPage({ content, config }: NativeRouteProps) {
             ) : null}
             <p className="ss-hero-hint">Pick gender, age and expression, press Generate — the 256×256 PNG downloads straight from your browser.</p>
           </div>
-          <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} variant="avatar" /></div>
+          <div className="ss-hero-tool"><FaceTool strings={t} variant="avatar" /></div>
           <div className="ss-hero-intro">
             <p>{page.heroText}</p>
             <p>

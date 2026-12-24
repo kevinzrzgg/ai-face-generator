@@ -27,7 +27,7 @@ export default function ProfileExamples({ items }: { items: ItemLike[] }) {
     // The first two faces match their cards' parameters; the third is whatever
     // the generator draws next — the "Random draw" card, exactly as labelled.
     const genders = ["female", "male"] as const;
-    const ages = ["young", "middle", "old"] as const;
+    const ages = ["young", "adult", "old"] as const;
     const emotions = ["neutral", "happy", "surprised", "sad"] as const;
     const random: FaceParams = {
       gender: genders[Math.floor(Math.random() * genders.length)],

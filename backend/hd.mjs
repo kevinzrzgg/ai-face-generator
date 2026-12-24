@@ -1,127 +1,102 @@
-// POST /api/generate/hd — the one business route in the backend contract.
-// A signed-in paid account trades one unit of its HD allowance for a
-// 1024x1024 PNG: the model runs on OpenAI (gpt-image-1, api.openai.com —
-// the PRD's image-generation provider), the PNG lands in R2 (EXPORTS) and
-// the answer carries a signed URL good for a short window. Free use never
-// reaches this route — the free tool runs entirely on the visitor's device,
-// with no upload and no call.
+// POST /api/render/hd-face — the plan's one metered route (backend
+// contract). A signed-in Pro or Studio account trades one unit of its
+// monthly allowance for a 1024x1024 PNG from OpenAI (api.openai.com): the
+// picture comes back in the answer as base64 and nothing is stored — the
+// prompt passes through and is never written down, and browser faces are
+// stored nowhere at all. A buyer of the retired one-off pack keeps their
+// granted credits, metered by the same allowance row. Anonymous and free
+// accounts are refused with the upgrade pointer; the free 256px tool runs
+// entirely in the visitor's browser and never calls this route.
 import { jsonResponse, monthPeriod } from "./respond.mjs";
 import { currentUser } from "./auth.mjs";
-import { TIERS, usageCount } from "./pay.mjs";
+import { TIERS, usageCount, bumpAllowance } from "./pay.mjs";
 
-const GENDERS = ["female", "male"];
-const AGES = ["young", "middle", "old"];
-const EMOTIONS = ["neutral", "happy", "sad", "surprised", "angry"];
-const IDEMPOTENCY_WINDOW_MS = 60_000;
-const HD_WIDTH = 1024;
-const HD_HEIGHT = 1024;
-const SIGNED_URL_TTL_SECONDS = 900;
+const MAX_PROMPT = 500;
+const HD_SIZE = "1024x1024";
 
-async function signedExportUrl(env, key) {
-  try {
-    // Presigned read on the R2 binding, for the purchasing account only and
-    // only for the window above.
-    const signed = await env.EXPORTS.createSignedUrl(key, { expiresIn: SIGNED_URL_TTL_SECONDS });
-    return signed?.url ?? null;
-  } catch {
-    return null;
-  }
-}
-
-async function bumpUsage(env, userId, period, metric = "hd_export") {
-  await env.DB.prepare(
-    "INSERT INTO usage_counters (user_id, period, metric, count) VALUES (?, ?, ?, 1) ON CONFLICT (user_id, period, metric) DO UPDATE SET count = count + 1",
-  ).bind(userId, period, metric).run();
-}
-
-async function remainingFor(env, user, tier, period) {
-  const used = await usageCount(env, user.userId, period);
-  if (tier.hd_credits) return Math.max(0, user.credits - used);
-  return Math.max(0, (tier.hd_allowance_monthly ?? 0) - used);
-}
-
-export async function generateHd(request, env, ctx) {
+export async function renderHdFace(request, env, ctx) {
   const user = await currentUser(request, env);
-  if (!user) return jsonResponse({ error: "unauthorized" }, 401);
-
-  const tier = TIERS[user.tier] ?? TIERS.free;
-  const meteredByPack = Boolean(tier.hd_credits);
-  if (!tier.hd_allowance_monthly && !meteredByPack) {
-    return jsonResponse({ error: "upgrade_required", detail: "hd export is a paid feature", upgrade_url: "/pricing/" }, 402);
+  if (!user) {
+    return jsonResponse({ error: "auth_required", detail: "Sign in with Google to render in HD." }, 401);
   }
 
-  let body;
-  try { body = await request.json(); } catch { body = null; }
-  const seed = Number(body?.seed);
-  const gender = String(body?.gender ?? "");
-  const age = String(body?.age ?? "");
-  const emotion = String(body?.emotion ?? "");
-  if (!Number.isInteger(seed) || seed < 0 || seed > 2147483647 ||
-      !GENDERS.includes(gender) || !AGES.includes(age) || !EMOTIONS.includes(emotion)) {
-    return jsonResponse({ error: "invalid_params", detail: "seed (integer), gender, age and emotion are required and must match the enums." }, 400);
+  const def = TIERS[user.tier] ?? TIERS.free;
+  // A retired pack buyer (tier "free", credits > 0) keeps spending their
+  // one-off credits against the same usage row.
+  const allowance = def.hd_render_monthly > 0
+    ? def.hd_render_monthly
+    : Number(user.credits ?? 0) > 0
+      ? Number(user.credits)
+      : 0;
+  if (allowance <= 0) {
+    return jsonResponse({
+      error: "upgrade_required",
+      detail: "hd renders need a Pro or Studio plan",
+      upgrade_url: "/pricing/",
+    }, 403);
+  }
+
+  let body = null;
+  try {
+    body = await request.json();
+  } catch {
+    body = null;
+  }
+  const prompt = typeof body?.prompt === "string" ? body.prompt.trim() : "";
+  if (!prompt) {
+    return jsonResponse({ error: "invalid_request", detail: "prompt is required" }, 400);
+  }
+  if (prompt.length > MAX_PROMPT) {
+    return jsonResponse({ error: "invalid_request", detail: `prompt is limited to ${MAX_PROMPT} characters` }, 400);
   }
 
   const period = monthPeriod();
-
-  // Idempotency (contract): seed+user deduped within the 60s window replays
-  // the same response without a new count.
-  try {
-    const recent = await env.DB.prepare(
-      "SELECT r2_key, created_at FROM hd_exports WHERE user_id = ? AND seed = ? ORDER BY created_at DESC LIMIT 1",
-    ).bind(user.userId, seed).first();
-    if (recent?.r2_key && Date.now() - Date.parse(recent.created_at) < IDEMPOTENCY_WINDOW_MS) {
-      const downloadUrl = await signedExportUrl(env, recent.r2_key);
-      if (downloadUrl) {
-        return jsonResponse({
-          download_url: downloadUrl, seed, width: HD_WIDTH, height: HD_HEIGHT,
-          remaining: await remainingFor(env, user, tier, period), replayed: true,
-        });
-      }
-    }
-  } catch { /* the replay check is best-effort */ }
-
-  // The allowance is checked before any call out and refuses over it.
-  const used = await usageCount(env, user.userId, period);
-  if (meteredByPack) {
-    if (user.credits <= 0) return jsonResponse({ error: "over_limit", detail: "hd_export allowance exhausted", reset: "buy another pack" }, 429);
-  } else if (used >= tier.hd_allowance_monthly) {
-    return jsonResponse({ error: "over_limit", detail: "monthly hd_export allowance exhausted", reset: "next billing period" }, 429);
+  const used = await usageCount(env, user.userId, period, "hd_render");
+  if (used >= allowance) {
+    return jsonResponse({
+      error: "limit_reached",
+      detail: "allowance exhausted, resets monthly",
+      remaining: 0,
+      reset: "the allowance resets at the start of the next billing month",
+    }, 429);
   }
 
-  if (!env.OPENAI_API_KEY) return jsonResponse({ error: "api_key_missing", detail: "the paid HD export needs the owner's OPENAI_API_KEY on the Worker" }, 503);
-  if (!env.EXPORTS) return jsonResponse({ error: "exports_storage_missing" }, 503);
+  if (!env.OPENAI_API_KEY) {
+    // Not a build blocker: the owner adds OPENAI_API_KEY in Studio and the
+    // lane turns on by itself; until then this is the honest answer.
+    return jsonResponse({ error: "openai_not_connected", detail: "the HD render lane has no model key yet" }, 503);
+  }
 
-  // The model call: OpenAI gpt-image-1 at api.openai.com (the PRD's
-  // image-generation provider). OPENAI_HD_MODEL lets the owner point the
-  // route at another OpenAI image model; OPENAI_BASE_URL at a compatible
-  // service. The call is synchronous — the answer carries the PNG itself.
-  const genderLabel = { female: "woman", male: "man" }[gender];
-  const ageLabel = { young: "young adult", middle: "middle-aged", old: "elderly" }[age];
-  const emotionLabel = { neutral: "neutral", happy: "smiling", sad: "sad", surprised: "surprised", angry: "angry" }[emotion];
-  const prompt = `Studio portrait photograph of a ${ageLabel} ${genderLabel} with a ${emotionLabel} expression, head and shoulders, front facing, soft even studio lighting, plain light background, sharp focus, photorealistic. Face variation seed ${seed}.`;
   let modelResponse;
   try {
     modelResponse = await fetch(`${env.OPENAI_BASE_URL || "https://api.openai.com/v1"}/images/generations`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: env.OPENAI_HD_MODEL || "gpt-image-1", prompt, n: 1, size: `${HD_WIDTH}x${HD_HEIGHT}` }),
+      headers: {
+        Authorization: `Bearer ${env.OPENAI_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: env.OPENAI_HD_MODEL || "gpt-image-1",
+        prompt,
+        n: 1,
+        size: HD_SIZE,
+      }),
+      signal: AbortSignal.timeout(120000),
     });
   } catch {
-    return jsonResponse({ error: "hd_generation_failed", detail: "model_unreachable" }, 502);
+    return jsonResponse({ error: "hd_render_failed", detail: "model_unreachable" }, 502);
   }
-  if (!modelResponse.ok) return jsonResponse({ error: "hd_generation_failed", detail: `model_http_${modelResponse.status}` }, 502);
+  if (!modelResponse.ok) {
+    return jsonResponse({ error: "hd_render_failed", detail: `model_http_${modelResponse.status}` }, 502);
+  }
   const modelBody = await modelResponse.json().catch(() => null);
-  const b64 = modelBody?.data?.[0]?.b64_json;
-  if (typeof b64 !== "string" || b64.length === 0) return jsonResponse({ error: "hd_generation_failed", detail: "no_output" }, 502);
-  const bytes = Buffer.from(b64, "base64");
+  const b64 = typeof modelBody?.data?.[0]?.b64_json === "string" ? modelBody.data[0].b64_json : null;
+  const mime = typeof modelBody?.data?.[0]?.mime_type === "string" ? modelBody.data[0].mime_type : "image/png";
+  if (!b64) {
+    return jsonResponse({ error: "hd_render_failed", detail: "no_output" }, 502);
+  }
 
-  const r2Key = `hd_${seed}_${crypto.randomUUID()}.png`;
-  await env.EXPORTS.put(r2Key, bytes, { httpMetadata: { contentType: "image/png" } });
-  try {
-    await env.DB.prepare("INSERT INTO hd_exports (id, user_id, seed, params, r2_key, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(crypto.randomUUID(), user.userId, seed, JSON.stringify({ gender, age, emotion }), r2Key, new Date().toISOString()).run();
-    await bumpUsage(env, user.userId, period);
-  } catch { /* the PNG exists; a late meter is better than failing the buyer */ }
-
-  return jsonResponse({ download_url: await signedExportUrl(env, r2Key), seed, width: HD_WIDTH, height: HD_HEIGHT, remaining: await remainingFor(env, user, tier, period) });
+  // Meter the one unit only once the render really came back.
+  const remaining = await bumpAllowance(env, user.userId, period, "hd_render", allowance);
+  return jsonResponse({ image_base64: b64, mime, remaining });
 }

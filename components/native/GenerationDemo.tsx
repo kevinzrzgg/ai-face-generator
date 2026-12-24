@@ -18,7 +18,7 @@ type Panel = {
 };
 
 const AVATAR_REQUEST: FaceParams = { gender: "female", age: "young", emotion: "happy", seed: 128731 };
-const RANDOM_PRESS: FaceParams = { gender: "male", age: "middle", emotion: "neutral", seed: 483920 };
+const RANDOM_PRESS: FaceParams = { gender: "male", age: "adult", emotion: "neutral", seed: 483920 };
 
 function faceAlt(result: FaceResult): string {
   const p = result.params;

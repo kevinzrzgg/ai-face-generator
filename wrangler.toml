@@ -48,7 +48,8 @@ SHIPSITE_PUBLIC_SALES_ALLOWED = "1"
 # email_provider_not_configured for the missing from-address and nothing is
 # sent.
 # The EXPORTS R2 binding waits until the account's R2 is enabled (API 10042,
-# 2026-12-14); POST /api/generate/hd answers 503 exports_storage_missing then.
+# 2026-12-14); POST /api/render/hd-face answers 503 exports_storage_missing
+# until then.
 
 [env.preview]
 name = "ai-face-generator-preview"

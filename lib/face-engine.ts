@@ -9,7 +9,7 @@
 // output size), supersampled so edges stay smooth.
 
 export type Gender = "female" | "male";
-export type Age = "young" | "middle" | "old";
+export type Age = "young" | "adult" | "old";
 export type Emotion = "neutral" | "happy" | "sad" | "surprised" | "angry";
 
 export type FaceParams = {
@@ -68,7 +68,7 @@ function hashParams(seed: number, gender: Gender, age: Age, emotion: Emotion): n
   h = Math.imul(h ^ 0x9e3779b9, 0x85ebca6b) >>> 0;
   h ^= gender === "male" ? 0x27d4eb2f : 0x165667b1;
   h = Math.imul(h, 0xc2b2ae35) >>> 0;
-  h ^= age === "young" ? 0x3c6ef372 : age === "middle" ? 0x7673262f : 0x5ad2ce9d;
+  h ^= age === "young" ? 0x3c6ef372 : age === "adult" ? 0x7673262f : 0x5ad2ce9d;
   h = Math.imul(h, 0x27220a95) >>> 0;
   h ^= emotion === "neutral" ? 0x49b39f2f : emotion === "happy" ? 0x8d3fb3ab : emotion === "sad" ? 0x2c1b3c6d : emotion === "surprised" ? 0xa1e35b7f : 0x6d84c5b9;
   h = Math.imul(h, 0x9e3779b1) >>> 0;
@@ -151,12 +151,12 @@ type HairStyle = "crop" | "sidepart" | "buzz" | "curly" | "long" | "bob" | "bun"
 
 const FEMALE_HAIR: Record<Age, readonly HairStyle[]> = {
   young: ["long", "long", "bob", "bun", "curly", "ponytail"],
-  middle: ["long", "bob", "bun", "curly", "ponytail"],
+  adult: ["long", "bob", "bun", "curly", "ponytail"],
   old: ["bob", "bun", "curly", "long"],
 };
 const MALE_HAIR: Record<Age, readonly HairStyle[]> = {
   young: ["crop", "crop", "sidepart", "curly", "buzz"],
-  middle: ["crop", "sidepart", "receding", "buzz", "curly"],
+  adult: ["crop", "sidepart", "receding", "buzz", "curly"],
   old: ["receding", "bald", "crop", "sidepart"],
 };
 
@@ -424,7 +424,7 @@ export function drawFace(ctx: CanvasRenderingContext2D, params: FaceParams, size
       ctx.stroke();
       ctx.globalAlpha = 1;
     }
-  } else if (params.age === "middle") {
+  } else if (params.age === "adult") {
     ctx.globalAlpha = 0.08;
     ctx.beginPath();
     ctx.moveTo(cx - 30, browY - 24);

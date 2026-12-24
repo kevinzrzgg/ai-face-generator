@@ -18,7 +18,6 @@ type ItemLike = { title?: string; body?: string };
 export default function BabyFacePage({ content, config }: NativeRouteProps) {
   const page = sanitizePageContent(content);
   const t = uiStringsFor(config.language);
-  const hdHref = page.ctas.find((cta) => cta.href.includes("pricing"))?.href ?? "/pricing/";
   // The strategy commits this page to showing when its content was last
   // checked; the date comes from the page's own content, not the build day.
   const raw = content as Record<string, unknown>;
@@ -50,7 +49,7 @@ export default function BabyFacePage({ content, config }: NativeRouteProps) {
             ) : null}
             <p className="ss-hero-hint">Pick gender, age and expression, press Generate — a 256×256 PNG downloads straight from your browser.</p>
           </div>
-          <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} variant="baby" /></div>
+          <div className="ss-hero-tool"><FaceTool strings={t} variant="baby" /></div>
           <div className="ss-hero-intro"><p>{page.heroText}</p></div>
         </section>
         {sections.map((section) => {

@@ -10,31 +10,26 @@
    ========================================================================== */
 
 @font-face {
-  font-family: "Young Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/young-serif-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Albert Sans";
+  font-family: "Outfit";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("/fonts/albert-sans-latin.woff2") format("woff2");
+  src: url("/fonts/outfit-latin-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/figtree-latin-var.woff2") format("woff2");
 }
 
 :root {
-  --surface-deep: #1c1611;
-  --surface-raised: #362c24;
-  --text-body: #e9dfd7;
-  --text-faint: #a5968b;
-  --green: #9db08a;
-  --danger: #ffb4a8;
-  --accent-hover: #ff7d72;
-  --accent-active: #e4564b;
+  /* the ground ink: light on the deep celadon ground (8.8:1 on #0c4f56);
+     the retune block below re-maps every other legacy name this sheet uses,
+     and the dark card ink family flips --text on every white surface */
+  --text: #f4fbfa;
   --radius-small: 10px;
-  --font-body: var(--font);
   /* the shared reading measure: 45–75 characters a line at every reading size */
   --ss-measure-text: 680px;
 }
@@ -49,11 +44,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3, h4 {
-  font-weight: 400;
+  font-weight: 700;
+  font-family: var(--font-display);
 }
-h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1.05; }
-h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.16; }
-h3 { font-size: 20px; line-height: 1.3; }
+h1 { font-size: clamp(26px, 3vw, 32px); line-height: 1.2; }
+h2 { font-size: clamp(23px, 2.4vw, 28px); line-height: 1.25; }
+h3 { font-size: 19px; line-height: 1.35; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -61,12 +57,12 @@ h3 { font-size: 20px; line-height: 1.3; }
   border-radius: 3px;
 }
 a {
-  color: var(--accent);
+  color: var(--link, var(--accent));
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-underline-offset: 3px;
 }
-a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+a:hover { color: var(--link-hover, var(--accent-hover)); text-decoration-color: currentColor; }
 
 /* ---- skip link ------------------------------------------------------- */
 /* Visually hidden inside the viewport box (never parked off-screen at
@@ -104,13 +100,13 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--text);
+  color: #f4fbfa;
   text-decoration: none;
   font-family: var(--font-display);
   font-size: 17px;
   letter-spacing: 0.01em;
 }
-.ss-brand:hover { color: var(--text); }
+.ss-brand:hover { color: #f4fbfa; }
 .ss-brand-mark { display: inline-flex; }
 .ss-header-nav { gap: 26px; }
 .ss-header-nav a {
@@ -119,19 +115,20 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
   font-size: 15px;
   padding: 9px 2px;
 }
-.ss-header-nav a:hover { color: var(--text); }
-.ss-header-nav a[aria-current="page"] { color: var(--accent); }
+.ss-header-nav a:hover { color: #f4fbfa; }
+.ss-header-nav a[aria-current="page"] { color: var(--link); }
 .ss-header-menu summary { color: var(--text-quiet); padding: 8px; cursor: pointer; }
-.ss-header-menu summary:hover { color: var(--text); }
+.ss-header-menu summary:hover { color: #f4fbfa; }
 .ss-header-drawer a { color: var(--text-quiet); text-decoration: none; font-size: 15px; padding: 10px 4px; display: block; }
-.ss-header-drawer a:hover, .ss-header-drawer a[aria-current="page"] { color: var(--text); }
-.ss-header-drop a { color: var(--text-quiet); text-decoration: none; font-size: 15px; display: block; padding: 9px 4px; }
+.ss-header-drawer a:hover, .ss-header-drawer a[aria-current="page"] { color: #f4fbfa; }
+.ss-header-drop a { color: #3c5450; text-decoration: none; font-size: 15px; display: block; padding: 9px 4px; }
+.ss-header-drop a:hover { color: var(--ink); }
 .ss-header-group summary { color: var(--text-quiet); cursor: pointer; list-style: none; font-size: 15px; padding: 9px 2px; }
-.ss-header-group summary:hover { color: var(--text); }
-.ss-header-drop { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-small); padding: 8px 14px; min-width: 180px; box-shadow: 0 12px 28px rgba(0,0,0,0.4); }
+.ss-header-group summary:hover { color: #f4fbfa; }
+.ss-header-drop { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-small); padding: 8px 14px; min-width: 180px; box-shadow: 0 12px 28px rgba(0,0,0,0.4); }
 
 /* ---- footer ---------------------------------------------------------- */
-.ss-footer { background: var(--surface); margin-top: 40px; }
+.ss-footer { background: var(--card); margin-top: 40px; }
 .ss-footer-title {
   font-family: var(--font-body);
   font-size: 13.5px;
@@ -158,39 +155,50 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 .ss-hero-intro { max-width: 640px; margin: 28px auto 0; padding-bottom: 56px; }
 .ss-hero-intro p { color: var(--text-quiet); text-align: center; font-size: 16px; margin: 0; }
 
-/* the tool: one left alignment for everything inside it */
+/* the tool: one left alignment for everything inside it; the comp draws two
+   parts side by side (controls | result), the HD fold and the offer below */
 .ss-tool {
-  display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 1.08fr);
-  grid-template-areas: "body result foot";
-  gap: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
   padding: 24px;
   border: 1px solid var(--line);
   text-align: left;
 }
-.ss-tool-body { display: flex; flex-direction: column; gap: 18px; min-width: 0; grid-area: body; }
-.ss-tool-foot { display: flex; flex-direction: column; gap: 12px; min-width: 0; grid-area: foot; }
-.ss-result { grid-area: result; }
+.ss-tool-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 26px;
+  min-width: 0;
+}
+.ss-tool-foot { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ss-result { min-width: 0; }
 .ss-tool-part { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 /* stacked in the tool's narrow input column; the contact form's own
    .ss-form-grid rule (later in this file) re-grids its fields in two */
-.ss-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.ss-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ss-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .ss-field-label { font-size: 13.5px; color: var(--text-quiet); }
 .ss-field-control {
   width: 100%;
+  min-height: 48px;
   padding: 10px 12px;
-  font-size: 15.5px;
+  font-size: 18px;
+  font-weight: 600;
   font-family: var(--font-body);
+  color: var(--ink);
+  background: #ffffff;
+  border: 2px solid #2c6a6e;
+  border-radius: 10px;
 }
 select.ss-field-control {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23c9bfb4' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232c6a6e' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 12px center;
-  padding-right: 34px;
+  background-position: right 14px center;
+  padding-right: 40px;
 }
-.ss-field-control:hover { border-color: #a08a72; }
-.ss-field-control:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ss-field-control:hover { border-color: #17504f; }
+.ss-field-control:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 textarea.ss-field-control { min-height: 150px; resize: vertical; line-height: 1.55; }
 
 .ss-actions { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
@@ -202,22 +210,27 @@ textarea.ss-field-control { min-height: 150px; resize: vertical; line-height: 1.
 .ss-seed-field input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 button.ss-primary {
   height: 52px;
-  padding: 0 34px;
-  font-size: 17px;
+  padding: 0 24px;
+  font-size: 16.8px;
+  font-weight: 700;
   font-family: var(--font-body);
   cursor: pointer;
-  border: none;
+  border: 2px solid #b84318;
+  border-radius: 10px;
 }
 button.ss-primary:active { background: var(--accent-active); filter: none; }
-button.ss-primary:disabled { opacity: 0.55; cursor: default; filter: none; }
+button.ss-primary:disabled { opacity: 0.55; cursor: not-allowed; filter: none; }
 a.ss-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 52px;
-  padding: 0 34px;
-  font-size: 17px;
+  padding: 0 24px;
+  font-size: 16.8px;
+  font-weight: 700;
   text-decoration: none;
+  border: 2px solid #b84318;
+  border-radius: 10px;
 }
 main a.ss-primary { color: var(--on-accent, #1c1611); }
 main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1611); }
@@ -327,6 +340,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 .ss-result-data summary:hover { color: var(--text); }
 .ss-result-data pre {
   background: var(--surface-deep);
+  color: #d3e3e1;
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 10px 12px;
@@ -354,7 +368,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 .ss-use-chip:hover { border-color: var(--accent); color: var(--text); }
 .ss-use-chip[aria-pressed="true"] {
   border-color: var(--accent);
-  color: var(--text);
+  color: var(--on-accent);
   background: var(--surface-raised);
 }
 .ss-use-skip { font-size: 12.5px; color: var(--text-faint); margin: 0; }
@@ -395,7 +409,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 .ss-lead, .ss-faq-answer, .ss-page-updated { max-inline-size: var(--ss-measure-text); }
 
 /* ---- sections --------------------------------------------------------- */
-.ss-band { background: var(--surface); }
+.ss-band { background: var(--card); }
 .ss-head h2 { margin: 0; }
 .ss-lead { color: var(--text-quiet); }
 .ss-flow { display: flex; flex-direction: column; gap: 14px; }
@@ -415,7 +429,7 @@ main a.ss-primary:hover { filter: brightness(1.06); color: var(--on-accent, #1c1
 main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 .ss-faq { display: flex; flex-direction: column; gap: 10px; }
 .ss-faq-item {
-  background: var(--surface);
+  background: var(--card);
   border-radius: var(--radius-small);
   border-block-end: 0;
   padding: 16px 20px;
@@ -471,7 +485,7 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
   flex-direction: column;
   gap: 12px;
 }
-.ss-plan[data-featured] { background: #342a23; }
+.ss-plan[data-featured] { background: var(--surface-deep); }
 .ss-plan-name { font-size: 21px; margin: 0; }
 .ss-plan-price { display: flex; align-items: baseline; gap: 8px; margin: 0; flex-wrap: wrap; }
 .ss-plan-amount { font-size: 40px; font-family: var(--font-display); line-height: 1.1; }
@@ -527,6 +541,8 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
    the 45–75 the reading measure asks for. */
 .ss-plan-body { font-size: 14px; line-height: 1.55; color: var(--text-body); margin: 12px 0 0; }
 .ss-plan-tag { font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 0 10px; }
+/* the featured card's tag sits on the deep panel: light celadon ink */
+.ss-plan[data-featured] .ss-plan-tag { color: var(--green); }
 .ss-plan-column { display: flex; flex-direction: column; gap: 14px; }
 .ss-plan-column-name { font-family: var(--font-display); font-size: 19px; margin: 0; max-inline-size: var(--ss-lead); }
 .ss-plan-set { display: flex; flex-direction: column; gap: 14px; }
@@ -570,7 +586,7 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 .ss-plan-option {
   display: flex; flex-direction: column; gap: 2px;
   padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;
-  background: var(--surface); cursor: pointer;
+  background: var(--card); cursor: pointer;
 }
 .ss-plan-options .ss-plan-option { width: 100%; }
 .ss-plan-option-size { font-size: 14px; color: var(--text-body); }
@@ -601,9 +617,8 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
   font-size: 14.5px;
   font-weight: 600;
   color: var(--text-quiet);
-  background: var(--surface);
+  background: var(--card);
 }
-.ss-col-featured { background: rgba(255, 106, 94, 0.08); }
 @media (max-width: 860px) {
   .ss-pricing { grid-template-columns: 1fr; }
   .ss-pricing-head-row { align-items: flex-start; }
@@ -629,13 +644,10 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
 
 /* ---- responsive -------------------------------------------------------- */
 @media (max-width: 900px) {
-  .ss-tool {
-    grid-template-columns: 1fr;
-    grid-template-areas: "body" "result" "foot";
-    gap: 22px;
-  }
+  .ss-tool { gap: 18px; }
+  .ss-tool-body { grid-template-columns: 1fr; }
   .ss-fields { grid-template-columns: 1fr; }
-  .ss-hero-head h1 { font-size: 34px; }
+  .ss-hero-head h1 { font-size: 25px; }
   .ss-result { min-height: 280px; }
   .ss-result-card { width: 200px; height: 200px; }
   .ss-header-nav { gap: 16px; }
@@ -723,7 +735,7 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
   margin-top: 8px;
 }
 .ss-contact-aside {
-  background: var(--surface);
+  background: var(--card);
   border-radius: var(--radius);
   padding: 24px;
   position: sticky;
@@ -794,4 +806,148 @@ p, li, figcaption, dd { text-wrap: pretty; }
 .ss-table :is(th, td):first-child { min-width: 12em; }
 @media (max-width: 640px) {
   .ss-plainlist { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   The celadon retune (approved design: celadon ground #0c4f56, cool-white
+   cards #f3f7f6, ink #10282b on cards, light celadon inks on the ground,
+   Outfit headings, Figtree body). Declared after the warm tokens above,
+   these re-map every legacy name this sheet uses, and flip the ink family
+   to the dark card set wherever a white surface paints.
+   ========================================================================== */
+:root {
+  /* the ground speaks the light ink set: the recipe's --text is the ground
+     ink (#f4fbfa on #0c4f56, 8.8:1); the dark card ink family re-maps it on
+     every white surface below */
+  --link-hover: #c9e9e6;
+  --text-body: #d3e3e1;
+  --text-quiet: #b9d2cf;
+  --text-faint: #a2c1bd;
+  --ink: #10282b;           /* card ink on the cool-white surfaces (14:1) */
+  --ink-quiet: #3c5450;
+  --ink-faint: #5a736f;
+  --card: #f4faf9;
+  --surface-alt: #dcefed;
+  --surface-deep: #072f34;
+  --surface-raised: #0b454c;
+  --line: #2c6a6e;
+  --line-soft: color-mix(in srgb, var(--secondary) 22%, var(--background));
+  --line-card: color-mix(in srgb, var(--ink) 14%, var(--card));
+  --line-card-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+  --accent-hover: #c94a1c;
+  --accent-active: #a83b14;
+  --ring: #e25b2a;
+  --link: #9ed8d2;
+  --green: #90d6ad;
+  --danger: #ffb3a8;
+  --green-card: #146e46;
+  --danger-card: #a63a2e;
+  --font-body: "Figtree", system-ui, sans-serif;
+  --font-display: "Outfit", var(--font-body);
+  --radius: 16px;
+  --radius-small: 10px;
+  --radius-control: 10px;
+}
+/* White surfaces speak in the card ink family; the custom properties inherit,
+   so chips, plan rows, FAQ answers and error panels inside them follow. */
+.ss-band, .ss-tool, .ss-footer, .ss-faq-item, .ss-plan, .ss-plan-option,
+.ss-plan-cta, .ss-contact-aside, .ss-header-drop, .ss-use-chip,
+.ss-figure-chip, .ss-figure-step, .ss-cards > *, .ss-col-featured {
+  /* the surface sets its own ink (probe: "set the ink on the surface that
+     paints the ground"), so everything inside follows by inheritance */
+  color: var(--text);
+  /* literal inks so the flip reads per surface (probe measures literals,
+     not var() chains): card ink family on the cool-white surfaces */
+  --text: #10282b;
+  --text-body: #10282b;
+  --text-quiet: #3c5450;
+  --text-faint: #5a736f;
+  --link: #b84318;
+  --link-hover: #a83b14;
+  --line: var(--line-card);
+  --line-soft: var(--line-card-soft);
+  --green: #146e46;
+  --danger: #a63a2e;
+}
+.ss-flow a, .ss-figure-arrow, .ss-aside-item::before { color: var(--link); }
+.ss-secondary { color: var(--link); }
+.ss-secondary:hover { color: var(--link-hover); }
+a:focus-visible, button:focus-visible, select:focus-visible,
+input:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+button.ss-primary:hover, a.ss-primary:hover { background: var(--accent-hover); filter: none; }
+/* the tool reads as the design's white workbench card on the celadon ground */
+.ss-tool { background: var(--card); border-radius: var(--radius); }
+.ss-col-featured { background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.ss-result-card::after { background: color-mix(in srgb, var(--ink) 16%, var(--card)); }
+/* the featured plan card paints the deep teal, so it keeps the light ink set */
+.ss-plan[data-featured] {
+  --text: #f4fbfa;
+  --text-body: #d3e3e1;
+  --text-quiet: #b9d2cf;
+  --text-faint: #a2c1bd;
+  --link: #9ed8d2;
+  --link-hover: #c9e9e6;
+  --line: color-mix(in srgb, var(--secondary) 30%, transparent);
+  --green: #90d6ad;
+  --danger: #ffb3a8;
+}
+/* every plan card's button is the site's one primary: accent ground, light
+   label — on the featured deep-teal card and on white cards alike */
+.ss-plan .ss-plan-cta {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.ss-use-chip[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+/* One content edge: every section's container sits on the page's shared
+   1200px edge (the header, tool and footer edge), not on the kit's 80ch
+   measure track; data-brief sections keep the kit's title-beside-copy grid. */
+.ss-section > .ss-container,
+.ss-section[data-reading] > .ss-container {
+  grid-column: full;
+  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  margin-inline: auto;
+}
+.ss-section[data-reading]:not([data-brief]) > .ss-container {
+  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  margin-inline: auto;
+}
+/* The skip link sits inside the page's gutter, never on the screen edge. */
+.ss-skip { left: var(--ss-gutter, 16px); top: 12px; }
+
+/* the comp's ss-tool-more: the HD prompt render in one quiet fold inside the
+   white tool card; the free first screen stays clean above it */
+.ss-hd-teaser { font-size: 13px; color: var(--text-quiet); margin: 2px 0 0; }
+.ss-tool-more {
+  background: var(--surface-alt);
+  border-radius: var(--radius-small);
+  padding: 14px 16px;
+}
+.ss-tool-more summary {
+  cursor: pointer;
+  color: var(--text-quiet);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 4px 0;
+}
+.ss-tool-more summary:hover { color: var(--text); }
+.ss-tool-more[open] summary { margin-bottom: 12px; }
+.ss-hd-fields { display: flex; flex-direction: column; gap: 12px; }
+.ss-hd-result { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.ss-hd-result img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: var(--radius-small);
+  display: block;
+}
+@media (max-width: 900px) {
+  .ss-hd-result img { max-width: 100%; }
 }

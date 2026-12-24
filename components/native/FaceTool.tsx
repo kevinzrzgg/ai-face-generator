@@ -10,7 +10,6 @@ import { track } from "@/lib/shipsite-events";
 import { OfferCard } from "@/components/Paywall";
 import {
   fileNameFor,
-  parseSeed,
   randomSeed,
   renderFace,
   type Age,
@@ -26,11 +25,13 @@ type Option = { value: string; label: string };
 const GENDERS: Option[] = [
   { value: "female", label: "Female" },
   { value: "male", label: "Male" },
+  { value: "random", label: "Random" },
 ];
 const AGES: Option[] = [
   { value: "young", label: "Young" },
-  { value: "middle", label: "Middle-aged" },
+  { value: "adult", label: "Adult" },
   { value: "old", label: "Old" },
+  { value: "random", label: "Random" },
 ];
 const EMOTIONS: Option[] = [
   { value: "neutral", label: "Neutral" },
@@ -38,7 +39,21 @@ const EMOTIONS: Option[] = [
   { value: "sad", label: "Sad" },
   { value: "surprised", label: "Surprised" },
   { value: "angry", label: "Angry" },
+  { value: "random", label: "Random" },
 ];
+const GENDER_VALUES = ["female", "male"] as const;
+const AGE_VALUES = ["young", "adult", "old"] as const;
+const EMOTION_VALUES = ["neutral", "happy", "sad", "surprised", "angry"] as const;
+
+/** A "Random" choice resolves to a concrete value drawn from the seed, so the
+    same seed and choices still make the same face (the plate keeps the seed). */
+function resolveChoice<T extends string>(choice: T | "random", values: readonly T[], seed: number): T {
+  if (choice !== "random") return choice;
+  let h = (seed | 0) ^ 0x9e3779b9;
+  h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return values[((h ^ (h >>> 16)) >>> 0) % values.length];
+}
 const USE_CHIPS: { value: string; labelKey: keyof UiStrings }[] = [
   { value: "avatar", labelKey: "toolUseAvatar" },
   { value: "practice", labelKey: "toolUsePractice" },
@@ -80,20 +95,16 @@ function SelectField({ id, label, value, options, onChange }: {
 
 export default function FaceTool({
   strings: t,
-  hdHref,
   variant,
 }: {
   strings: UiStrings;
-  hdHref: string;
   /** A preset of the same engine: "avatar" and "profile" start at a young-adult, friendly portrait (the profile preset is the realistic face for a profile slot); "baby" at the youngest face with a soft expression. */
   variant?: "avatar" | "baby" | "profile";
 }) {
   const presetEmotion: Emotion = variant ? "happy" : "neutral";
-  const [gender, setGender] = useState<Gender>("female");
-  const [age, setAge] = useState<Age>("young");
-  const [emotion, setEmotion] = useState<Emotion>(presetEmotion);
-  const [seedText, setSeedText] = useState("");
-  const [seedError, setSeedError] = useState<string | null>(null);
+  const [gender, setGender] = useState<Gender | "random">("female");
+  const [age, setAge] = useState<Age | "random">("young");
+  const [emotion, setEmotion] = useState<Emotion | "random">(presetEmotion);
   const [state, setState] = useState<ToolState>("idle");
   const [stage, setStage] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -116,6 +127,12 @@ export default function FaceTool({
   const [resultOfferVisible, setResultOfferVisible] = useState(false);
   const [sample, setSample] = useState<FaceResult | null>(null);
   const [renderError, setRenderError] = useState<string | null>(null);
+  // The HD prompt render (hd-prompt-face): server-run, signed-in paid users.
+  // Every non-200 answer lands as an honest message beside this control.
+  const [hdPrompt, setHdPrompt] = useState("");
+  const [hdState, setHdState] = useState<"idle" | "working" | "done" | "error">("idle");
+  const [hdResult, setHdResult] = useState<{ dataUrl: string; remaining: number | null } | null>(null);
+  const [hdError, setHdError] = useState<string | null>(null);
   const [useTag, setUseTag] = useState<string | null>(null);
   const timers = useRef<number[]>([]);
 
@@ -136,9 +153,8 @@ export default function FaceTool({
     return clearTimers;
   }, [clearTimers, presetEmotion]);
 
-  const run = useCallback((seed: number, params?: { gender: Gender; age: Age; emotion: Emotion }) => {
+  const run = useCallback((seed: number, params?: { gender: Gender | "random"; age: Age | "random"; emotion: Emotion | "random" }) => {
     clearTimers();
-    setSeedError(null);
     setRenderError(null);
     setStage(0);
     setProgress(STAGE_PROGRESS[0]);
@@ -153,7 +169,12 @@ export default function FaceTool({
     });
     timers.current.push(window.setTimeout(() => {
       try {
-        const face = renderFace({ gender: params?.gender ?? gender, age: params?.age ?? age, emotion: params?.emotion ?? emotion, seed });
+        const face = renderFace({
+          gender: resolveChoice(params?.gender ?? gender, GENDER_VALUES, seed),
+          age: resolveChoice(params?.age ?? age, AGE_VALUES, seed),
+          emotion: resolveChoice(params?.emotion ?? emotion, EMOTION_VALUES, seed),
+          seed,
+        });
         setResult(face);
         setOfferMoment("result");
         setProgress(100);
@@ -173,32 +194,54 @@ export default function FaceTool({
     setGender("female");
     setAge("young");
     setEmotion(presetEmotion);
-    setSeedText("42");
     run(42, { gender: "female", age: "young", emotion: presetEmotion });
   }, [run, presetEmotion]);
 
+  // Each press draws a fresh seed (the plate under the face keeps it, so a
+  // result stays traceable to the parameters that made it).
   const onGenerate = useCallback(() => {
-    const text = seedText.trim();
-    if (text === "") {
-      // Empty seed field: each press draws from a fresh random seed.
-      run(randomSeed());
-      return;
-    }
-    const parsed = parseSeed(text);
-    if (parsed === null) {
-      setSeedError(t.toolSeedInvalid);
-      return;
-    }
-    run(parsed);
-  }, [run, seedText, t.toolSeedInvalid]);
-
-  // P1: random is off by default; this press keeps the visitor's gender, age
-  // and emotion and re-slaps a new plate number on the field, then draws.
-  const onRandom = useCallback(() => {
-    const seed = randomSeed();
-    setSeedText(String(seed));
-    run(seed);
+    run(randomSeed());
   }, [run]);
+
+  // The HD prompt render: POST /api/render/hd-face. The route decides
+  // entitlement server-side; every failure lands here, beside the control
+  // that caused it, and the free path above never depends on it.
+  const onHdRender = useCallback(async () => {
+    const prompt = hdPrompt.trim();
+    if (prompt === "") {
+      setHdError(t.toolPromptEmpty);
+      setHdState("error");
+      return;
+    }
+    setHdState("working");
+    setHdError(null);
+    setHdResult(null);
+    try {
+      const res = await fetch("/api/render/hd-face", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { image_base64: string; mime: string; remaining?: number };
+        setHdResult({
+          dataUrl: `data:${data.mime};base64,${data.image_base64}`,
+          remaining: typeof data.remaining === "number" ? data.remaining : null,
+        });
+        setHdState("done");
+        return;
+      }
+      if (res.status === 401) setHdError(t.toolHdSignIn);
+      else if (res.status === 403) setHdError(t.toolHdUpgrade);
+      else if (res.status === 429) setHdError(t.toolHdLimit);
+      else if (res.status === 503) setHdError(t.toolHdNotConnected);
+      else setHdError(t.toolHdNetworkError);
+      setHdState("error");
+    } catch {
+      setHdError(t.toolHdNetworkError);
+      setHdState("error");
+    }
+  }, [hdPrompt, t.toolPromptEmpty, t.toolHdSignIn, t.toolHdUpgrade, t.toolHdLimit, t.toolHdNotConnected, t.toolHdNetworkError]);
 
   // chg_ux_cc84689cab13667a: the result plate is a dead click today; when a
   // real result is showing (never the labelled sample), pressing it downloads
@@ -260,47 +303,15 @@ export default function FaceTool({
             <SelectField id="face-age" label={t.toolAgeLabel} value={age} options={AGES} onChange={(v) => setAge(v as Age)} />
             <SelectField id="face-emotion" label={t.toolEmotionLabel} value={emotion} options={EMOTIONS} onChange={(v) => setEmotion(v as Emotion)} />
           </div>
-          <div className="ss-actions">
-            <div className="ss-seed-field">
-              <label className="ss-field-label" htmlFor="face-seed">{t.toolSeedLabel}</label>
-              <input
-                id="face-seed"
-                data-tool-input="seed"
-                className="ss-field-control ss-seed-input"
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={999999}
-                step={1}
-                value={seedText}
-                onChange={(event) => {
-                  setSeedText(event.target.value);
-                  if (seedError) setSeedError(null);
-                }}
-                aria-invalid={seedError ? true : undefined}
-                aria-describedby={seedError ? "face-seed-error" : "face-seed-hint"}
-              />
-            </div>
-            {/* A press during the staged working window must never be a dead
-                click: run() already clearTimers() and resets stage/progress,
-                and the engine is deterministic, so the press restarts the run. */}
-            <button type="button" className="ss-primary" data-tool-primary data-jtbd-action onClick={onGenerate}>
-              {state === "success" ? t.toolGenerateAgain : t.toolGenerate}
-            </button>
-            <button type="button" className="ss-secondary" onClick={onRandom}>
-              {t.toolRandomSeed}
-            </button>
-          </div>
-          <p id="face-seed-hint" className="ss-hint">{t.toolSeedHint}</p>
-          {seedError ? (
-            <p id="face-seed-error" className="ss-error" role="alert">{seedError}</p>
-          ) : null}
+          {/* A press during the staged working window must never be a dead
+              click: run() already clearTimers() and resets stage/progress,
+              and the engine is deterministic, so the press restarts the run. */}
+          <button type="button" className="ss-primary" data-tool-primary data-jtbd-action onClick={onGenerate}>
+            {t.toolGenerate}
+          </button>
+          <p className="ss-hd-teaser">{t.toolHdTeaser}</p>
         </div>
-      </div>
-      <div
-        className="ss-tool-part ss-result"
-        aria-live="polite"
-      >
+        <div className="ss-tool-part ss-result" aria-live="polite">
         {state === "working" ? (
           <div className="ss-progress" role="status">
             <p className="ss-progress-label">{stageLabels[Math.min(stage, stageLabels.length - 1)]}</p>
@@ -401,13 +412,10 @@ export default function FaceTool({
                 }}>
                   {t.toolDownload}
                 </a>
+                <button type="button" className="ss-secondary" onClick={onGenerate}>
+                  {t.toolGenerateAgain}
+                </button>
               </div>
-            ) : null}
-            {result ? (
-              <p className="ss-hd-line">
-                {t.toolHdLineText}{" "}
-                <a href={hdHref}>{t.toolHdLink}</a>
-              </p>
             ) : null}
             {/* The result data (and its expandable detail) belongs with the
                 result, directly after its download control: on a phone the
@@ -425,12 +433,50 @@ export default function FaceTool({
           </>
         ) : null}
       </div>
-      {/* P4: the intro offer sits in the tool's own foot column (the empty
-          half of the left column after a run), so the loop — inputs, start,
-          result, its controls, download/share — stays inside one 1440x900
-          screen; the result data lives in the result part above, so on a
-          phone the order reads start → result → controls → download → data,
-          with only the offer card after it. */}
+      </div>
+      {/* The HD prompt render (paid, signed-in) is one quiet fold below the
+          tool's two parts: the free path owns the first screen; the fold keeps
+          the 1024 render reachable without a second upload or a new page. */}
+      <details className="ss-tool-more">
+        <summary>{t.toolMoreOptions}</summary>
+        <div className="ss-tool-part ss-tool-hd" aria-live="polite">
+          <div className="ss-hd-fields">
+            <label className="ss-field">
+              <span className="ss-field-label">{t.toolPromptLabel}</span>
+              <input
+                className="ss-field-control"
+                type="text"
+                placeholder={t.toolPromptPlaceholder}
+                value={hdPrompt}
+                onChange={(event) => setHdPrompt(event.target.value)}
+              />
+            </label>
+            <button
+              type="button"
+              className="ss-primary"
+              aria-busy={hdState === "working" ? true : undefined}
+              onClick={onHdRender}
+            >
+              {t.toolHdRender}
+            </button>
+          </div>
+          {hdState === "working" ? <p className="ss-hint">{t.toolHdWorking}</p> : null}
+          {hdError ? <p className="ss-error" role="alert">{hdError}</p> : null}
+          {hdResult ? (
+            <div className="ss-hd-result">
+              <img src={hdResult.dataUrl} width={1024} height={1024} alt={t.toolHdResultAria} />
+              <a className="ss-secondary" href={hdResult.dataUrl} download="ai-face-1024.png">{t.toolDownload}</a>
+              {typeof hdResult.remaining === "number" ? (
+                <p className="ss-hint">{formatMessage(t.toolHdRemaining, { count: hdResult.remaining })}</p>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      </details>
+      {/* P4: after a run the intro offer fills the space under the tool's two
+          parts, so the loop — inputs, start, result, download/share, offer —
+          stays inside one 1440x900 screen; on a phone the order reads start →
+          result → controls → download → data → offer. */}
       {result &&
       state !== "working" &&
       state !== "error" &&

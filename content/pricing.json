@@ -17,7 +17,7 @@
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "pro-yearly",
+      "product": "pro-annual",
       "provider": "stripe"
     },
     {
@@ -33,7 +33,7 @@
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "studio-yearly",
+      "product": "studio-annual",
       "provider": "stripe"
     }
   ],
@@ -68,6 +68,7 @@
       "table": {
         "caption": "Plan comparison",
         "columns": [
+          "Plan",
           "Pro monthly",
           "Pro yearly",
           "Studio monthly",
@@ -79,6 +80,7 @@
               "HD renders per month",
               "25",
               "25",
+              "160",
               "160"
             ],
             "status": "working",
@@ -89,7 +91,8 @@
               "You pay today",
               "$1.99",
               "$70",
-              "$17"
+              "$17",
+              "$179"
             ],
             "status": "working",
             "recordKey": "plan-price-today"
@@ -99,7 +102,8 @@
               "Renews at",
               "$7/mo",
               "$70/year",
-              "$17/mo"
+              "$17/mo",
+              "$179/year"
             ],
             "status": "working",
             "recordKey": "plan-renewal"
@@ -109,7 +113,8 @@
               "Cost per HD render",
               "$0.28",
               "$0.23",
-              "$0.11"
+              "$0.11",
+              "$0.09"
             ],
             "status": "working",
             "recordKey": "plan-cost-per-render"
@@ -117,6 +122,7 @@
           {
             "cells": [
               "Free in-browser tool included",
+              "Yes",
               "Yes",
               "Yes",
               "Yes"
@@ -127,6 +133,7 @@
           {
             "cells": [
               "Watermark on results",
+              "None",
               "None",
               "None",
               "None"

@@ -11,16 +11,21 @@ import {
 } from "@waffo/pancake-ts";
 
 // What the site sells, from the pricing contract: tier id → product shape.
-// Amounts are the contract's USD prices; pro's intro offer (first month $2.00)
-// is a first-period coupon restricted to first-time customers, applied at
-// checkout only when this buyer has never paid before.
+// Amounts are the contract's USD prices; pro's intro offer (first month
+// $1.99) is a first-period coupon restricted to first-time customers, applied
+// at checkout only when this buyer has never paid before.
 export const PAYMENT_TIERS = {
-  pro: { kind: "subscription", billingPeriod: "MONTHLY", amount: "9.00", name: "AI Face Generator Pro" },
-  "pro-annual": { kind: "subscription", billingPeriod: "YEARLY", amount: "89.00", name: "AI Face Generator Pro (Annual)" },
-  studio: { kind: "subscription", billingPeriod: "MONTHLY", amount: "19.00", name: "AI Face Generator Studio" },
-  "studio-annual": { kind: "subscription", billingPeriod: "YEARLY", amount: "189.00", name: "AI Face Generator Studio (Annual)" },
-  "pack-50": { kind: "onetime", amount: "9.00", name: "50 HD Faces Pack" },
+  pro: { kind: "subscription", billingPeriod: "MONTHLY", amount: "7.00", name: "AI Face Generator Pro" },
+  "pro-annual": { kind: "subscription", billingPeriod: "YEARLY", amount: "70.00", name: "AI Face Generator Pro (Annual)" },
+  studio: { kind: "subscription", billingPeriod: "MONTHLY", amount: "17.00", name: "AI Face Generator Studio" },
+  "studio-annual": { kind: "subscription", billingPeriod: "YEARLY", amount: "179.00", name: "AI Face Generator Studio (Annual)" },
 };
+
+// The pro intro offer, the pricing contract's first month at $1.99: the
+// store product carries a paid trial (trialAmount 1.99, trialDays 30) and
+// pay.mjs applies it with withTrial only when the buyer has never paid
+// before. The other tiers never open a trial.
+export const INTRO_TRIAL = { tier: "pro", amount: "1.99", days: 30 };
 
 // The webhook listens for the handler's payment, subscription and refund
 // events. Enum values the installed SDK version does not define are dropped
@@ -125,4 +130,24 @@ export async function catalogTierProducts(env) {
 // the Worker (Waffo webhooks have none). Throws on a bad signature.
 export function verifyEvent(rawBody, signature) {
   return verifyWebhook(rawBody, signature);
+}
+
+// Server-side order retrieval for the pay-return verification: the exact
+// store order behind our order reference, read with the environment's own
+// keys — the grant is never taken from the return URL's word alone.
+export async function findStoreOrder(env, orderRef) {
+  const storeId = env.WAFFO_STORE_ID;
+  if (!storeId || !orderRef) return null;
+  const client = payClient(env);
+  const query = `
+    query StoreOrder($id: String!, $ref: String!) {
+      subscriptionOrders(storeId: $id, limit: 5, filter: { orderMerchantExternalId: { eq: $ref } }) {
+        id status orderMerchantExternalId buyerEmail currency metadata
+        isInTrial currentPeriodEnd
+      }
+    }`;
+  const result = await client.graphql.query({ query, variables: { id: storeId, ref: orderRef } });
+  const data = result?.data ?? result ?? {};
+  const list = data?.subscriptionOrders ?? [];
+  return Array.isArray(list) && list.length > 0 ? list[0] : null;
 }

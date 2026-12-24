@@ -40,9 +40,11 @@ const primary = {
   toolGenderLabel: "Gender",
   toolGenderFemale: "Female",
   toolGenderMale: "Male",
+  toolGenderRandom: "Random",
   toolAgeLabel: "Age",
   toolAgeYoung: "Young",
-  toolAgeMiddle: "Middle-aged",
+  toolAgeAdult: "Adult",
+  toolAgeRandom: "Random",
   toolAgeOld: "Old",
   toolEmotionLabel: "Emotion",
   toolEmotionNeutral: "Neutral",
@@ -50,11 +52,12 @@ const primary = {
   toolEmotionSad: "Sad",
   toolEmotionSurprised: "Surprised",
   toolEmotionAngry: "Angry",
+  toolEmotionRandom: "Random",
   toolSeedLabel: "Seed",
   toolSeedHint: "The same seed and settings make the same face again.",
 
   // ---- Tool actions ----
-  toolGenerate: "Generate Face",
+  toolGenerate: "Generate face",
   toolGenerateAgain: "Generate again",
   toolRandomSeed: "Random seed",
   toolTryExample: "Try this example",
@@ -73,6 +76,20 @@ const primary = {
   toolHdLineText: "Need 1024×1024 for print or ads?",
   toolHdLink: "See the HD export plans",
   toolDataSummary: "Result data",
+  toolMoreOptions: "More options",
+  toolPromptLabel: "Text prompt",
+  toolPromptPlaceholder: "A short written description",
+  toolPromptEmpty: "Write a short description first — the render needs a prompt.",
+  toolHdTeaser: "Paid plans add a 1024 face from a written description.",
+  toolHdRender: "Render high-resolution face",
+  toolHdWorking: "Rendering at 1024×1024…",
+  toolHdSignIn: "HD rendering needs a signed-in paid account. Sign in above, then render here.",
+  toolHdUpgrade: "HD rendering is part of Pro and Studio — pick a plan to unlock it.",
+  toolHdLimit: "Your monthly HD renders are used up. They reset at the next billing date.",
+  toolHdNotConnected: "HD rendering isn't connected yet — check back soon.",
+  toolHdNetworkError: "Couldn't reach the render server. Check your connection and try again.",
+  toolHdResultAria: "A high-resolution synthetic face rendered from your description",
+  toolHdRemaining: "{count} HD renders left this month",
 
   // ---- Export-moment paywall (conversion_design.paywall.moment = "export"):
   // the offer sits beside the download button, where the visitor just felt the
@@ -82,8 +99,8 @@ const primary = {
   paywallExportBulletHd: "1024×1024 HD download, no watermark",
   paywallExportBulletLicense: "Commercial license for every face you download",
   paywallExportBulletPriority: "Priority lane over the free on-device route",
-  paywallExportButton: "Get HD faces — $2 first month",
-  paywallExportTerms: "then $9/month",
+  paywallExportButton: "Get HD faces — $1.99 first month",
+  paywallExportTerms: "then $7/mo",
   paywallExportWorkaround: "The 256×256 PNG above stays free and watermark-free.",
 
   // ---- Working state ----

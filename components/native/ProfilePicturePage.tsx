@@ -33,7 +33,6 @@ const SECTION_ALIASES: Record<string, string> = {
 export default function ProfilePicturePage({ content, config }: NativeRouteProps) {
   const page = sanitizePageContent(content);
   const t = uiStringsFor(config.language);
-  const hdHref = page.ctas.find((cta) => cta.href.includes("pricing"))?.href ?? "/pricing/";
   // The closing back to the tool renders last, after the FAQ, so the page ends
   // with the way back to the generator rather than with the question list.
   const closing = page.sections.find((section) => section.id === "next-step");
@@ -66,7 +65,7 @@ export default function ProfilePicturePage({ content, config }: NativeRouteProps
             ) : null}
             {hint ? <p className="ss-hero-hint">{hint}</p> : null}
           </div>
-          <div className="ss-hero-tool"><FaceTool strings={t} hdHref={hdHref} variant="profile" /></div>
+          <div className="ss-hero-tool"><FaceTool strings={t} variant="profile" /></div>
         </section>
         {sections.map((section) => {
           const items = (section.items ?? []) as ItemLike[];

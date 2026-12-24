@@ -1,13 +1,13 @@
 // The site's API router: every /api path the Worker serves, ahead of the
-// static asset layer in worker.mjs. Free-first launch: no sign-in surface
-// exists yet, so the auth routes answer the not-set-up state and pay routes
-// answer the paused state (backend/pay.mjs); /api/pay/plan, /api/auth/me and
-// /api/auth/config are always answerable.
+// static asset layer in worker.mjs. The auth routes serve Google sign-in (they
+// answer the not-set-up state until GOOGLE_CLIENT_ID/SECRET are bound); the
+// pay routes serve the pricing contract (backend/pay.mjs); /api/pay/plan,
+// /api/auth/me and /api/auth/config are always answerable.
 import { jsonResponse, forBrowserElse, wantsHtml, sha256Hex } from "./respond.mjs";
 import { currentUser, shipsiteSessionCookieHeader, clearSessionCookieHeader } from "./auth.mjs";
 import { planResponse, statusResponse, checkout, payReturn, webhook, portal } from "./pay.mjs";
-import { generateHd } from "./hd.mjs";
-import { contact, events, stats } from "./site.mjs";
+import { renderHdFace } from "./hd.mjs";
+import { contact, events } from "./site.mjs";
 
 const OAUTH_STATE_COOKIE = "sh_oauth_state";
 const OAUTH_RETURN_COOKIE = "sh_oauth_return";
@@ -170,14 +170,12 @@ export async function handleApiRequest(request, env, ctx) {
       return webhook(request, env);
     case "GET /api/pay/portal":
       return portal(request, env);
-    case "POST /api/generate/hd":
-      return generateHd(request, env, ctx);
+    case "POST /api/render/hd-face":
+      return renderHdFace(request, env, ctx);
     case "POST /api/_site/contact":
       return contact(request, env, ctx);
     case "POST /api/_site/events":
       return events(request, env);
-    case "GET /api/_site/stats":
-      return stats(request, env);
     default:
       return forBrowserElse(request, new URL("/", url).href, { error: "not_found" }, 404);
   }
