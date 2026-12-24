@@ -37,7 +37,14 @@ export function LegalBody({
       </section>
       {sections.map((section, index) => (
         <Section key={section.id} id={section.id} title={section.title}>
-          {section.body ? <p>{renderInline(section.body ?? "", `${section.id}-${index}`)}</p> : null}
+          {section.body
+            ? section.body
+                .split(/\n{2,}/)
+                .filter(Boolean)
+                .map((paragraph, p) => (
+                  <p key={`${section.id}-${index}-${p}`}>{renderInline(paragraph, `${section.id}-${index}-${p}`)}</p>
+                ))
+            : null}
           {section.items?.length ? (
             <ul className="ss-doc-items">
               {section.items.map((item, i) => (

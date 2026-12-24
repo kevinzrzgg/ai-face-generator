@@ -110,6 +110,10 @@ export default function FaceTool({
       return false;
     }
   });
+  // offerCardShown only remembers that this session has seen the ask; the
+  // card's own visibility is this flag, so the card stays on screen while its
+  // result is showing and goes away when the next generation starts.
+  const [resultOfferVisible, setResultOfferVisible] = useState(false);
   const [sample, setSample] = useState<FaceResult | null>(null);
   const [renderError, setRenderError] = useState<string | null>(null);
   const [useTag, setUseTag] = useState<string | null>(null);
@@ -139,6 +143,7 @@ export default function FaceTool({
     setStage(0);
     setProgress(STAGE_PROGRESS[0]);
     setState("working");
+    setResultOfferVisible(false);
     STAGE_AT.forEach((at, index) => {
       if (index === 0) return;
       timers.current.push(window.setTimeout(() => {
@@ -216,6 +221,7 @@ export default function FaceTool({
   // (the download press) always shows and is untouched.
   useEffect(() => {
     if (offerMoment === "result" && !offerCardShown && result && state !== "working" && state !== "error") {
+      setResultOfferVisible(true);
       setOfferCardShown(true);
       try {
         window.sessionStorage.setItem("aiface_result_offer_seen", "1");
@@ -428,7 +434,7 @@ export default function FaceTool({
       {result &&
       state !== "working" &&
       state !== "error" &&
-      (offerMoment === "export" || (offerMoment === "result" && !offerCardShown)) ? (
+      (offerMoment === "export" || (offerMoment === "result" && resultOfferVisible)) ? (
         <div className="ss-tool-foot">
           <OfferCard
             key={offerMoment}
