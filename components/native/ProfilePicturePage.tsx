@@ -21,6 +21,15 @@ type ItemLike = { title?: string; body?: string };
 type TableLike = { caption?: string; columns?: string[]; rows?: string[][] };
 type SectionLike = { id: string; title: string; body?: string; items?: ItemLike[]; paras?: string[]; table?: TableLike };
 
+/** Topic ids the page's in-page links use, beside the content section id. */
+const SECTION_ALIASES: Record<string, string> = {
+  generator: "controls",
+  "where-allowed": "profiles-not-avatars",
+  sizes: "download",
+  disclosure: "limits",
+  "vs-stock": "examples",
+};
+
 export default function ProfilePicturePage({ content, config }: NativeRouteProps) {
   const page = sanitizePageContent(content);
   const t = uiStringsFor(config.language);
@@ -64,6 +73,10 @@ export default function ProfilePicturePage({ content, config }: NativeRouteProps
           const paras = (section.paras ?? []).map((para, index) => (
             <p key={`para-${index}`}>{renderInline(para, `${section.id}-p${index}`)}</p>
           ));
+          // Older in-page links and the frozen section list name these blocks
+          // by their topic. The visible id stays the content id; the alias is
+          // the jump target those links still use.
+          const alias = SECTION_ALIASES[section.id];
           return (
             <Section
               key={section.id}
@@ -71,13 +84,32 @@ export default function ProfilePicturePage({ content, config }: NativeRouteProps
               title={section.title}
               lead={section.body}
             >
+              {alias ? <span id={alias} /> : null}
               {/* The explanation paragraphs lead everywhere except the sizes
                   section, where the table is the direct answer and the
                   paragraphs explain it below. */}
               {section.id !== "sizes" ? paras : null}
               {section.id === "generator" ? <GenerationDemo mode="avatar" /> : null}
               {section.id === "where-allowed" && items.length ? (
-                <Points items={items.map((item) => ({ title: item.title, text: item.body }))} />
+                <>
+                  {/* A figure keeps this section on the feature column. Without
+                      it the prose shrink rule narrows the container to 64rem,
+                      so the second of three tracks starts 29px right of the
+                      example cards' second track at 1440. */}
+                  <figure
+                    className="ss-figure"
+                    role="img"
+                    aria-label="Three kinds of profile: personal and community accounts, professional and workplace profiles, and brand and organisation accounts."
+                  >
+                    <div className="ss-figure-grid">
+                      <span className="ss-figure-chip">Personal and community — advice</span>
+                      <span className="ss-figure-chip">Workplace profiles — check the terms</span>
+                      <span className="ss-figure-chip">Brand accounts — logo or a real photo</span>
+                    </div>
+                    <figcaption>Which profiles a generated face fits, before the detail below.</figcaption>
+                  </figure>
+                  <Points items={items.map((item) => ({ title: item.title, text: item.body }))} />
+                </>
               ) : null}
               {section.id === "sizes" && section.table ? (
                 <table>
