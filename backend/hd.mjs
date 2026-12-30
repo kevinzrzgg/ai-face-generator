@@ -1,7 +1,9 @@
 // POST /api/generate/hd — the one business route in the backend contract.
 // A signed-in paid account trades one unit of its HD allowance for a
-// 1024x1024 PNG: the model runs on OpenAI (gpt-image-1, api.openai.com —
-// the PRD's image-generation provider), the PNG lands in R2 (EXPORTS) and
+// 1024x1024 PNG: the model runs on the owner's own Replicate account
+// (REPLICATE_API_TOKEN at api.replicate.com — the backend contract's
+// image-generation provider: an SDXL-class open model, one synchronous
+// POST with Prefer: wait, no polling), the PNG lands in R2 (EXPORTS) and
 // the answer carries a signed URL good for a short window. Free use never
 // reaches this route — the free tool runs entirely on the visitor's device,
 // with no upload and no call.
@@ -88,32 +90,53 @@ export async function generateHd(request, env, ctx) {
     return jsonResponse({ error: "over_limit", detail: "monthly hd_export allowance exhausted", reset: "next billing period" }, 429);
   }
 
-  if (!env.OPENAI_API_KEY) return jsonResponse({ error: "api_key_missing", detail: "the paid HD export needs the owner's OPENAI_API_KEY on the Worker" }, 503);
+  if (!env.REPLICATE_API_TOKEN) return jsonResponse({ error: "replicate_not_connected", detail: "the paid HD export needs the owner's REPLICATE_API_TOKEN on the Worker" }, 503);
   if (!env.EXPORTS) return jsonResponse({ error: "exports_storage_missing" }, 503);
 
-  // The model call: OpenAI gpt-image-1 at api.openai.com (the PRD's
-  // image-generation provider). OPENAI_HD_MODEL lets the owner point the
-  // route at another OpenAI image model; OPENAI_BASE_URL at a compatible
-  // service. The call is synchronous — the answer carries the PNG itself.
+  // The model call: the backend contract's image-generation provider,
+  // Replicate — one synchronous POST with Prefer: wait (no polling, no
+  // callback) for an SDXL-class open model on the owner's own token.
+  // REPLICATE_HD_MODEL lets the owner point the route at another Replicate
+  // model; REPLICATE_BASE_URL at a compatible service.
   const genderLabel = { female: "woman", male: "man" }[gender];
   const ageLabel = { young: "young adult", middle: "middle-aged", old: "elderly" }[age];
   const emotionLabel = { neutral: "neutral", happy: "smiling", sad: "sad", surprised: "surprised", angry: "angry" }[emotion];
   const prompt = `Studio portrait photograph of a ${ageLabel} ${genderLabel} with a ${emotionLabel} expression, head and shoulders, front facing, soft even studio lighting, plain light background, sharp focus, photorealistic. Face variation seed ${seed}.`;
-  let modelResponse;
+  const model = String(env.REPLICATE_HD_MODEL || "stability-ai/sdxl").replace(/^\/+|\/+$/g, "");
+  let prediction;
   try {
-    modelResponse = await fetch(`${env.OPENAI_BASE_URL || "https://api.openai.com/v1"}/images/generations`, {
+    const modelResponse = await fetch(`${env.REPLICATE_BASE_URL || "https://api.replicate.com"}/v1/models/${model}/predictions`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: env.OPENAI_HD_MODEL || "gpt-image-1", prompt, n: 1, size: `${HD_WIDTH}x${HD_HEIGHT}` }),
+      headers: {
+        "Authorization": `Bearer ${env.REPLICATE_API_TOKEN}`,
+        "Content-Type": "application/json",
+        "Prefer": "wait",
+      },
+      body: JSON.stringify({ input: { prompt, width: HD_WIDTH, height: HD_HEIGHT, num_outputs: 1 } }),
     });
+    if (!modelResponse.ok) return jsonResponse({ error: "hd_generation_failed", detail: `model_http_${modelResponse.status}` }, 502);
+    prediction = await modelResponse.json().catch(() => null);
   } catch {
     return jsonResponse({ error: "hd_generation_failed", detail: "model_unreachable" }, 502);
   }
-  if (!modelResponse.ok) return jsonResponse({ error: "hd_generation_failed", detail: `model_http_${modelResponse.status}` }, 502);
-  const modelBody = await modelResponse.json().catch(() => null);
-  const b64 = modelBody?.data?.[0]?.b64_json;
-  if (typeof b64 !== "string" || b64.length === 0) return jsonResponse({ error: "hd_generation_failed", detail: "no_output" }, 502);
-  const bytes = Buffer.from(b64, "base64");
+  if (prediction?.status !== "succeeded") {
+    return jsonResponse({ error: "hd_generation_failed", detail: `model_${prediction?.status ?? "no_result"}` }, 502);
+  }
+  const outputUrl = Array.isArray(prediction.output) ? prediction.output[0] : prediction.output;
+  if (typeof outputUrl !== "string" || !/^https:\/\//.test(outputUrl)) {
+    return jsonResponse({ error: "hd_generation_failed", detail: "no_output" }, 502);
+  }
+  // Replicate serves the finished PNG from its own delivery host (part of
+  // the same service); the copy is pulled here and re-stored in R2 so the
+  // buyer's signed URL never depends on the model host keeping it.
+  let imageResponse;
+  try {
+    imageResponse = await fetch(outputUrl);
+  } catch {
+    return jsonResponse({ error: "hd_generation_failed", detail: "output_unreachable" }, 502);
+  }
+  if (!imageResponse.ok) return jsonResponse({ error: "hd_generation_failed", detail: `output_http_${imageResponse.status}` }, 502);
+  const bytes = Buffer.from(await imageResponse.arrayBuffer());
 
   const r2Key = `hd_${seed}_${crypto.randomUUID()}.png`;
   await env.EXPORTS.put(r2Key, bytes, { httpMetadata: { contentType: "image/png" } });

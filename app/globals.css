@@ -651,6 +651,16 @@ main .ss-faq { border-block-start: 0; max-inline-size: var(--ss-lead); }
   .ss-hero-intro { padding-bottom: 40px; }
 }
 
+/* Four long generator links plus the account controls overflow the header row
+   at narrow desktop widths; the kit's 60rem fold is too late and the nav links
+   break mid-word first. Fold the nav into the drawer earlier — the same
+   fold the kit applies to five-link rows at 68rem. */
+@container ss-nav (width < 68rem) {
+  .ss-header-row > .ss-header-nav { display: none; }
+  .ss-header-actions { margin-inline-start: auto; }
+  .ss-header-menu { display: block; }
+}
+
 /* footer groups: SiteChrome renders one div.ss-footer-col per config group */
 .ss-footer-col { display: flex; flex-direction: column; min-width: 0; }
 
