@@ -21,6 +21,14 @@
 // observable.
 import { handleApiRequest } from "./backend/api.mjs";
 import { runCheckoutRecovery } from "./backend/recovery.mjs";
+// Platform-owned auth and Stripe-relay kit (owner-accounts.md). Rewritten on
+// every build; mounted in fetch before the site's own API handlers. Both
+// modules return null when their secrets are unbound or the route is not
+// theirs, so /api/auth/me, /api/auth/logout, /api/auth/google/*,
+// /api/pay/webhook and every other existing handler keep working unchanged.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/stripe-fulfill.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -231,6 +239,17 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...previewTag } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical.href, canonical.status);
+    // Platform auth mount (session + Google broker sign-in) and the shared
+    // Stripe relay receiver, both BEFORE the site's own API handlers, static
+    // fallback and any catch-all 404 (owner-accounts.md). A response from
+    // either mount is final; null falls through to the existing handlers.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return withSecurityHeaders(request, authResponse, env);
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return withSecurityHeaders(request, relayResponse, env);
     // The site's own API (backend/*.mjs): JSON routes and the few browser
     // redirects, answered ahead of the static asset layer.
     if (new URL(request.url).pathname.startsWith("/api/")) {
