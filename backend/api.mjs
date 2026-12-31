@@ -117,7 +117,7 @@ export async function handleApiRequest(request, env, ctx) {
         // call (fetch, Accept application/json) gets the contract's 401 JSON.
         const start = new URL("/api/auth/google/start", url.origin);
         start.searchParams.set("returnTo", url.pathname + url.search);
-        return forBrowserElse(request, start.href, { error: "unauthorized" }, 401);
+        return forBrowserElse(request, start.href, { error: "unauthorized", signedIn: false, signed_in: false }, 401);
       }
       return jsonResponse({
         signedIn: true,
