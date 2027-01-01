@@ -1,4 +1,7 @@
 import rawSiteConfig from "./site-config.json";
+// The site's contact mailbox, injected at build time from the owner's bound
+// environment (scripts/write-contact.mjs → lib/contact.generated.json).
+import { contactEmail } from "./contact";
 
 export type Route = {
   path: string;
@@ -214,6 +217,14 @@ export type SiteConfig = {
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
+
+// The tracked copy carries the {{contact_email}} token, never the owner's
+// mailbox: the build injects it here (footer note) and exposes it on the
+// config for surfaces that name the site's contact address.
+siteConfig.footerNote = siteConfig.footerNote
+  ? siteConfig.footerNote.split("{{contact_email}}").join(contactEmail)
+  : siteConfig.footerNote;
+siteConfig.contactEmail = contactEmail || null;
 
 // Route paths are compared after normalization. The catch-all segment array
 // never carries a trailing slash, while route contracts frequently do

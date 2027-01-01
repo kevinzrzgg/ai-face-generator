@@ -1,13 +1,13 @@
 // Outgoing email for the site (contact notifications, future verification
 // mail, receipts) goes through the owner's approved email service, reached
 // at the contract-declared EMAIL_API_URL (owner request orq_r1mfekat1p:
-// https://api.resend.com). The credential is the contract-declared
+// the approved Resend endpoint). The credential is the contract-declared
 // RESEND_API_KEY, sent as Bearer auth; the sender address is the
-// contract-declared EMAIL_FROM_ADDRESS (hello@aifacegenerator.org). Only
+// contract-declared EMAIL_FROM_ADDRESS (the owner's approved sender address). Only
 // these three contract-approved secret names are read — no other name is
 // accepted. The endpoint is whatever EMAIL_API_URL value is bound (its
-// approved value is https://api.resend.com), and when it carries no path
-// (a bare host like https://api.resend.com) the send path "/emails"
+// approved value is the approved Resend endpoint), and when it carries no path
+// (a bare host like the approved Resend endpoint) the send path "/emails"
 // (the path the contract's external_hosts entry registers) is added.
 //
 // Until EMAIL_API_URL, the send key and EMAIL_FROM_ADDRESS are all bound on
@@ -38,7 +38,7 @@ function emailKey(env) {
 
 // One endpoint from the owner's EMAIL_API_URL: a full URL is used as bound;
 // a bare host (path empty or "/") gets the send path "/emails" appended
-// (e.g. https://api.resend.com -> https://api.resend.com/emails).
+// (e.g. a bare host -> host/emails).
 function emailEndpoint(rawUrl) {
   const url = new URL(String(rawUrl).trim());
   if (url.pathname === "" || url.pathname === "/") url.pathname = "/emails";

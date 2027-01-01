@@ -389,6 +389,7 @@ export async function portal(request, env) {
   const tier = user.tier ?? "free";
   const def = TIERS[tier] ?? TIERS.free;
   const email = String(user.email ?? "").replace(/[&<>"']/g, "");
+  const contactEmail = String(env?.EMAIL_FROM_ADDRESS ?? "").trim() || "the site's contact form";
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Billing — AI Face Generator</title><meta name="robots" content="noindex, nofollow"></head>
@@ -396,7 +397,7 @@ export async function portal(request, env) {
 <h1 style="font-size:1.5rem">Billing</h1>
 <p>Signed in as <strong>${email || "your account"}</strong>.</p>
 <p>Current plan: <strong>${def.label}</strong>.</p>
-<p>To cancel your subscription or change your payment method, open your payment platform's customer portal from the receipt email you received when you bought the plan, or write to hello@aifacegenerator.org and the site's owner will cancel it for you. Cancelling stops the next charge; you keep the plan until the period you paid for ends.</p>
+<p>To cancel your subscription or change your payment method, open your payment platform's customer portal from the receipt email you received when you bought the plan, or write to ${contactEmail} and the site's owner will cancel it for you. Cancelling stops the next charge; you keep the plan until the period you paid for ends.</p>
 <p><a href="/pricing/">Back to plans</a> · <a href="/">Back to the tool</a></p>
 </body></html>`;
   return new Response(html, {
