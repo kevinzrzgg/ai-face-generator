@@ -1,0 +1,129 @@
+{
+  "title": "AI Generated Faces: What They Are & Free Examples",
+  "description": "AI generated faces are synthetic faces of people who don't exist. See how they're made, real examples, and make one free in your browser — no sign-up.",
+  "h1": "AI Generated Faces: What They Are and How They're Made",
+  "heroText": "AI generated faces are portraits of people who don't exist — invented from pure noise, not photographed. This guide explains how they're made in plain language, shows real examples with the settings behind them, and gets you to a free face in your browser in a few clicks.",
+  "ctas": [
+    {
+      "label": "Generate a face now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what paid plans add",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Make a baby face",
+      "href": "/ai-baby-face-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-they-are",
+      "title": "What an AI generated face is",
+      "body": "AI generated faces are portraits of people who do not exist. They are not photos of models, filtered selfies, or edited pictures of anyone real. A generator starts from pure random noise and shapes it into a face that has never been photographed — because the person wearing it was never born.\n\nThat definition carries real weight. Each face matches no real photo: the model behind this site was checked against ten thousand real photographs with zero matches. There is no model release to clear and no identifiable person whose likeness you are borrowing.\n\nThat is the practical appeal of AI generated faces — a believable human portrait wherever you need one but can't justify a real one: ad mockups, article illustrations, game characters, placeholder avatars in a design prototype.\n\nThe rest of this guide stays practical: how the generation works in plain language, real examples from this site's own generator with their settings, a worked walkthrough of your first face, where free ends, and the honest-use rules that come with every download."
+    },
+    {
+      "id": "how-theyre-made",
+      "title": "How a face comes out of noise",
+      "body": "The short version: AI generated faces are made by a generative model that turns random noise into a face. Trained on enough portraits to know how skin, eyes, hair and bone structure fit together, the model takes the noise as raw material and refines it, step by step, until the pattern becomes a coherent human face. That refinement — noise becoming someone — is the whole trick. Nothing is traced or copied: training taught the model the general rules of faces, not any individual's photo.\n\nOn this site the entire process runs in your browser, on your own device. Nothing is uploaded at any point — the generation is entirely local.\n\nAnd the result is not pure luck. Four parameters shape it, each bending the output in a direction you choose:",
+      "items": [
+        {
+          "title": "Gender",
+          "body": "Sets whether the face reads as masculine or feminine, changing hairline, jaw and overall structure. Swap it and regenerate, and the difference is immediate."
+        },
+        {
+          "title": "Age range",
+          "body": "Moves the face along a lifetime. Children get rounder cheeks and softer features; older faces gain lines and lighter hair. Pick the decade your project needs."
+        },
+        {
+          "title": "Emotion",
+          "body": "Shapes the expression: neutral for a calm placeholder, a smile for something warmer, a serious look for dramatic work."
+        },
+        {
+          "title": "Random seed",
+          "body": "The noise the model starts from, which is why two AI generated faces from different seeds share nothing. The same seed with the same settings reproduces the same face; leave it on random and every click is a new one."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Real examples, with the settings behind them",
+      "body": "Every example below is an AI generated face produced with the generator on the home page, and each one lists the exact settings behind it, so you can reproduce the result or deliberately vary it. The combinations were chosen to show range — different ages, genders and expressions, each suited to a different job.",
+      "items": [
+        {
+          "title": "A boy of about ten, neutral",
+          "body": "Settings: male, child age range, neutral emotion, random seed. The output reads as an ordinary kid — rounder cheeks, a softer jaw, an expression that is calm rather than posed. Reach for this combination when a layout needs a child: educational mockups, a family scene in an ad concept, an illustration placeholder for a story. It exists precisely so no project has to photograph an actual child for a placeholder."
+        },
+        {
+          "title": "A man in his forties, smiling",
+          "body": "Settings: male, middle-aged range, smiling emotion, new seed. What comes back reads as approachable rather than performed — the eyes do most of the smiling. This is the workhorse combination for layouts that need a friendly adult: an ad concept, a course page, a spot where a real customer's photo would need permission nobody has given."
+        },
+        {
+          "title": "A woman in her sixties, serious",
+          "body": "Settings: female, older age range, serious emotion, another seed. The result has texture: lines around the eyes, set features, a look that reads as thoughtful rather than unhappy. Editorial illustrations, documentary-style layouts and seasoned-professional archetypes are where this combination earns its keep."
+        }
+      ]
+    },
+    {
+      "id": "make-one-free",
+      "title": "Make one free, right now",
+      "body": "You can make AI generated faces free, right now, in the [generator on the home page](/) — no sign-up, nothing to install, no cost at any step. The download is a 256×256 PNG without a watermark, and regenerating never costs anything. What counts toward the free tier is defined once, in the free-vs-paid section below.\n\nThe walkthrough below uses the tool's own controls, so you can follow it with the page open.",
+      "items": [
+        {
+          "title": "Step 1: set the parameters",
+          "body": "Open the generator on the home page. Set gender to female, age to the 20s range, and emotion to neutral. Leave the seed on random for a one-off surprise, or type a number before you generate if you want to be able to return to this exact face later."
+        },
+        {
+          "title": "Step 2: generate and check the result",
+          "body": "Click Generate and your AI generated face appears in the preview. Click Download and the file is yours — no export dialog, no extra step. Now change one thing: switch the emotion from neutral to smiling, keep the seed the same, and generate again. The underlying face stays recognizably the same person while the expression changes — the fastest way to see what each control actually does."
+        },
+        {
+          "title": "Step 3: steer it if it isn't right",
+          "body": "If a face comes out with odd artifacts, generate again; a fresh seed replaces the whole face, and the flaw goes with it. If the results feel too random, fix the seed and change one parameter at a time, keeping what works. If a setting seems ignored, set it before you click Generate — the parameters shape the next run, not the last one."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "Where free ends and paid begins",
+      "body": "The boundary is the same one the [pricing page](/pricing/) states. The free tier is where AI generated faces stay free: generation on your own device, plus the low-resolution download. Its measure is the downloaded face — each face you save counts as one, while generating, adjusting parameters and regenerating never count at all. The paid tier adds what the browser tier deliberately doesn't: high-resolution exports licensed for commercial use, sized for published ads, shipped games and anything beyond a thumbnail. Nothing about a plan changes this page or the tool — the free generator works identically whether you ever pay or not."
+    },
+    {
+      "id": "limits",
+      "title": "What these faces can't do",
+      "body": "A guide that only lists strengths isn't honest, so here are the limits of AI generated faces, stated plainly.\n\nA generated face is not an editable photo. This site is a generator, not an editor: there is no uploading a picture to modify, no face swap, no retouching the output beyond choosing new parameters. If a run disappoints, the fix is another run, not a touch-up.\n\nNo AI generated face here reproduces a real person. The model invents from noise and your settings; it will not recreate a colleague, a celebrity or anyone else, and trying to steer it toward a specific individual is the one use this site rules out entirely.\n\nThe free download is deliberately small. At the free tier's resolution the face is crisp as an avatar or thumbnail and soft blown up large — that ceiling is what the paid tier exists to raise, not a flaw to work around.\n\nOne practical note for first-timers: the very first face on a fresh browser takes longer, because the model has to load into your browser once. Every face after that starts from the model you already have."
+    },
+    {
+      "id": "honest-use",
+      "title": "Using them honestly",
+      "body": "Every face this site produces carries the site's synthetic-face disclosure — a marker that travels with the image and says plainly that it was generated, not photographed, backed by an invisible watermark. That disclosure is what keeps AI generated faces honest once they leave your browser, so keep it intact.\n\nThe rule that follows is short: don't use these faces to impersonate a real person, and don't use them for fraud — fake accounts, fake reviews, fake identities, fake documents. A generated face belongs in creative and placeholder work where it is presented as what it is: an invented person. That boundary isn't fine print; it's the reason the tool exists in this form."
+    },
+    {
+      "id": "where-next",
+      "title": "Pick the right generator for the job",
+      "body": "If you want AI generated faces right now, the [face generator on the home page](/) is the place — everything in this guide happens there.\n\nIf the face belongs to a baby — an announcement mockup, a 'future customer' concept, a family-scene placeholder — use the [AI baby face generator](/ai-baby-face-generator/), tuned for that age range specifically.\n\nIf the face is headed for an avatar slot, skip the cropping: the [AI profile picture generator](/ai-profile-picture-generator/) produces square, profile-ready faces from the same engine.\n\nAnd if you've read this far, you now know more about AI generated faces than most people who use them daily. The rest is clicks."
+    },
+    {
+      "id": "worked-case-client-mock",
+      "title": "A worked case: a hero portrait for a client mock-up",
+      "body": "Picture the everyday version of this: you're on a small marketing team, mocking up a landing page for a client, and the hero section needs a person. Stock libraries want a licence and a budget sign-off; a photoshoot is out of the question for a first draft. This is the job AI generated faces handle best — a believable person, no rights questions attached — and the whole thing takes a few clicks in the generator on the home page.\n\nHere's the run-through, with settings you can copy:\n1. Open the generator and set the gender and an age range that matches your audience — for this mock, a man in his thirties.\n2. Choose the emotion. For a finance product, a calm, focused look reads as more credible than a wide grin.\n3. Generate. If the hairline or the expression isn't right, nudge one parameter and generate again — the first result is a draft, not a verdict.\n4. When a face fits, download it and drop it straight into the mock.\n5. Need options for the client? Keep the settings and generate a few more, then shortlist the best — several faces from one brief beat a single candidate.\n\nThe same run-through transfers to other jobs: a placeholder portrait for a blog post, a slide in a pitch deck, a character sketch for a game prototype. Wherever the job is \"a person, but nobody real,\" the same short run-through carries you there. Change the age range and emotion to suit the context and the rest of the steps stay identical — which is the practical appeal of AI generated faces: one tool covers every context where a real photo would raise rights questions you don't want."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the face isn't quite right",
+      "body": "The first face you make is the one that waits: the model itself has to reach your browser before anything can be drawn, so don't judge the tool on a face that appeared half-way through that download. It happens only on a first visit — every face after that starts from a model already sitting on your device.\n\nTwo settings explain most \"why does it keep looking the same\" moments. The random seed is the number the model starts from, so if a seed is pinned, every generation grows from the same starting point — change it or leave it on random for fresh faces. The flip side is useful too: when you get a face you like and want to find your way back to it later, copy the share link, which carries the full parameter set with it.\n\nSmall parameter moves do more than they look like they will. An emotion nudged one notch toward \"serious\" changes the whole read of a portrait, and a face that never quite matches the person in your head is often asking for a wider age range. If nothing renders at all, the culprit is almost always an out-of-date browser — that, not your settings, is the one thing AI generated faces here can't work around."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this work on a phone?",
+      "answer": "The generator is built desktop-first and runs in modern desktop browsers, using WebGPU where the browser supports it and a compatibility fallback where it doesn't. Phone browsers vary more, so whether it runs well on yours depends on the device and browser you have."
+    },
+    {
+      "question": "What if I need many faces at once?",
+      "answer": "For one or a few, generate and download from the browser tool. For volume, the paid tier adds batch export — the pricing page lists what each plan includes."
+    }
+  ]
+}

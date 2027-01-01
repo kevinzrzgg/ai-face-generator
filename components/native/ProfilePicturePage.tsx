@@ -142,6 +142,16 @@ export default function ProfilePicturePage({ content, config }: NativeRouteProps
             <Faq items={page.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}
+        {/* The route into the guide this page's reader needs next: what these
+            faces are and how the same on-device engine draws them. The
+            navigation alone does not carry it. */}
+        <Section id="related" title="Related guide">
+          <p>
+            For the full picture of how the engine draws its faces, see the{" "}
+            <a href="/ai-generated-faces/">AI generated faces guide</a> — what they are, how
+            they are made and where each generator fits.
+          </p>
+        </Section>
         {closing ? (
           <Closing
             id={closing.id}

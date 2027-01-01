@@ -240,6 +240,17 @@
       "navLabel": "Profile Pic Generator",
       "lastModified": "2026-12-22",
       "canonical": "/ai-profile-picture-generator/"
+    },
+    {
+      "path": "/ai-generated-faces/",
+      "contentKey": "ai-generated-faces",
+      "role": "guide",
+      "title": "AI Generated Faces: What They Are & Free Examples",
+      "description": "AI generated faces are synthetic faces of people who don't exist. See how they're made, real examples, and make one free in your browser — no sign-up.",
+      "index": true,
+      "navLabel": "AI Generated Faces",
+      "lastModified": "2027-01-01",
+      "canonical": "/ai-generated-faces/"
     }
   ],
   "nav": [
@@ -258,6 +269,10 @@
     {
       "label": "Profile Pic Generator",
       "href": "/ai-profile-picture-generator/"
+    },
+    {
+      "label": "AI Generated Faces",
+      "href": "/ai-generated-faces/"
     },
     {
       "label": "Pricing",
@@ -1284,6 +1299,10 @@
           "href": "/ai-avatar-generator/"
         },
         {
+          "label": "AI Generated Faces",
+          "href": "/ai-generated-faces/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         }
@@ -1320,7 +1339,7 @@
       ]
     }
   ],
-  "footerNote": "Every face on this site is synthetic and clearly labelled as such; AI Face Generator is an independent tool with no affiliation to Fotor, FaceAI or Generated Photos. Free generation runs in your browser; questions go to hello@aifacegenerator.org or the contact form — replies usually within two business days.",
+  "footerNote": "Every face on this site is synthetic and clearly labelled as such; AI Face Generator is an independent tool with no affiliation to Fotor, FaceAI or Generated Photos. Free generation runs in your browser; questions go to {{contact_email}} or the contact form — replies usually within two business days.",
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-G77KRWM367",

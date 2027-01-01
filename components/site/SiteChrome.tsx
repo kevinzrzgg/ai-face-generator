@@ -7,6 +7,7 @@ import type { SiteConfig } from "@/lib/site-config";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { AnalyticsTags } from "@/components/site/AnalyticsTags";
+import { contactEmail } from "@/lib/contact";
 
 // The site's shared chrome: reads lib/site-config.json (nav, footer groups,
 // brand) and composes the layout kit's Header and Footer with the design's own
@@ -15,7 +16,7 @@ import { AnalyticsTags } from "@/components/site/AnalyticsTags";
 // component so aria-current follows the real pathname, not a prop each page
 // must pass. The brand mark is the comp's: a coral face oval on the dark ground.
 
-const EMAIL = "hello@aifacegenerator.org";
+const EMAIL = contactEmail;
 
 function BrandMark({ config }: { config: SiteConfig }) {
   return (

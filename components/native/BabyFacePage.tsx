@@ -81,6 +81,16 @@ export default function BabyFacePage({ content, config }: NativeRouteProps) {
             <Faq items={page.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}
+        {/* The route into the guide this page's reader needs next: what these
+            faces are and how the same on-device engine draws them, with real
+            parameter examples. The navigation alone does not carry it. */}
+        <Section id="related" title="Related guide">
+          <p>
+            Curious how these faces are made at all? The{" "}
+            <a href="/ai-generated-faces/">AI generated faces guide</a> explains what they are and
+            how the on-device engine draws them, with real parameter examples.
+          </p>
+        </Section>
         {closing ? (
           <Closing
             id={closing.id}

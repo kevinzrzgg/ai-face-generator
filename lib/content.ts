@@ -19,6 +19,9 @@
 import type { Route, SiteConfig } from "./site-config";
 // slug → the icon file the build emitted (a generated mark or a planned icon).
 import entityMarks from "./entity-marks.json";
+// The site's contact mailbox, injected at build time from the owner's bound
+// environment (scripts/write-contact.mjs → lib/contact.generated.json).
+import { contactEmail } from "./contact";
 
 // Native pages type `route` from this module because the authoring contract
 // names `@/lib/content` as the sanctioned import. Re-export Route so
@@ -161,7 +164,12 @@ function sanitizeProse(value: string): string {
   // use, 2026-12: prohibited categories, enforcement, reporting each get a
   // paragraph of their own). Sanitize per paragraph and rejoin with the same
   // breaks — copy with no \n\n is one paragraph and is unchanged.
+  // Approved copy carries the {{contact_email}} token wherever the site's own
+  // mailbox is named; the build injects the real address (lib/contact.ts) so
+  // no tracked file holds it.
   return String(value ?? "")
+    .split("{{contact_email}}")
+    .join(contactEmail)
     .split(/\n{2,}/)
     .map((paragraph) => {
       const normalized = stripEvidenceMarkers(paragraph).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
