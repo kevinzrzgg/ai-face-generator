@@ -251,6 +251,17 @@
       "navLabel": "AI Generated Faces",
       "lastModified": "2027-01-01",
       "canonical": "/ai-generated-faces/"
+    },
+    {
+      "path": "/create-avatar-from-picture/",
+      "contentKey": "create-avatar-from-picture",
+      "role": "guide",
+      "title": "Create an Avatar from a Picture — Free, Online, No Upload",
+      "description": "Turn a picture into a clean avatar in your browser: crop, round and resize to a 256, 512 or 1024 px PNG. Free, no sign-up, your photo never leaves your device.",
+      "index": true,
+      "navLabel": "Avatar from a picture",
+      "lastModified": "2027-01-02",
+      "canonical": "/create-avatar-from-picture/"
     }
   ],
   "nav": [
@@ -1301,6 +1312,10 @@
         {
           "label": "AI Generated Faces",
           "href": "/ai-generated-faces/"
+        },
+        {
+          "label": "Avatar from a Picture",
+          "href": "/create-avatar-from-picture/"
         },
         {
           "label": "Pricing",

@@ -1,0 +1,113 @@
+{
+  "title": "Create an Avatar from a Picture",
+  "h1": "Create an avatar from a picture",
+  "heroText": "Turn a picture you already have into a clean avatar without installing anything: choose the file, drag and zoom to frame it, pick a square or a circle, and download a ready-to-use PNG. The crop runs entirely in your browser — your picture is never uploaded.",
+  "ctas": [],
+  "lastUpdated": "2027-01-02",
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "From picture to avatar in four steps",
+      "body": "No account, no upload step and no watermark — the whole crop happens on your device, so the avatar is ready the moment the file is chosen.",
+      "items": [
+        {
+          "title": "1. Choose a picture",
+          "body": "Pick any JPG, PNG or WebP up to 10 MB. A portrait works best with the face roughly centred, but the drag and zoom controls fix off-centre shots."
+        },
+        {
+          "title": "2. Frame it",
+          "body": "Drag the picture to move it inside the frame and use Zoom to scale it. The frame is always square, so what you see is exactly what downloads."
+        },
+        {
+          "title": "3. Pick shape and size",
+          "body": "Square for platforms that crop to a square themselves; circle for profile rings, with the corners left transparent in the PNG. Sizes run 256, 512 and 1024 px."
+        },
+        {
+          "title": "4. Download the PNG",
+          "body": "One press saves avatar-256.png (or 512, or 1024) straight to your downloads — no watermark, no sign-up, no upload anywhere."
+        }
+      ]
+    },
+    {
+      "id": "shapes-and-sizes",
+      "title": "Which shape and size to pick",
+      "body": "Most profile slots are square and apply their own rounding, so a square PNG fits almost everywhere. A circle PNG has the rounding baked in, with transparent corners.",
+      "table": {
+        "caption": "Output options",
+        "columns": ["Output", "Size", "Fits"],
+        "rows": [
+          { "cells": ["Square PNG", "256 × 256", "Profile pictures, comment avatars, name badges"] },
+          { "cells": ["Square PNG", "512 × 512", "Team pages, course profiles, chat workspace avatars"] },
+          { "cells": ["Square PNG", "1024 × 1024", "Large avatar slots and anywhere the image may be scaled up"] },
+          { "cells": ["Circle PNG", "256 / 512 / 1024", "Social profile rings and comment avatars that show a round image"] }
+        ]
+      }
+    },
+    {
+      "id": "privacy",
+      "title": "Your picture never leaves your device",
+      "body": "The tool reads your file with the browser's own file reader and draws it onto a local canvas. There is no upload endpoint to send it to — you can watch the network panel stay quiet. Nothing is stored after you close the page.",
+      "items": [
+        {
+          "title": "Nothing uploaded",
+          "body": "The crop, rounding and export all run in JavaScript in your browser. No copy of your picture reaches this site or anyone else."
+        },
+        {
+          "title": "Nothing watermarked",
+          "body": "The downloaded PNG is exactly the framed pixels you saw — no logo, no overlay, no resolution penalty."
+        },
+        {
+          "title": "No account needed",
+          "body": "There is no sign-in and no trial. Open the page, frame the picture, download it."
+        }
+      ]
+    },
+    {
+      "id": "not-ai",
+      "title": "This tool or the AI avatar generator?",
+      "body": "They answer different asks. This page frames a picture you already have: it crops, rounds and resizes, and it does not redraw the face. The [AI avatar generator](/ai-avatar-generator/) makes a completely new, synthetic face from parameters — no picture needed — and the [face generator](/) covers any generated portrait in between.",
+      "items": [
+        {
+          "title": "Use this page when…",
+          "body": "You like the picture itself and just need it cropped square or round, at a size the platform accepts."
+        },
+        {
+          "title": "Use the AI generator when…",
+          "body": "You would rather not use a real photo at all and want a synthetic face instead."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "Frame your picture now",
+      "body": "The tool is at the top of this page — or [generate a face instead](/ai-avatar-generator/) if a picture is not what you need."
+    }
+  ],
+  "faqTitle": "Avatar-from-picture questions",
+  "faq": [
+    {
+      "question": "Does my picture get uploaded anywhere?",
+      "answer": "No. The crop runs on a canvas inside your browser and the download is produced locally. There is no upload step and no server copy — the network panel stays silent while you use it."
+    },
+    {
+      "question": "What kind of picture works best?",
+      "answer": "Any JPG, PNG or WebP under 10 MB. A shot with the face near the centre crops most cleanly, but the drag and zoom controls bring an off-centre face back into the frame."
+    },
+    {
+      "question": "Can I make a circular avatar?",
+      "answer": "Yes — pick the Circle shape. The rounding is baked into the exported PNG with transparent corners, so it shows as a circle wherever transparency is supported."
+    },
+    {
+      "question": "Does this change my face with AI?",
+      "answer": "No, and it never claims to. This tool crops, rounds and resizes your own picture; it does not restyle or redraw it. If you want a synthetic face rather than a framed photo, use the AI avatar generator."
+    },
+    {
+      "question": "Whose picture may I use?",
+      "answer": "A picture you have the right to use — your own, or one you have permission for. The tool never uploads the file, but what you publish with the avatar is your responsibility, as the terms of use describe."
+    },
+    {
+      "question": "Is it free?",
+      "answer": "Yes — every size, both shapes, no account, no watermark and no daily limit. The paid plans on this site only add high-resolution exports for the generated-face tools."
+    }
+  ]
+}
